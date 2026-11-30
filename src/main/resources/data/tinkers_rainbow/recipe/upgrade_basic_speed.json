@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "IRI",
+    "RGR",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:upgrade_basic_speed"
+  }
+}

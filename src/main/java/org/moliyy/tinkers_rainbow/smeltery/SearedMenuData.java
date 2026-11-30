@@ -11,7 +11,11 @@ public final class SearedMenuData {
     public static final int FORMED = 2;
     public static final int OUTPUT_LIMIT = 3;
     public static final int TRANSFER_MODE = 4;
-    public static final int COUNT = 5;
+    /** 当前允许的最大返回数量（冷却平衡模式下受并行升级限制）。 */
+    public static final int MAX_LIMIT = 5;
+    /** 冷却进度 0..1000（1000 = 就绪）。 */
+    public static final int COOLDOWN = 6;
+    public static final int COUNT = 7;
 
     private SearedMenuData() {
     }

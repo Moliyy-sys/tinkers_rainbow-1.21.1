@@ -31,6 +31,10 @@ public class SearedPatternInterfaceMenu extends AbstractContainerMenu implements
         this.addDataSlots(this.data);
 
         this.addSlot(new Slot(blockEntity, SearedPatternInterfaceBlockEntity.SLOT_CAST, 150, 62));
+        // 4 个升级插槽（右侧竖排）
+        for (int i = 0; i < SearedPatternInterfaceBlockEntity.UPGRADE_SLOTS; i++) {
+            this.addSlot(new Slot(blockEntity, SearedPatternInterfaceBlockEntity.UPGRADE_START + i, 150, 86 + i * 18));
+        }
 
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {

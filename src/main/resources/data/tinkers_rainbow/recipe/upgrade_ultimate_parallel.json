@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "U": {
+      "item": "tinkers_rainbow:upgrade_advanced_parallel"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "pattern": [
+    "NDN",
+    "USU",
+    "NDN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:upgrade_ultimate_parallel"
+  }
+}

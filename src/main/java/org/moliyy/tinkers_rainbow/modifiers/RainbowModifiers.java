@@ -89,6 +89,9 @@ public class RainbowModifiers {
     public static final StaticModifier<BigSisterModifier> big_sister =
             MODIFIERS.register("big_sister", BigSisterModifier::new);
 
+    public static final StaticModifier<CrossDivinityModifier> cross_divinity =
+            MODIFIERS.register("cross_divinity", CrossDivinityModifier::new);
+
     public RainbowModifiers() {
     }
 

@@ -54,6 +54,8 @@ public class ModItemModelProvider extends ItemModelProvider{
 
         basicItem(RainbowItems.JURI_INGOT.get());
 
+        basicItem(RainbowItems.MARCOOT_INGOT.get());
+
         basicItem(RainbowItems.RIO_INGOT.get());
 
         basicItem(RainbowItems.PYROXENES.get());

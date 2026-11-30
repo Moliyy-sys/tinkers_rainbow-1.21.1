@@ -22,8 +22,13 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 import org.jetbrains.annotations.Nullable;
+
+import org.moliyy.tinkers_rainbow.Config;
+import org.moliyy.tinkers_rainbow.upgrade.UpgradeInventory;
+import org.moliyy.tinkers_rainbow.upgrade.UpgradeType;
 
 import slimeknights.tconstruct.library.recipe.TinkerRecipeTypes;
 import slimeknights.tconstruct.library.recipe.casting.ICastingRecipe;
@@ -81,6 +86,21 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
     private int tickCounter = 0;
     private boolean formed = false;
 
+    /** 4 个升级插槽（冷却平衡模式使用）。 */
+    public static final int UPGRADE_SLOTS = 4;
+    private final UpgradeInventory upgrades = new UpgradeInventory(UPGRADE_SLOTS) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            AbstractSearedOutputBlockEntity.this.setChanged();
+        }
+    };
+    /** 冷却平衡：当前批次可完成的时间点。 */
+    private long batchReadyAt = 0L;
+    /** 最近一次铸造配方的冷却时间（tick）。 */
+    private int lastCoolingTicks = 40;
+    /** 手动模式下已点击、等待冷却结束后自动输出。 */
+    private boolean manualPending = false;
+
     protected AbstractSearedOutputBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         // the cooler only supports item output, so start with its declared default instead of fluid
@@ -93,6 +113,85 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
 
     /** Destination of the instant output, or {@code null} when it cannot accept anything right now. */
     @Nullable
+    public UpgradeInventory getUpgrades() {
+        return this.upgrades;
+    }
+
+    /** 是否启用冷却平衡模式。 */
+    protected boolean coolingBalanceEnabled() {
+        return Config.COMMON.coolingBalanceEnabled.get();
+    }
+
+    /** 子类可追加的额外冷却加速（例如 AE2 加速卡）。返回卡数量。 */
+    protected int extraSpeedCards() {
+        return 0;
+    }
+
+    /** 子类是否通过额外加速卡达到“瞬间输出”。 */
+    protected boolean extraInstantOutput() {
+        return false;
+    }
+
+    /** 速度倍率：1 + 基础/高级速度卡加成 + 额外加速卡加成。 */
+    public float coolingSpeedMultiplier() {
+        int basic = this.upgrades.count(UpgradeType.BASIC_SPEED);
+        int advanced = this.upgrades.count(UpgradeType.ADVANCED_SPEED);
+        float bonus = (basic * Config.COMMON.upgradeBasicSpeedPercent.get()
+                + advanced * Config.COMMON.upgradeAdvancedSpeedPercent.get()
+                + extraSpeedCards() * Config.COMMON.aeAccelerationSpeedPercent.get()) / 100.0F;
+        return 1.0F + bonus;
+    }
+
+    /** 是否瞬间输出：终极速度卡或子类的额外规则。 */
+    public boolean instantOutput() {
+        return this.upgrades.has(UpgradeType.ULTIMATE_SPEED) || extraInstantOutput();
+    }
+
+    /** 一次最多输出多少个（并行上限）。 */
+    public int parallelLimit() {
+        if (this.upgrades.has(UpgradeType.ULTIMATE_PARALLEL)) {
+            return Integer.MAX_VALUE;
+        }
+        int parallel = 0;
+        parallel += this.upgrades.count(UpgradeType.BASIC_PARALLEL) * Config.COMMON.upgradeBasicParallel.get();
+        parallel += this.upgrades.count(UpgradeType.ADVANCED_PARALLEL) * Config.COMMON.upgradeAdvancedParallel.get();
+        // 没有并行升级时按原版单次 1 个处理；插卡后严格按卡面数值（1 张基础 = 4 个）
+        return parallel <= 0 ? 1 : parallel;
+    }
+
+    /** 当前一次批次需要的冷却 tick（受速度升级/AE 加速卡影响）。 */
+    public long currentCooldownTicks() {
+        return Math.max(1L, (long) (this.lastCoolingTicks / Math.max(0.01F, coolingSpeedMultiplier())));
+    }
+
+    /** 冷却进度：0..1000（1000 = 就绪）。 */
+    public int cooldownProgress() {
+        if (!coolingBalanceEnabled() || instantOutput()) {
+            return 1000;
+        }
+        Level level = getLevel();
+        if (level == null) {
+            return 1000;
+        }
+        long now = level.getGameTime();
+        if (this.batchReadyAt <= now) {
+            return 1000;
+        }
+        long total = currentCooldownTicks();
+        long remaining = this.batchReadyAt - now;
+        long elapsed = Math.max(0L, total - remaining);
+        return (int) Math.min(1000L, Math.max(0L, elapsed * 1000L / total));
+    }
+
+    /** 冷却平衡模式下数字条允许的最大值。 */
+    public int maxOutputLimit() {
+        if (!coolingBalanceEnabled()) {
+            return MAX_ENTERABLE_LIMIT;
+        }
+        int parallel = parallelLimit();
+        return parallel == Integer.MAX_VALUE ? MAX_ENTERABLE_LIMIT : parallel;
+    }
+
     protected abstract OutputSink getOutputSink();
 
     /** Whether the block may currently operate (AE: node online; cooler: always when formed). */
@@ -147,7 +246,28 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
         }
         if (this.transferMode == TransferMode.AUTO || this.transferMode == TransferMode.BLOCK) {
             this.autoTransfer();
+        } else if (this.manualPending && coolingBalanceEnabled() && !instantOutput()) {
+            completeManualBatch();
         }
+    }
+
+    /** 手动模式：点击后等待冷却结束，自动完成这一批输出。 */
+    private void completeManualBatch() {
+        Level level = getLevel();
+        if (level == null || this.outputLimit == LIMIT_PAUSED || !canOperate()) {
+            return;
+        }
+        if (level.getGameTime() < this.batchReadyAt) {
+            return;
+        }
+        int cap = this.outputLimit == LIMIT_UNLIMITED ? Integer.MAX_VALUE : this.outputLimit;
+        cap = Math.min(cap, parallelLimit());
+        int moved = transfer(cap);
+        this.manualPending = false;
+        if (moved > 0) {
+            this.batchReadyAt = level.getGameTime() + currentCooldownTicks();
+        }
+        this.setChanged();
     }
 
     /** Hook for subclasses that track extra state every tick (the AE interface updates its node state). */
@@ -165,6 +285,39 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
             if (cap <= 0) {
                 return; // exactly the requested amount has been transferred already
             }
+        }
+        if (coolingBalanceEnabled() && !instantOutput()) {
+            Level level = getLevel();
+            if (level == null) {
+                return;
+            }
+            if (this.batchReadyAt == 0L) {
+                // 第一次也要先等一个冷却周期，避免“上电瞬间输出”
+                this.batchReadyAt = level.getGameTime()
+                        + Math.max(1L, (long) (this.lastCoolingTicks / Math.max(0.01F, coolingSpeedMultiplier())));
+                return;
+            }
+            if (level.getGameTime() < this.batchReadyAt) {
+                return;
+            }
+            cap = Math.min(cap, parallelLimit());
+            int moved = transfer(cap);
+            if (moved > 0) {
+                long cooldown = Math.max(1L, (long) (this.lastCoolingTicks / Math.max(0.01F, coolingSpeedMultiplier())));
+                this.batchReadyAt = level.getGameTime() + cooldown;
+                if (this.transferMode == TransferMode.BLOCK) {
+                    if (outputMode == OutputMode.FLUID) {
+                        this.blockFluidTransferred += moved;
+                    } else {
+                        this.blockItemsTransferred += moved;
+                    }
+                }
+                this.setChanged();
+            }
+            return;
+        }
+        if (coolingBalanceEnabled()) {
+            cap = Math.min(cap, parallelLimit());
         }
         int moved = transfer(cap);
         if (moved > 0 && this.transferMode == TransferMode.BLOCK) {
@@ -186,6 +339,33 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
             return;
         }
         int cap = this.outputLimit == LIMIT_UNLIMITED ? Integer.MAX_VALUE : this.outputLimit;
+        if (coolingBalanceEnabled() && !instantOutput()) {
+            Level level = getLevel();
+            if (level == null || this.manualPending) {
+                return;
+            }
+            long now = level.getGameTime();
+            if (this.batchReadyAt == 0L) {
+                // 第一次点击：开始冷却，冷却结束后由 serverTick 自动输出（只点一次）
+                this.batchReadyAt = now + currentCooldownTicks();
+                this.manualPending = true;
+                this.setChanged();
+                return;
+            }
+            if (this.batchReadyAt > now) {
+                // 冷却中点击：排队，冷却完自动输出
+                this.manualPending = true;
+                this.setChanged();
+                return;
+            }
+            cap = Math.min(cap, parallelLimit());
+            int moved = transfer(cap);
+            if (moved > 0) {
+                this.batchReadyAt = now + currentCooldownTicks();
+                this.setChanged();
+            }
+            return;
+        }
         transfer(cap);
     }
 
@@ -214,6 +394,7 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
 
     /** Instant fluid extraction. */
     private int transferFluid(SmelteryTank<?> tank, OutputSink sink, int cap) {
+        this.lastCoolingTicks = Config.COMMON.fluidCoolingTicks.get();
         int remaining = cap;
         int moved = 0;
         for (FluidStack fluid : List.copyOf(tank.getFluids())) {
@@ -269,6 +450,7 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
                 if (fluidAmount <= 0 || found.getAmount() < fluidAmount) {
                     break;
                 }
+                this.lastCoolingTicks = Math.max(1, recipe.getCoolingTime(container));
                 boolean consumed = recipe.isConsumed(container);
                 if (consumed && currentCast.isEmpty()) {
                     break;
@@ -370,7 +552,7 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
         } else if (limit >= LIMIT_UNLIMITED) {
             clamped = LIMIT_UNLIMITED;
         } else {
-            clamped = Math.min(limit, MAX_ENTERABLE_LIMIT);
+            clamped = Math.min(limit, Math.min(MAX_ENTERABLE_LIMIT, maxOutputLimit()));
         }
         if (this.outputLimit != clamped) {
             this.outputLimit = clamped;
@@ -399,6 +581,8 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
             case SearedMenuData.FORMED -> formed ? 1 : 0;
             case SearedMenuData.OUTPUT_LIMIT -> outputLimit;
             case SearedMenuData.TRANSFER_MODE -> transferMode.ordinal();
+            case SearedMenuData.MAX_LIMIT -> maxOutputLimit();
+            case SearedMenuData.COOLDOWN -> cooldownProgress();
             default -> 0;
         };
     }
@@ -437,6 +621,9 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        if (tag.contains("upgrades", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
+            this.upgrades.deserializeNBT(registries, tag.getCompound("upgrades"));
+        }
         super.loadAdditional(tag, registries);
         OutputMode loadedMode = OutputMode.byId(tag.getInt(TAG_OUTPUT_MODE));
         this.outputMode = supportsOutputMode(loadedMode) ? loadedMode : defaultOutputMode();
@@ -448,6 +635,7 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.put("upgrades", this.upgrades.serializeNBT(registries));
         super.saveAdditional(tag, registries);
         tag.putInt(TAG_OUTPUT_MODE, outputMode.ordinal());
         tag.putInt(TAG_TRANSFER_MODE, transferMode.ordinal());

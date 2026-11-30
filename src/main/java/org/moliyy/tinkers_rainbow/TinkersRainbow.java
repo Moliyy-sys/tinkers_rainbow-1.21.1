@@ -5,12 +5,15 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import org.moliyy.tinkers_rainbow.blocks.RainbowBlocks;
+import org.moliyy.tinkers_rainbow.cooler.CoolerRegistry;
 import org.moliyy.tinkers_rainbow.effects.RainbowEffects;
 import org.moliyy.tinkers_rainbow.entity.RainbowEntityTypes;
 import org.moliyy.tinkers_rainbow.fluids.RainbowFluids;
+import org.moliyy.tinkers_rainbow.integration.ae2.Ae2Integration;
 import org.moliyy.tinkers_rainbow.items.RainbowItems;
 import org.moliyy.tinkers_rainbow.modifiers.HonorAndFaithModifier;
 import org.moliyy.tinkers_rainbow.modifiers.RainbowModifiers;
+import org.moliyy.tinkers_rainbow.smeltery.SearedControlPayload;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -88,6 +91,11 @@ public class TinkersRainbow {
 
                         output.accept(org.moliyy.tinkers_rainbow.cooler.CoolerRegistry.HIGH_SPEED_COOLER_ITEM.get());
 
+                        output.accept(org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.FUEL_GENERATOR_ITEM.get());
+
+                        org.moliyy.tinkers_rainbow.upgrade.UpgradeItems.ITEMS.getEntries()
+                                .forEach(entry -> output.accept(entry.get()));
+
                     }).build());
 
     public TinkersRainbow(IEventBus modEventBus, ModContainer modContainer) {
@@ -95,7 +103,8 @@ public class TinkersRainbow {
         modEventBus.addListener(this::commonSetup);
 
         // GUI -> server sync for the seared pattern interface output limit
-        modEventBus.addListener(org.moliyy.tinkers_rainbow.smeltery.SearedControlPayload::register);
+        modEventBus.addListener(SearedControlPayload::register);
+        modEventBus.addListener(org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload::register);
 
         RainbowBlocks.BLOCKS.register(modEventBus);
 
@@ -109,16 +118,20 @@ public class TinkersRainbow {
 
         RainbowModifiers.init(modEventBus);
 
+        org.moliyy.tinkers_rainbow.upgrade.UpgradeItems.init(modEventBus);
+
         RainbowEntityTypes.register(modEventBus);
 
-        org.moliyy.tinkers_rainbow.cooler.CoolerRegistry.init(modEventBus);
+        CoolerRegistry.init(modEventBus);
+
+        org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.init(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 
         modEventBus.addListener(this::addCreative);
 
         if (AE2_LOADED) {
-            org.moliyy.tinkers_rainbow.integration.ae2.Ae2Integration.init(modEventBus);
+            Ae2Integration.init(modEventBus);
             LOGGER.info("Applied Energistics 2 detected, seared pattern interface enabled");
         } else {
             LOGGER.info("Applied Energistics 2 not detected, seared pattern interface disabled");

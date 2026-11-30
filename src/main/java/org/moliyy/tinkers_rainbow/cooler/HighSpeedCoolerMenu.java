@@ -46,6 +46,11 @@ public class HighSpeedCoolerMenu extends AbstractContainerMenu implements ISeare
             }
         }
 
+        // 4 个升级插槽（与「确认输出」按钮同一行）
+        for (int i = 0; i < HighSpeedCoolerBlockEntity.UPGRADE_SLOTS; i++) {
+            this.addSlot(new Slot(blockEntity, HighSpeedCoolerBlockEntity.UPGRADE_START + i, 8 + i * 18, 142));
+        }
+
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
                 this.addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, 176 + row * 18));

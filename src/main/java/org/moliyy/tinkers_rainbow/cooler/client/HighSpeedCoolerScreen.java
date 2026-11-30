@@ -44,13 +44,25 @@ public class HighSpeedCoolerScreen extends AbstractSearedOutputScreen<HighSpeedC
         addLimitBox(0, 100);
         addOutputModeCycleButton(8, 122, 76, OutputMode.BASIN, OutputMode.TABLE);
         addTransferModeCycleButton(88, 122, 80);
-        addManualButton(8, 146, 120);
+        addManualButton(88, 142, 80);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+        super.renderBg(guiGraphics, partialTick, mouseX, mouseY);
+        // 4 个升级插槽的底框（与原版 GUI 贴图无关，随主题变色）
+        for (int i = 0; i < org.moliyy.tinkers_rainbow.cooler.HighSpeedCoolerBlockEntity.UPGRADE_SLOTS; i++) {
+            drawSlotFrame(guiGraphics, this.leftPos + 8 + i * 18 - 1, this.topPos + 142 - 1);
+        }
     }
 
     @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         guiGraphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFFFFFF, false);
         drawLimitStatus(guiGraphics, 52, 78);
+        guiGraphics.drawString(this.font,
+                Component.translatable("gui.tinkers_rainbow.cooling_balance.upgrades"), 8, 132, 0x888888, false);
+        drawCooldownBar(guiGraphics, 8, 162, 160);
         guiGraphics.drawString(this.font,
                 Component.translatable("gui.tinkers_rainbow.seared_output.slot.cast"),
                 30, 82, 0xAAAAAA, false);

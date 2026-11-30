@@ -26,6 +26,8 @@ public class RainbowEntityTypes {
     );
 
     public static void register(IEventBus eventBus) {
+
+        org.moliyy.tinkers_rainbow.entity.FunnelEntities.init();
         ENTITY_TYPES.register(eventBus);
 
         eventBus.addListener(RainbowEntityTypes::registerAttributes);

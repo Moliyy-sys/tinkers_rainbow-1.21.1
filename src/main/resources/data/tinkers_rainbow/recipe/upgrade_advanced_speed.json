@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "tinkers_rainbow:upgrade_basic_speed"
+    }
+  },
+  "pattern": [
+    "GDG",
+    "RSR",
+    "GDG"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:upgrade_advanced_speed"
+  }
+}

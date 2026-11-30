@@ -42,6 +42,15 @@ public class SearedPatternInterfaceScreen extends AbstractSearedOutputScreen<Sea
     }
 
     @Override
+    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
+        super.renderBg(guiGraphics, partialTick, mouseX, mouseY);
+        // 右侧竖排的 4 个升级插槽底框
+        for (int i = 0; i < org.moliyy.tinkers_rainbow.integration.ae2.SearedPatternInterfaceBlockEntity.UPGRADE_SLOTS; i++) {
+            drawSlotFrame(guiGraphics, this.leftPos + 150 - 1, this.topPos + 86 + i * 18 - 1);
+        }
+    }
+
+    @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         guiGraphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFFFFFF, false);
         drawStatus(guiGraphics, 8, 62);
@@ -49,6 +58,7 @@ public class SearedPatternInterfaceScreen extends AbstractSearedOutputScreen<Sea
         guiGraphics.drawString(this.font,
                 Component.translatable("gui.tinkers_rainbow.seared_output.limit.hint"),
                 8, 105, 0x888888, false);
+        drawCooldownBar(guiGraphics, 8, 156, 160);
         guiGraphics.drawString(this.font,
                 Component.translatable("gui.tinkers_rainbow.seared_output.slot.cast"),
                 126, 66, 0xAAAAAA, false);

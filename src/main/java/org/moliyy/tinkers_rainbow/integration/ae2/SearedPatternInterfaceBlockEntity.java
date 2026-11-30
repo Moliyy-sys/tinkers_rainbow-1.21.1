@@ -56,7 +56,8 @@ public class SearedPatternInterfaceBlockEntity extends AbstractSearedOutputBlock
 
     /** Only the cast slot is stored by this block. */
     public static final int SLOT_CAST = 0;
-    public static final int SLOT_COUNT = 1;
+    public static final int UPGRADE_START = 1;
+    public static final int SLOT_COUNT = UPGRADE_START + AbstractSearedOutputBlockEntity.UPGRADE_SLOTS;
 
     private static final String TAG_INVENTORY = "inventory";
 
@@ -335,14 +336,21 @@ public class SearedPatternInterfaceBlockEntity extends AbstractSearedOutputBlock
         if (level == null || level.isClientSide) {
             return;
         }
-        for (int i = 0; i < SLOT_COUNT; i++) {
+        for (int i = 0; i < inventory.getSlots(); i++) {
             ItemStack stack = inventory.getStackInSlot(i);
             if (!stack.isEmpty()) {
                 Block.popResource(level, worldPosition, stack);
             }
         }
-        for (int i = 0; i < SLOT_COUNT; i++) {
+        for (int i = 0; i < inventory.getSlots(); i++) {
             inventory.setStackInSlot(i, ItemStack.EMPTY);
+        }
+        for (int i = 0; i < AbstractSearedOutputBlockEntity.UPGRADE_SLOTS; i++) {
+            ItemStack stack = getUpgrades().getStackInSlot(i);
+            if (!stack.isEmpty()) {
+                Block.popResource(level, worldPosition, stack);
+            }
+            getUpgrades().setStackInSlot(i, ItemStack.EMPTY);
         }
     }
 
@@ -353,39 +361,75 @@ public class SearedPatternInterfaceBlockEntity extends AbstractSearedOutputBlock
 
     @Override
     public boolean isEmpty() {
-        return inventory.getStackInSlot(SLOT_CAST).isEmpty();
+        if (!inventory.getStackInSlot(SLOT_CAST).isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < AbstractSearedOutputBlockEntity.UPGRADE_SLOTS; i++) {
+            if (!getUpgrades().getStackInSlot(i).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
     public ItemStack getItem(int slot) {
+        if (slot >= UPGRADE_START) {
+            return getUpgrades().getStackInSlot(slot - UPGRADE_START);
+        }
         return inventory.getStackInSlot(slot);
     }
 
     @Override
     public ItemStack removeItem(int slot, int amount) {
+        if (slot >= UPGRADE_START) {
+            return getUpgrades().extractItem(slot - UPGRADE_START, amount, false);
+        }
         return inventory.extractItem(slot, amount, false);
     }
 
     @Override
     public ItemStack removeItemNoUpdate(int slot) {
-        ItemStack stack = inventory.getStackInSlot(slot);
-        inventory.setStackInSlot(slot, ItemStack.EMPTY);
+        ItemStack stack = getItem(slot);
+        setItem(slot, ItemStack.EMPTY);
         return stack;
     }
 
     @Override
     public void setItem(int slot, ItemStack stack) {
+        if (slot >= UPGRADE_START) {
+            getUpgrades().setStackInSlot(slot - UPGRADE_START, stack);
+            return;
+        }
         inventory.setStackInSlot(slot, stack);
     }
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot >= UPGRADE_START) {
+            return getUpgrades().isItemValid(slot - UPGRADE_START, stack);
+        }
         return inventory.isItemValid(slot, stack);
     }
 
     @Override
     public void clearContent() {
         inventory.setStackInSlot(SLOT_CAST, ItemStack.EMPTY);
+        for (int i = 0; i < AbstractSearedOutputBlockEntity.UPGRADE_SLOTS; i++) {
+            getUpgrades().setStackInSlot(i, ItemStack.EMPTY);
+        }
+    }
+
+    /** AE2 加速卡数量（升级槽中的 ae2:acceleration_card）。 */
+    @Override
+    protected int extraSpeedCards() {
+        return getUpgrades().count(org.moliyy.tinkers_rainbow.upgrade.UpgradeType.AE_ACCELERATION);
+    }
+
+    /** 加速卡达到配置数量时瞬间输出。 */
+    @Override
+    protected boolean extraInstantOutput() {
+        return extraSpeedCards() >= org.moliyy.tinkers_rainbow.Config.COMMON.aeAccelerationInstantCards.get();
     }
 
     // ------------------------------------------------------------------

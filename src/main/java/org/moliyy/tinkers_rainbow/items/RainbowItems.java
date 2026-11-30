@@ -94,6 +94,8 @@ public class RainbowItems {
     public static final DeferredItem<Item> JURI_INGOT =
             ITEMS.registerSimpleItem("juri_ingot");
 
+    public static final DeferredItem<Item> MARCOOT_INGOT =
+            ITEMS.registerSimpleItem("marcoot_ingot");
 
      public static final DeferredItem<Item> ORANGE =
              ITEMS.register("orange",

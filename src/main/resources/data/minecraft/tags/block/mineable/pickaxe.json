@@ -20,6 +20,7 @@
     {
       "id": "tinkers_rainbow:high_speed_cooler",
       "required": false
-    }
+    },
+    "tinkers_rainbow:fuel_generator"
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "tinkers_rainbow:upgrade_basic_parallel"
+    }
+  },
+  "pattern": [
+    "CGC",
+    "RSR",
+    "CGC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:upgrade_advanced_parallel"
+  }
+}

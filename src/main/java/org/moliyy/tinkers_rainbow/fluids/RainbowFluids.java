@@ -67,6 +67,9 @@ public class RainbowFluids {
     public static final FlowingFluidObject<BaseFlowingFluid> molten_juri =
             register("molten_juri", 1500, 10, 10000);
 
+    public static final FlowingFluidObject<BaseFlowingFluid> molten_marcoot =
+            register("molten_marcoot", 1500, 10, 10000);
+
     public static final FlowingFluidObject<BaseFlowingFluid> molten_gene_metal =
             register("molten_gene_metal", 900, 10, 6000);
 

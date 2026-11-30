@@ -32,7 +32,8 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
 
     public static final int CAST_SLOT = 0;
     public static final int OUTPUT_SLOTS = 27;
-    public static final int SLOT_COUNT = 1 + OUTPUT_SLOTS;
+    public static final int UPGRADE_START = 1 + OUTPUT_SLOTS;
+    public static final int SLOT_COUNT = UPGRADE_START + UPGRADE_SLOTS;
 
     private static final String TAG_CAST = "cast";
     private static final String TAG_OUTPUTS = "outputs";
@@ -164,6 +165,13 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
                 outputs.setStackInSlot(i, ItemStack.EMPTY);
             }
         }
+        for (int i = 0; i < UPGRADE_SLOTS; i++) {
+            ItemStack stack = getUpgrades().getStackInSlot(i);
+            if (!stack.isEmpty()) {
+                Block.popResource(level, worldPosition, stack);
+                getUpgrades().setStackInSlot(i, ItemStack.EMPTY);
+            }
+        }
     }
 
     @Override
@@ -186,6 +194,9 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
         if (slot == CAST_SLOT) {
             return castSlot.getStackInSlot(0);
         }
+        if (slot >= UPGRADE_START) {
+            return getUpgrades().getStackInSlot(slot - UPGRADE_START);
+        }
         int output = slot - 1;
         return output >= 0 && output < OUTPUT_SLOTS ? outputs.getStackInSlot(output) : ItemStack.EMPTY;
     }
@@ -194,6 +205,9 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
     public ItemStack removeItem(int slot, int amount) {
         if (slot == CAST_SLOT) {
             return castSlot.extractItem(0, amount, false);
+        }
+        if (slot >= UPGRADE_START) {
+            return getUpgrades().extractItem(slot - UPGRADE_START, amount, false);
         }
         int output = slot - 1;
         return output >= 0 && output < OUTPUT_SLOTS ? outputs.extractItem(output, amount, false) : ItemStack.EMPTY;
@@ -210,6 +224,8 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
     public void setItem(int slot, ItemStack stack) {
         if (slot == CAST_SLOT) {
             castSlot.setStackInSlot(0, stack);
+        } else if (slot >= UPGRADE_START) {
+            getUpgrades().setStackInSlot(slot - UPGRADE_START, stack);
         } else {
             int output = slot - 1;
             if (output >= 0 && output < OUTPUT_SLOTS) {
@@ -220,6 +236,9 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot >= UPGRADE_START) {
+            return getUpgrades().isItemValid(slot - UPGRADE_START, stack);
+        }
         // only the cast slot is a player input; the other slots are outputs
         return slot == CAST_SLOT;
     }
@@ -227,6 +246,9 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
     @Override
     public void clearContent() {
         castSlot.setStackInSlot(0, ItemStack.EMPTY);
+        for (int i = 0; i < UPGRADE_SLOTS; i++) {
+            getUpgrades().setStackInSlot(i, ItemStack.EMPTY);
+        }
         for (int i = 0; i < OUTPUT_SLOTS; i++) {
             outputs.setStackInSlot(i, ItemStack.EMPTY);
         }

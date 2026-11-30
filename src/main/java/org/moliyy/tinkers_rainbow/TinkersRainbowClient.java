@@ -75,6 +75,8 @@ public class TinkersRainbowClient {
         // the high speed cooler works without AE2
         event.register(org.moliyy.tinkers_rainbow.cooler.CoolerRegistry.HIGH_SPEED_COOLER_MENU.get(),
                 org.moliyy.tinkers_rainbow.cooler.client.HighSpeedCoolerScreen::new);
+        event.register(org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.FUEL_GENERATOR_MENU.get(),
+                org.moliyy.tinkers_rainbow.generator.client.FuelGeneratorScreen::new);
         if (!TinkersRainbow.isAe2Loaded()) {
             return;
         }
@@ -198,6 +200,9 @@ public class TinkersRainbowClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(RainbowEntityTypes.MUFFIN.get(), MuffinRenderer::new);
+        event.registerEntityRenderer(
+                org.moliyy.tinkers_rainbow.entity.FunnelEntities.FUNNEL.get(),
+                org.moliyy.tinkers_rainbow.client.FunnelRenderer::new);
     }
 
     @SubscribeEvent

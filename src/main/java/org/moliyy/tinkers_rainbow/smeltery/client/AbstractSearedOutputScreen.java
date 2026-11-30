@@ -17,6 +17,7 @@ import org.lwjgl.glfw.GLFW;
 
 import org.moliyy.tinkers_rainbow.Config;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
+import org.moliyy.tinkers_rainbow.generator.client.TexturedButton;
 import org.moliyy.tinkers_rainbow.smeltery.AbstractSearedOutputBlockEntity;
 import org.moliyy.tinkers_rainbow.smeltery.ISearedControlMenu;
 import org.moliyy.tinkers_rainbow.smeltery.OutputMode;
@@ -68,6 +69,30 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
         return 4;
     }
 
+    /** 冷却进度条：0..1000，满了表示可以输出。 */
+    protected void drawCooldownBar(GuiGraphics guiGraphics, int x, int y, int width) {
+        int progress = getMenu().getMenuData(SearedMenuData.COOLDOWN);
+        boolean dark = GuiTextures.isDarkTheme();
+        guiGraphics.fill(x, y, x + width, y + 6, dark ? 0xFF1A1A1E : 0xFF8F91A0);
+        guiGraphics.fill(x + 1, y + 1, x + width - 1, y + 5, dark ? 0xFF23232A : 0xFFC6C8D2);
+        int filled = (int) ((width - 2) * Math.max(0, Math.min(1000, progress)) / 1000.0F);
+        if (filled > 0) {
+            int color = progress >= 1000
+                    ? (dark ? 0xFF4FD1C5 : 0xFF2E9E93)
+                    : (dark ? 0xFFE0A33A : 0xFFB77A00);
+            guiGraphics.fill(x + 1, y + 1, x + 1 + filled, y + 5, color);
+        }
+    }
+
+    /** 在 GUI 上画一个 18x18 的槽位底框（随亮/暗主题变色）。 */
+    protected void drawSlotFrame(GuiGraphics guiGraphics, int x, int y) {
+        boolean dark = GuiTextures.isDarkTheme();
+        int border = dark ? 0xFF1A1A1E : 0xFF8F91A0;
+        int fill = dark ? 0xFF2C2C33 : 0xFFC6C8D2;
+        guiGraphics.fill(x, y, x + 18, y + 18, border);
+        guiGraphics.fill(x + 1, y + 1, x + 17, y + 17, fill);
+    }
+
     /**
      * Keeps the GUI centred and every widget aligned when the window size or the GUI scale changes.
      *
@@ -96,6 +121,11 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
             placement.widget().setX(this.leftPos + placement.dx());
             placement.widget().setY(this.topPos + placement.dy());
         }
+    }
+
+    /** 自定义贴图按钮（与燃液发电仓一致，随亮/暗主题切换贴图）。 */
+    protected TexturedButton textured(Component label, Button.OnPress onPress, int width) {
+        return new TexturedButton(0, 0, width, BUTTON_HEIGHT, label, onPress);
     }
 
     /** Registers a widget with its offset from the GUI origin (instead of an absolute position). */
@@ -209,40 +239,34 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
 
     /** Adds the output-mode row (fluid / basin / table) at the given offset from the GUI origin. */
     protected void addOutputModeButtons(int rx, int ry) {
-        place(Button.builder(modeLabel(OutputMode.FLUID),
+        place(textured(modeLabel(OutputMode.FLUID),
                         button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_OUTPUT_MODE,
-                                OutputMode.FLUID.ordinal()))
-                .bounds(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT).build(), rx + 8, ry);
-        place(Button.builder(modeLabel(OutputMode.BASIN),
+                                OutputMode.FLUID.ordinal()), BUTTON_WIDTH), rx + 8, ry);
+        place(textured(modeLabel(OutputMode.BASIN),
                         button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_OUTPUT_MODE,
-                                OutputMode.BASIN.ordinal()))
-                .bounds(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT).build(), rx + 62, ry);
-        place(Button.builder(modeLabel(OutputMode.TABLE),
+                                OutputMode.BASIN.ordinal()), BUTTON_WIDTH), rx + 62, ry);
+        place(textured(modeLabel(OutputMode.TABLE),
                         button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_OUTPUT_MODE,
-                                OutputMode.TABLE.ordinal()))
-                .bounds(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT).build(), rx + 116, ry);
+                                OutputMode.TABLE.ordinal()), BUTTON_WIDTH), rx + 116, ry);
     }
 
     /** Adds the transfer-mode row (auto / block / manual) at the given offset from the GUI origin. */
     protected void addTransferModeButtons(int rx, int ry) {
-        place(Button.builder(transferLabel(TransferMode.AUTO),
+        place(textured(transferLabel(TransferMode.AUTO),
                         button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_TRANSFER_MODE,
-                                TransferMode.AUTO.ordinal()))
-                .bounds(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT).build(), rx + 8, ry);
-        place(Button.builder(transferLabel(TransferMode.BLOCK),
+                                TransferMode.AUTO.ordinal()), BUTTON_WIDTH), rx + 8, ry);
+        place(textured(transferLabel(TransferMode.BLOCK),
                         button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_TRANSFER_MODE,
-                                TransferMode.BLOCK.ordinal()))
-                .bounds(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT).build(), rx + 62, ry);
-        place(Button.builder(transferLabel(TransferMode.MANUAL),
+                                TransferMode.BLOCK.ordinal()), BUTTON_WIDTH), rx + 62, ry);
+        place(textured(transferLabel(TransferMode.MANUAL),
                         button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_TRANSFER_MODE,
-                                TransferMode.MANUAL.ordinal()))
-                .bounds(0, 0, BUTTON_WIDTH, BUTTON_HEIGHT).build(), rx + 116, ry);
+                                TransferMode.MANUAL.ordinal()), BUTTON_WIDTH), rx + 116, ry);
     }
 
     /** Adds a single button that cycles through the given output kinds. */
     protected void addOutputModeCycleButton(int rx, int ry, int width, OutputMode... modes) {
         this.outputCycleModes = modes.length == 0 ? OutputMode.values() : modes;
-        this.outputCycleButton = place(Button.builder(Component.empty(), button -> {
+        this.outputCycleButton = place(textured(Component.empty(), button -> {
             OutputMode current = OutputMode.byId(getMenu().getMenuData(SearedMenuData.OUTPUT_MODE));
             int index = 0;
             for (int i = 0; i < outputCycleModes.length; i++) {
@@ -253,16 +277,16 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
             }
             OutputMode next = outputCycleModes[(index + 1) % outputCycleModes.length];
             sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_OUTPUT_MODE, next.ordinal());
-        }).bounds(0, 0, width, BUTTON_HEIGHT).build(), rx, ry);
+        }, width), rx, ry);
     }
 
     /** Adds a single button that cycles auto -> block -> manual. */
     protected void addTransferModeCycleButton(int rx, int ry, int width) {
-        this.transferCycleButton = place(Button.builder(Component.empty(), button -> {
+        this.transferCycleButton = place(textured(Component.empty(), button -> {
             TransferMode current = TransferMode.byId(getMenu().getMenuData(SearedMenuData.TRANSFER_MODE));
             TransferMode next = TransferMode.values()[(current.ordinal() + 1) % TransferMode.values().length];
             sendControl(AbstractSearedOutputBlockEntity.ACTION_SET_TRANSFER_MODE, next.ordinal());
-        }).bounds(0, 0, width, BUTTON_HEIGHT).build(), rx, ry);
+        }, width), rx, ry);
     }
 
     /** Adds the manual "return once" button. */
@@ -272,9 +296,8 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
 
     /** Adds the manual "return once" button with a custom translation key. */
     protected void addManualButton(int rx, int ry, int width, String translationKey) {
-        place(Button.builder(Component.translatable(translationKey),
-                        button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_MANUAL_TRANSFER, 0))
-                .bounds(0, 0, width, BUTTON_HEIGHT).build(), rx, ry);
+        place(textured(Component.translatable(translationKey),
+                        button -> sendControl(AbstractSearedOutputBlockEntity.ACTION_MANUAL_TRANSFER, 0), width), rx, ry);
     }
 
     /** Adds the numeric input box plus MAX and apply buttons at the given offset from the GUI origin. */
@@ -292,12 +315,11 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
                 : Integer.toString(Math.max(current, 0)));
         place(this.limitBox, rx + 8, ry);
 
-        place(Button.builder(Component.translatable("gui.tinkers_rainbow.seared_output.limit.max"),
-                        button -> applyLimit(AbstractSearedOutputBlockEntity.LIMIT_UNLIMITED))
-                .bounds(0, 0, 34, BUTTON_HEIGHT).build(), rx + 72, ry - 1);
-        place(Button.builder(Component.translatable("gui.tinkers_rainbow.seared_output.limit.apply"),
-                        button -> applyLimit(parseLimit()))
-                .bounds(0, 0, 58, BUTTON_HEIGHT).build(), rx + 110, ry - 1);
+        place(textured(Component.translatable("gui.tinkers_rainbow.seared_output.limit.max"),
+                        button -> applyLimit(AbstractSearedOutputBlockEntity.LIMIT_UNLIMITED), 34), rx + 72, ry - 1);
+        // 宽度收窄到 36（110..146），避免和焦黑接口右侧的升级插槽（x=150）重叠
+        place(textured(Component.translatable("gui.tinkers_rainbow.seared_output.limit.apply"),
+                        button -> applyLimit(parseLimit()), 36), rx + 110, ry - 1);
     }
 
     protected void sendControl(int action, int value) {
@@ -307,6 +329,12 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
     // ------------------------------------------------------------------
     // limit box logic (includes the MAX fix)
     // ------------------------------------------------------------------
+
+    /** 服务端同步过来的最大返回数量（冷却平衡模式下受并行升级限制）。 */
+    protected int getMaxLimit() {
+        int max = getMenu().getMenuData(SearedMenuData.MAX_LIMIT);
+        return max <= 0 ? AbstractSearedOutputBlockEntity.MAX_ENTERABLE_LIMIT : max;
+    }
 
     /** Reads the box defensively: anything that is not a non-negative integer becomes 0. */
     protected int parseLimit() {
@@ -325,8 +353,9 @@ public abstract class AbstractSearedOutputScreen<M extends AbstractContainerMenu
             if (value <= 0L) {
                 return AbstractSearedOutputBlockEntity.LIMIT_PAUSED;
             }
-            if (value >= AbstractSearedOutputBlockEntity.MAX_ENTERABLE_LIMIT) {
-                return AbstractSearedOutputBlockEntity.MAX_ENTERABLE_LIMIT;
+            int max = getMaxLimit();
+            if (value >= max) {
+                return max;
             }
             return (int) value;
         } catch (NumberFormatException ignored) {
