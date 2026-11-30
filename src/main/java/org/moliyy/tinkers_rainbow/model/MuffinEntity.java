@@ -59,7 +59,7 @@ public class MuffinEntity extends TamableAnimal {
     public boolean doHurtTarget(Entity entity) {
         boolean success = super.doHurtTarget(entity);
         if (success && entity instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 2), this);
+            living.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 4), this);
         }
         return success;
     }
@@ -113,9 +113,9 @@ public class MuffinEntity extends TamableAnimal {
 
     public static AttributeSupplier.Builder createAttributes() {
         return TamableAnimal.createLivingAttributes()
-                .add(Attributes.MAX_HEALTH, 20.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.3D)
-                .add(Attributes.ATTACK_DAMAGE, 3.0D)
+                .add(Attributes.MAX_HEALTH, 100.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.4D)
+                .add(Attributes.ATTACK_DAMAGE, 6.0D)
                 .add(Attributes.FOLLOW_RANGE, 24.0D);
     }
 

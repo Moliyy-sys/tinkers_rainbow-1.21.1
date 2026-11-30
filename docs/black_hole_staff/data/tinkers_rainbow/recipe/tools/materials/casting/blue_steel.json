@@ -1,0 +1,15 @@
+{
+  "type": "tconstruct:material_fluid",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/blue_steel"
+    }
+  ],
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_blue_steel"
+  },
+  "output": "tinkers_rainbow:blue_steel",
+  "temperature": 800
+}
