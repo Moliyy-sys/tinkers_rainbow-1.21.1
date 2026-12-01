@@ -3,22 +3,28 @@
   "category": "misc",
   "key": {
     "G": {
-      "item": "minecraft:gold_ingot"
+      "item": "tconstruct:manyullyn_ingot"
     },
     "D": {
       "item": "minecraft:diamond"
     },
     "R": {
-      "item": "minecraft:redstone"
+      "item": "minecraft:ender_eye"
     },
     "S": {
       "item": "tinkers_rainbow:upgrade_basic_speed"
+    },
+    "Z": {
+      "item": "minecraft:echo_shard"
+    },
+    "K": {
+      "item": "tconstruct:knightslime_ingot"
     }
   },
   "pattern": [
-    "GDG",
-    "RSR",
-    "GDG"
+    "ZDZ",
+    "SRS",
+    "GKG"
   ],
   "result": {
     "count": 1,

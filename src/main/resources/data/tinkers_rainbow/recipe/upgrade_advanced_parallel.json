@@ -3,22 +3,28 @@
   "category": "misc",
   "key": {
     "C": {
-      "item": "minecraft:copper_ingot"
+      "item": "tconstruct:queens_slime_ingot"
     },
     "G": {
-      "item": "minecraft:gold_ingot"
+      "item": "tconstruct:hepatizon_ingot"
     },
     "R": {
       "item": "minecraft:redstone"
     },
     "S": {
       "item": "tinkers_rainbow:upgrade_basic_parallel"
+    },
+    "Z": {
+      "item": "minecraft:echo_shard"
+    },
+    "K": {
+      "item": "tconstruct:knightslime_ingot"
     }
   },
   "pattern": [
-    "CGC",
-    "RSR",
-    "CGC"
+    "CKC",
+    "SRS",
+    "ZGZ"
   ],
   "result": {
     "count": 1,

@@ -18,7 +18,7 @@ public final class Ae2ClientIntegration {
         if (!TinkersRainbow.isAe2Loaded()) {
             return;
         }
-        event.register(Ae2Integration.SEARED_PATTERN_INTERFACE_MENU.get(),
-                SearedPatternInterfaceScreen::new);
+        event.register(Ae2Integration.seared_interface_MENU.get(),
+                SearedInterfaceScreen::new);
     }
 }

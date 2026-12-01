@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "in_structure=false": {
+      "model": "tinkers_rainbow:block/seared_interface"
+    },
+    "in_structure=true": {
+      "model": "tinkers_rainbow:block/seared_interface_active"
+    }
+  }
+}

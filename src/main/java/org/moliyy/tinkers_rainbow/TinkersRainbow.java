@@ -1,8 +1,11 @@
 package org.moliyy.tinkers_rainbow;
 
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import org.moliyy.tinkers_rainbow.blocks.RainbowBlocks;
 import org.moliyy.tinkers_rainbow.cooler.CoolerRegistry;
@@ -106,6 +109,8 @@ public class TinkersRainbow {
         modEventBus.addListener(SearedControlPayload::register);
         modEventBus.addListener(org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload::register);
 
+        modEventBus.addListener(TinkersRainbow::onAddPackFinders);
+
         RainbowBlocks.BLOCKS.register(modEventBus);
 
         RainbowItems.ITEMS.register(modEventBus);
@@ -142,6 +147,20 @@ public class TinkersRainbow {
         modContainer.registerConfig(ModConfig.Type.CLIENT, Config.SPEC);
     }
 
+    private static void onAddPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() == PackType.CLIENT_RESOURCES) {
+            event.addPackFinders(
+                    ResourceLocation.fromNamespaceAndPath(MODID, "resourcepacks/old_moliyy_texture"),
+                    PackType.CLIENT_RESOURCES,
+                    Component.literal("Old Moliyy Texture"),
+                    PackSource.BUILT_IN,
+                    false,
+                    Pack.Position.TOP
+            );
+        }
+    }
+
+
     private void commonSetup(FMLCommonSetupEvent event) {
 
         LOGGER.info("HELLO FROM COMMON SETUP");
@@ -171,4 +190,5 @@ public class TinkersRainbow {
     public void onServerStarting(ServerStartingEvent event) {
         LOGGER.info("HELLO from server starting");
     }
+
 }

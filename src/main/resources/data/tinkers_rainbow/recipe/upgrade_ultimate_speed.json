@@ -6,19 +6,22 @@
       "item": "minecraft:netherite_ingot"
     },
     "D": {
-      "item": "minecraft:diamond"
+      "item": "minecraft:heart_of_the_sea"
     },
     "U": {
       "item": "tinkers_rainbow:upgrade_advanced_speed"
     },
     "S": {
       "item": "minecraft:nether_star"
+    },
+    "C": {
+      "item": "tconstruct:cinderslime_ingot"
     }
   },
   "pattern": [
     "NDN",
     "USU",
-    "NDN"
+    "CDC"
   ],
   "result": {
     "count": 1,

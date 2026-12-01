@@ -152,7 +152,7 @@
   "item.tinkers_rainbow.tsukuyo_ingot": "月咏锭",
   "item.tinkers_rainbow.juri_ingot": "朱莉锭",
   "item.tinkers_rainbow.rio_ingot": "莉音锭",
-  "item.tinkers_rainbow.marcoot_ingot": "莉音锭",
+  "item.tinkers_rainbow.marcoot_ingot": "马鲁库特锭",
   "item.tinkers_rainbow.molten_blue_steel_bucket": "熔融蓝钢桶",
   "item.tinkers_rainbow.molten_gene_metal_bucket": "熔融基因金属桶",
   "item.tinkers_rainbow.molten_aurora_crystal_bucket": "熔融极光水晶桶",
@@ -208,8 +208,8 @@
   "gui.tinkers_rainbow.hud_editor.instructions": "拖拽冷却条调整位置，按 ESC 保存并退出",
   "key.categories.tinkers_rainbow": "匠魂彩虹",
   "key.tinkers_rainbow.edit_hud": "编辑冷却条位置",
-  "block.tinkers_rainbow.seared_pattern_interface": "焦黑样板接口",
-  "gui.tinkers_rainbow.seared_pattern_interface": "焦黑样板接口",
+  "block.tinkers_rainbow.seared_interface": "焦黑接口",
+  "gui.tinkers_rainbow.seared_interface": "焦黑接口",
   "item.tinkers_rainbow.eligma": "神明文字碎片",
   "block.tinkers_rainbow.eligma_ore": "神明文字碎片矿石",
   "block.tinkers_rainbow.deepslate_eligma_ore": "深层神明文字碎片矿石",
@@ -453,5 +453,6 @@
   "tinkers_rainbow.configuration.fuel_generator.tooltip": "燃液发电仓相关数值。",
   "tinkers_rainbow.configuration.cooling_balance.tooltip": "冷却平衡模式相关数值。",
   "tinkers_rainbow.configuration.cooldown_bar.tooltip": "屏幕冷却条的位置设置。",
-  "tinkers_rainbow.configuration.shield_bar.tooltip": "屏幕护盾条的位置设置。"
+  "tinkers_rainbow.configuration.shield_bar.tooltip": "屏幕护盾条的位置设置。",
+  "block.tinkers_rainbow.seared_pattern_interface": "焦黑接口（旧版）"
 }

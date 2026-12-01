@@ -209,8 +209,8 @@
   "gui.tinkers_rainbow.hud_editor.instructions": "Drag the cooldown bar to adjust its position, press ESC to save and exit",
   "key.categories.tinkers_rainbow": "Tinkers' Rainbow",
   "key.tinkers_rainbow.edit_hud": "Edit Cooldown Bar HUD",
-  "block.tinkers_rainbow.seared_pattern_interface": "Seared Pattern Interface",
-  "gui.tinkers_rainbow.seared_pattern_interface": "Seared Pattern Interface",
+  "block.tinkers_rainbow.seared_interface": "Seared Interface",
+  "gui.tinkers_rainbow.seared_interface": "Seared Interface",
   "item.tinkers_rainbow.eligma": "Eligma",
   "block.tinkers_rainbow.eligma_ore": "Eligma Ore",
   "block.tinkers_rainbow.deepslate_eligma_ore": "Deepslate Eligma Ore",
@@ -405,5 +405,6 @@
   "tinkers_rainbow.configuration.basic_parallel_percent": "Basic parallel upgrade: +% generation (fuel efficiency)",
   "tinkers_rainbow.configuration.advanced_parallel_percent": "Advanced parallel upgrade: +% generation (fuel efficiency)",
   "tinkers_rainbow.configuration.enabled": "Enable cooling balance mode",
-  "tinkers_rainbow.configuration.generation_formula.tooltip": "Generation formula: X = fuel mB per tick, Y = fuel temperature. Supports + - * / % ^ and parentheses. Default X*Y/2."
+  "tinkers_rainbow.configuration.generation_formula.tooltip": "Generation formula: X = fuel mB per tick, Y = fuel temperature. Supports + - * / % ^ and parentheses. Default X*Y/2.",
+  "block.tinkers_rainbow.seared_pattern_interface": "Seared Interface (Legacy)"
 }

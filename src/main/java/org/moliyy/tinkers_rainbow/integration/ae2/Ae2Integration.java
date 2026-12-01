@@ -34,24 +34,42 @@ public final class Ae2Integration {
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, TinkersRainbow.MODID);
 
-    public static final DeferredBlock<SearedPatternInterfaceBlock> SEARED_PATTERN_INTERFACE = BLOCKS.register(
-            "seared_pattern_interface", () -> new SearedPatternInterfaceBlock(BlockBehaviour.Properties.of()
+    /** 旧 id：只用于兼容已经放置在世界里的焦黑接口，不进入创造模式物品栏、也没有配方。 */
+    public static final String LEGACY_ID = "seared_pattern_interface";
+
+    public static final DeferredBlock<SearedInterfaceBlock> seared_interface = BLOCKS.register(
+            "seared_interface", () -> new SearedInterfaceBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY)
                     .strength(3.0F, 9.0F)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.STONE)));
 
-    public static final DeferredItem<BlockItem> SEARED_PATTERN_INTERFACE_ITEM =
-            ITEMS.registerSimpleBlockItem(SEARED_PATTERN_INTERFACE);
+    /**
+     * 兼容方块：旧版本把焦黑接口注册为 {@code seared_pattern_interface}。重命名后旧存档里的方块会变成空气，
+     * 这里保留同一个 id 作为别名（共用方块实体类型），旧存档可以无缝继续使用；新玩家只会看到
+     * {@code seared_interface}。
+     */
+    public static final DeferredBlock<SearedInterfaceBlock> legacy_seared_interface = BLOCKS.register(
+            LEGACY_ID, () -> new SearedInterfaceBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY)
+                    .strength(3.0F, 9.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.STONE)));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SearedPatternInterfaceBlockEntity>>
-            SEARED_PATTERN_INTERFACE_BLOCK_ENTITY = BLOCK_ENTITIES.register("seared_pattern_interface",
-            () -> BlockEntityType.Builder.of(SearedPatternInterfaceBlockEntity::new,
-                    SEARED_PATTERN_INTERFACE.get()).build(null));
+    public static final DeferredItem<BlockItem> seared_interface_ITEM =
+            ITEMS.registerSimpleBlockItem(seared_interface);
 
-    public static final DeferredHolder<MenuType<?>, MenuType<SearedPatternInterfaceMenu>>
-            SEARED_PATTERN_INTERFACE_MENU = MENUS.register("seared_pattern_interface",
-            () -> IMenuTypeExtension.create(SearedPatternInterfaceMenu::new));
+    public static final DeferredItem<BlockItem> legacy_seared_interface_ITEM =
+            ITEMS.registerSimpleBlockItem(legacy_seared_interface);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SearedInterfaceBlockEntity>>
+            seared_interface_BLOCK_ENTITY = BLOCK_ENTITIES.register("seared_interface",
+            () -> BlockEntityType.Builder.of(SearedInterfaceBlockEntity::new,
+                    seared_interface.get(), legacy_seared_interface.get()).build(null));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<SearedInterfaceMenu>>
+            seared_interface_MENU = MENUS.register("seared_interface",
+            () -> IMenuTypeExtension.create(SearedInterfaceMenu::new));
 
     private Ae2Integration() {
     }
@@ -68,7 +86,7 @@ public final class Ae2Integration {
 
     private static void addCreativeTabItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(TinkersRainbow.RAINBOW_TAB.getKey())) {
-            event.accept(SEARED_PATTERN_INTERFACE_ITEM.get());
+            event.accept(seared_interface_ITEM.get());
         }
     }
 
@@ -79,15 +97,15 @@ public final class Ae2Integration {
      */
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST,
-                SEARED_PATTERN_INTERFACE_BLOCK_ENTITY.get(),
+                seared_interface_BLOCK_ENTITY.get(),
                 (blockEntity, context) -> blockEntity);
         // I/O bridge: external automation (AE interfaces, pipes, hoppers) can push items/fluids into the
         // smeltery through the interface. Output is handled by the interface itself through the ME network.
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
-                SEARED_PATTERN_INTERFACE_BLOCK_ENTITY.get(),
+                seared_interface_BLOCK_ENTITY.get(),
                 (blockEntity, context) -> blockEntity.getItemInputHandler());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
-                SEARED_PATTERN_INTERFACE_BLOCK_ENTITY.get(),
+                seared_interface_BLOCK_ENTITY.get(),
                 (blockEntity, context) -> blockEntity.getFluidInputHandler());
     }
 }

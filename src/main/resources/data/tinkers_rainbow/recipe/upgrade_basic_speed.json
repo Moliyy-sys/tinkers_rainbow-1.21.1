@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "I": {
-      "item": "minecraft:iron_ingot"
+      "item": "tconstruct:obsidian_pane"
     },
     "R": {
-      "item": "minecraft:redstone"
+      "item": "tconstruct:clear_glass"
     },
     "G": {
-      "item": "minecraft:gold_ingot"
+      "item": "tconstruct:seared_heater"
     }
   },
   "pattern": [

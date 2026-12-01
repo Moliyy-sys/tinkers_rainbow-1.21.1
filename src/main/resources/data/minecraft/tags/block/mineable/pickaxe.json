@@ -4,7 +4,7 @@
     "tinkers_rainbow:blue_steel_deepslate_ore",
     "tinkers_rainbow:blue_steel_block",
     {
-      "id": "tinkers_rainbow:seared_pattern_interface",
+      "id": "tinkers_rainbow:seared_interface",
       "required": false
     },
     "tinkers_rainbow:eligma_ore",
@@ -21,6 +21,10 @@
       "id": "tinkers_rainbow:high_speed_cooler",
       "required": false
     },
-    "tinkers_rainbow:fuel_generator"
+    "tinkers_rainbow:fuel_generator",
+    {
+      "id": "tinkers_rainbow:seared_pattern_interface",
+      "required": false
+    }
   ]
 }

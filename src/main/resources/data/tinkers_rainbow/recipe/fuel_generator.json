@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "I": {
-      "item": "minecraft:iron_ingot"
+      "item": "minecraft:redstone_block"
     },
     "R": {
-      "item": "minecraft:redstone"
+      "item": "tconstruct:seared_fuel_tank"
     },
     "C": {
-      "item": "minecraft:copper_block"
+      "item": "tconstruct:smeltery_controller"
     }
   },
   "pattern": [

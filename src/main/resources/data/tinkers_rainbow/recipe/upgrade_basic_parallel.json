@@ -10,12 +10,15 @@
     },
     "R": {
       "item": "minecraft:redstone"
+    },
+    "P":{
+      "item":"tconstruct:amethyst_bronze_block"
     }
   },
   "pattern": [
     "ICI",
-    "CRC",
-    "ICI"
+    "PRP",
+    "PCP"
   ],
   "result": {
     "count": 1,

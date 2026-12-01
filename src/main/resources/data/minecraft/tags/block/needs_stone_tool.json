@@ -1,13 +1,17 @@
 {
   "values": [
     {
-      "id": "tinkers_rainbow:seared_pattern_interface",
+      "id": "tinkers_rainbow:seared_interface",
       "required": false
     },
     {
       "id": "tinkers_rainbow:high_speed_cooler",
       "required": false
     },
-    "tinkers_rainbow:fuel_generator"
+    "tinkers_rainbow:fuel_generator",
+    {
+      "id": "tinkers_rainbow:seared_pattern_interface",
+      "required": false
+    }
   ]
 }

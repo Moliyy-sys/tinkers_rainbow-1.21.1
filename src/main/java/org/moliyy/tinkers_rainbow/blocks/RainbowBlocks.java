@@ -36,16 +36,35 @@ public class RainbowBlocks {
                     .mapColor(MapColor.METAL).strength(5.0F, 6.0F)
                     .requiresCorrectToolForDrops().sound(SoundType.METAL));
 
-    public static final DeferredBlock<Block> ELIGMA_ORE = registerOre("eligma_ore", MapColor.COLOR_PURPLE, false);
-    public static final DeferredBlock<Block> DEEPSLATE_ELIGMA_ORE = registerOre("deepslate_eligma_ore", MapColor.DEEPSLATE, true);
-    public static final DeferredBlock<Block> PYROXENES_ORE = registerOre("pyroxenes_ore", MapColor.COLOR_CYAN, false);
-    public static final DeferredBlock<Block> DEEPSLATE_PYROXENES_ORE = registerOre("deepslate_pyroxenes_ore", MapColor.DEEPSLATE, true);
-    public static final DeferredBlock<Block> ORANGE_GEM_ORE = registerOre("orange_gem_ore", MapColor.COLOR_ORANGE, false);
-    public static final DeferredBlock<Block> DEEPSLATE_ORANGE_GEM_ORE = registerOre("deepslate_orange_gem_ore", MapColor.DEEPSLATE, true);
-    public static final DeferredBlock<Block> CHROMATIC_NODE_ORE = registerOre("chromatic_node_ore", MapColor.COLOR_MAGENTA, false);
-    public static final DeferredBlock<Block> DEEPSLATE_CHROMATIC_NODE_ORE = registerOre("deepslate_chromatic_node_ore", MapColor.DEEPSLATE, true);
-    public static final DeferredBlock<Block> MARINE_ORB_ORE = registerOre("marine_orb_ore", MapColor.COLOR_BLUE, false);
-    public static final DeferredBlock<Block> DEEPSLATE_MARINE_ORB_ORE = registerOre("deepslate_marine_orb_ore", MapColor.DEEPSLATE, true);
+    public static final DeferredBlock<Block> ELIGMA_ORE =
+            registerOre("eligma_ore", MapColor.COLOR_PURPLE, false);
+
+    public static final DeferredBlock<Block> DEEPSLATE_ELIGMA_ORE =
+            registerOre("deepslate_eligma_ore", MapColor.DEEPSLATE, true);
+
+    public static final DeferredBlock<Block> PYROXENES_ORE =
+            registerOre("pyroxenes_ore", MapColor.COLOR_CYAN, false);
+
+    public static final DeferredBlock<Block> DEEPSLATE_PYROXENES_ORE =
+            registerOre("deepslate_pyroxenes_ore", MapColor.DEEPSLATE, true);
+
+    public static final DeferredBlock<Block> ORANGE_GEM_ORE =
+            registerOre("orange_gem_ore", MapColor.COLOR_ORANGE, false);
+
+    public static final DeferredBlock<Block> DEEPSLATE_ORANGE_GEM_ORE =
+            registerOre("deepslate_orange_gem_ore", MapColor.DEEPSLATE, true);
+
+    public static final DeferredBlock<Block> CHROMATIC_NODE_ORE =
+            registerOre("chromatic_node_ore", MapColor.COLOR_MAGENTA, false);
+
+    public static final DeferredBlock<Block> DEEPSLATE_CHROMATIC_NODE_ORE =
+            registerOre("deepslate_chromatic_node_ore", MapColor.DEEPSLATE, true);
+
+    public static final DeferredBlock<Block> MARINE_ORB_ORE =
+            registerOre("marine_orb_ore", MapColor.COLOR_BLUE, false);
+
+    public static final DeferredBlock<Block> DEEPSLATE_MARINE_ORB_ORE =
+            registerOre("deepslate_marine_orb_ore", MapColor.DEEPSLATE, true);
 
     private static DeferredBlock<Block> registerOre(String name, MapColor mapColor, boolean deepslate) {
         DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name, BlockBehaviour.Properties.of()

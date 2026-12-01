@@ -10,12 +10,15 @@
     },
     "B": {
       "item": "tconstruct:seared_basin"
+    },
+    "M": {
+      "item": "tconstruct:rose_gold_ingot"
     }
   },
   "pattern": [
-    "DDD",
+    "MDM",
     "TDB",
-    "DDD"
+    "MDM"
   ],
   "result": {
     "count": 1,
