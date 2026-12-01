@@ -94,6 +94,10 @@ public class TinkersRainbow {
 
                         output.accept(org.moliyy.tinkers_rainbow.cooler.CoolerRegistry.HIGH_SPEED_COOLER_ITEM.get());
 
+                        output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BLUE_STEEL_CRATE_ITEM.get());
+
+                        output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.SOPHISTICATED_CRATE_ITEM.get());
+
                         output.accept(org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.FUEL_GENERATOR_ITEM.get());
 
                         org.moliyy.tinkers_rainbow.upgrade.UpgradeItems.ITEMS.getEntries()
@@ -107,6 +111,7 @@ public class TinkersRainbow {
 
         // GUI -> server sync for the seared pattern interface output limit
         modEventBus.addListener(SearedControlPayload::register);
+        modEventBus.addListener(org.moliyy.tinkers_rainbow.crate.CrateTogglePayload::register);
         modEventBus.addListener(org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload::register);
 
         modEventBus.addListener(TinkersRainbow::onAddPackFinders);
@@ -128,6 +133,8 @@ public class TinkersRainbow {
         RainbowEntityTypes.register(modEventBus);
 
         CoolerRegistry.init(modEventBus);
+
+        org.moliyy.tinkers_rainbow.crate.CrateRegistry.init(modEventBus);
 
         org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.init(modEventBus);
 

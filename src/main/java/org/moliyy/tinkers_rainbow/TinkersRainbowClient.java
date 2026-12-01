@@ -77,6 +77,13 @@ public class TinkersRainbowClient {
                 org.moliyy.tinkers_rainbow.cooler.client.HighSpeedCoolerScreen::new);
         event.register(org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.FUEL_GENERATOR_MENU.get(),
                 org.moliyy.tinkers_rainbow.generator.client.FuelGeneratorScreen::new);
+        event.register(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BLUE_STEEL_CRATE_MENU.get(),
+                org.moliyy.tinkers_rainbow.crate.client.BlueSteelCrateScreen::new);
+        if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedstorage")) {
+            event.register((net.minecraft.world.inventory.MenuType) org.moliyy.tinkers_rainbow.crate.CrateRegistry
+                            .SOPHISTICATED_CRATE_GUI.get(),
+                    net.p3pp3rf1y.sophisticatedstorage.client.gui.StorageScreen::constructScreen);
+        }
         if (!TinkersRainbow.isAe2Loaded()) {
             return;
         }
@@ -200,6 +207,8 @@ public class TinkersRainbowClient {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(RainbowEntityTypes.MUFFIN.get(), MuffinRenderer::new);
+        event.registerEntityRenderer(RainbowEntityTypes.FRUIT_PROJECTILE.get(),
+                net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(
                 org.moliyy.tinkers_rainbow.entity.FunnelEntities.FUNNEL.get(),
                 org.moliyy.tinkers_rainbow.client.FunnelRenderer::new);

@@ -19,6 +19,15 @@ public final class GenerationFormula {
 
     /** 计算公式结果；非法公式/非法结果返回 -1。 */
     public static double evaluate(String formula, double x, double y) {
+        double value = org.moliyy.tinkers_rainbow.utils.FormulaParser.evaluate(formula,
+                java.util.Map.of('X', x, 'Y', y));
+        return Double.isNaN(value) ? -1.0D : value;
+    }
+
+    /**
+     * 旧实现保留在下方（现已由通用公式解析器替代）。
+     */
+    private static double evaluateLegacy(String formula, double x, double y) {
         if (formula == null || formula.isBlank()) {
             return -1.0D;
         }

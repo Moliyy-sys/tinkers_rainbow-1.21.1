@@ -21,7 +21,6 @@ public class DataGenerators {
         }
 
         if (event.includeServer()) {
-            gen.addProvider(true, new ModBlockTagsProvider(output, lookup, efh));
             gen.addProvider(true, new ModLootTableProvider(output, lookup));
             gen.addProvider(true, new ModWorldGenProvider(output, lookup));
         }

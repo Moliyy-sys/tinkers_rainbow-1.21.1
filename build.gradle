@@ -176,6 +176,9 @@ dependencies {
 
     implementation "curse.maven:mmmmmmmmmmmm-225738:8903254"
     implementation "curse.maven:selene-499980:9519534"
+
+    implementation "curse.maven:sophisticated-core-618298:9893448"
+    implementation "curse.maven:sophisticated-storage-619320:9922514"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

@@ -97,6 +97,10 @@ public class RainbowItems {
     public static final DeferredItem<Item> MARCOOT_INGOT =
             ITEMS.registerSimpleItem("marcoot_ingot");
 
+    /** 苹果锭：3 级匠魂材料，由苹果熔炼/合成而来。 */
+    public static final DeferredItem<Item> APPLE_INGOT =
+            ITEMS.registerSimpleItem("apple_ingot");
+
      public static final DeferredItem<Item> ORANGE =
              ITEMS.register("orange",
                      () -> new Item(new Item.Properties()

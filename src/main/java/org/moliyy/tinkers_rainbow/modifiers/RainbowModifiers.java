@@ -95,6 +95,9 @@ public class RainbowModifiers {
     public RainbowModifiers() {
     }
 
+    public static final StaticModifier<FruitGlutModifier> fruit_glut =
+            MODIFIERS.register("fruit_glut", FruitGlutModifier::new);
+
     public static void init(IEventBus modEventBus) {
         MODIFIERS.register(modEventBus);
     }

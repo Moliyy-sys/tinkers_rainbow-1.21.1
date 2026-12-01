@@ -454,5 +454,22 @@
   "tinkers_rainbow.configuration.cooling_balance.tooltip": "冷却平衡模式相关数值。",
   "tinkers_rainbow.configuration.cooldown_bar.tooltip": "屏幕冷却条的位置设置。",
   "tinkers_rainbow.configuration.shield_bar.tooltip": "屏幕护盾条的位置设置。",
-  "block.tinkers_rainbow.seared_pattern_interface": "焦黑接口（旧版）"
+  "block.tinkers_rainbow.seared_pattern_interface": "焦黑接口（旧版）",
+  "item.tinkers_rainbow.apple_ingot": "苹果锭",
+  "material.tinkers_rainbow.apple_ingot": "苹果",
+  "modifier.tinkers_rainbow.fruit_glut": "水果滞销",
+  "modifier.tinkers_rainbow.fruit_glut.flavor": "水果滞销：优先把背包里的水果当箭射出去，伤害由水果的饱食度与饱和度决定。",
+  "block.tinkers_rainbow.blue_steel_crate": "蓝钢板条箱",
+  "tinkers_rainbow.configuration.fruit_glut": "水果滞销",
+  "tinkers_rainbow.configuration.damage_formula": "伤害公式（X=饱食度，Y=饱和度，S=弹射伤害，L=词条等级）",
+  "tinkers_rainbow.configuration.damage_formula.tooltip": "水果滞销的伤害公式。可用变量：X = 水果饱食度；Y = 水果饱和度；S = 弓/弩的弹射伤害属性；L = 词条等级。支持 + - * / % ^ 与括号，默认 X + Y。",
+  "tinkers_rainbow.configuration.blue_steel_crate": "蓝钢板条箱",
+  "tinkers_rainbow.configuration.sophisticated_upgrades": "启用精妙存储升级槽（5 格）",
+  "tinkers_rainbow.configuration.sophisticated_upgrades.tooltip": "开启后蓝钢板条箱左侧会出现 5 个升级槽，可安装精妙存储的升级插件（如堆叠升级、磁铁升级）。",
+  "tinkers_rainbow.configuration.magnet_radius": "磁铁升级作用半径",
+  "tinkers_rainbow.configuration.magnet_radius.tooltip": "安装了磁铁升级时，箱子会自动吸取该半径内的掉落物。",
+  "gui.tinkers_rainbow.blue_steel_crate.packed": "已封装：现在可以安全挖掘",
+  "gui.tinkers_rainbow.blue_steel_crate.need_tape": "箱子内有物品，请先用包装带封装后再挖掘",
+  "gui.tinkers_rainbow.blue_steel_crate.search": "搜索：中文 / 英文 / 拼音 / 首字母",
+  "block.tinkers_rainbow.sophisticated_blue_steel_crate": "精妙蓝钢板条箱"
 }

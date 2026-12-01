@@ -76,6 +76,9 @@ public class Config {
         public final ModConfigSpec.IntValue fuelGeneratorBasicParallelPercent;
         public final ModConfigSpec.IntValue fuelGeneratorAdvancedParallelPercent;
 
+        /** 水果滞销：伤害公式，变量 X=饱食度 Y=饱和度 S=弹射伤害 L=等级。 */
+        public final ModConfigSpec.ConfigValue<String> fruitGlutDamageFormula;
+
         /** 冷却平衡模式：开启后冷却器/接口改走冷却时间 + 升级插件逻辑。 */
         public final ModConfigSpec.BooleanValue coolingBalanceEnabled;
         public final ModConfigSpec.IntValue upgradeBasicSpeedPercent;
@@ -180,7 +183,16 @@ public class Config {
                     .defineInRange("advanced_parallel_percent", 20, 0, 1000);
                         builder.pop();
 
-                        builder.push("cooling_balance");
+                        builder.push("fruit_glut");
+            fruitGlutDamageFormula = builder.comment(
+                            "Damage formula for the Fruit Glut (水果滞销) trait.",
+                            "Variables: X = food nutrition (饱食度), Y = food saturation (饱和度),",
+                            "S = tool projectile damage stat, L = modifier level.",
+                            "Supports + - * / % ^ and parentheses. Default: X + Y")
+                    .define("damage_formula", "X + Y");
+            builder.pop();
+
+            builder.push("cooling_balance");
             coolingBalanceEnabled = builder.comment(
                             "Enable the cooling balance mode: cooler and seared interface wait for the",
                             "vanilla casting cooldown and support 4 upgrade slots.")

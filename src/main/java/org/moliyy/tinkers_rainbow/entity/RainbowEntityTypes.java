@@ -25,6 +25,14 @@ public class RainbowEntityTypes {
                     .build("muffin")
     );
 
+    public static final DeferredHolder<EntityType<?>, EntityType<FruitProjectile>> FRUIT_PROJECTILE =
+            ENTITY_TYPES.register("fruit_projectile",
+                    () -> EntityType.Builder.<FruitProjectile>of(FruitProjectile::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F)
+                            .clientTrackingRange(4)
+                            .updateInterval(10)
+                            .build("fruit_projectile"));
+
     public static void register(IEventBus eventBus) {
 
         org.moliyy.tinkers_rainbow.entity.FunnelEntities.init();

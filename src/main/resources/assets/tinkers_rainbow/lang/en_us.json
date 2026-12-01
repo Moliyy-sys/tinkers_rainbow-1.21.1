@@ -406,5 +406,22 @@
   "tinkers_rainbow.configuration.advanced_parallel_percent": "Advanced parallel upgrade: +% generation (fuel efficiency)",
   "tinkers_rainbow.configuration.enabled": "Enable cooling balance mode",
   "tinkers_rainbow.configuration.generation_formula.tooltip": "Generation formula: X = fuel mB per tick, Y = fuel temperature. Supports + - * / % ^ and parentheses. Default X*Y/2.",
-  "block.tinkers_rainbow.seared_pattern_interface": "Seared Interface (Legacy)"
+  "block.tinkers_rainbow.seared_pattern_interface": "Seared Interface (Legacy)",
+  "item.tinkers_rainbow.apple_ingot": "Apple Ingot",
+  "material.tinkers_rainbow.apple_ingot": "Apple",
+  "modifier.tinkers_rainbow.fruit_glut": "Unsold Fruit",
+  "modifier.tinkers_rainbow.fruit_glut.flavor": "Unsold Fruit: fires fruit from your inventory as ammo; damage is based on the fruit's hunger and saturation.",
+  "block.tinkers_rainbow.blue_steel_crate": "Blue Steel Crate",
+  "tinkers_rainbow.configuration.fruit_glut": "Fruit Glut",
+  "tinkers_rainbow.configuration.damage_formula": "Damage formula (X=nutrition, Y=saturation, S=projectile damage, L=level)",
+  "tinkers_rainbow.configuration.damage_formula.tooltip": "Damage formula for Fruit Glut. Variables: X = food nutrition, Y = food saturation, S = tool projectile damage stat, L = modifier level. Supports + - * / % ^ and parentheses; default X + Y.",
+  "tinkers_rainbow.configuration.blue_steel_crate": "Blue Steel Crate",
+  "tinkers_rainbow.configuration.sophisticated_upgrades": "Enable Sophisticated Storage upgrade slots (5)",
+  "tinkers_rainbow.configuration.sophisticated_upgrades.tooltip": "Adds 5 upgrade slots on the left side of the Blue Steel Crate GUI for Sophisticated Storage upgrades (stack, magnet, ...).",
+  "tinkers_rainbow.configuration.magnet_radius": "Magnet upgrade pickup radius",
+  "tinkers_rainbow.configuration.magnet_radius.tooltip": "Radius used by the magnet upgrade to pull dropped items into the crate.",
+  "gui.tinkers_rainbow.blue_steel_crate.packed": "Packed: safe to mine now",
+  "gui.tinkers_rainbow.blue_steel_crate.need_tape": "The crate contains items - pack it with packing tape before mining",
+  "gui.tinkers_rainbow.blue_steel_crate.search": "Search: name / id / pinyin / initials",
+  "block.tinkers_rainbow.sophisticated_blue_steel_crate": "Sophisticated Blue Steel Crate"
 }

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:fruit",
+    "#c:foods/fruit",
+    "tinkers_rainbow:apple_slices",
+    "tinkers_rainbow:orange_segments",
+    "minecraft:melon_slice"
+  ]
+}
