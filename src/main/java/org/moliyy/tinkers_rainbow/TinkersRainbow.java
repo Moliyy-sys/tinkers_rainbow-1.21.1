@@ -96,6 +96,10 @@ public class TinkersRainbow {
 
                         output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BLUE_STEEL_CRATE_ITEM.get());
 
+                        output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BASIC_STACK_UPGRADE.get());
+                        output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.ADVANCED_STACK_UPGRADE.get());
+                        output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.SUPER_STACK_UPGRADE.get());
+
                         output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.SOPHISTICATED_CRATE_ITEM.get());
 
                         output.accept(org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.FUEL_GENERATOR_ITEM.get());
@@ -111,7 +115,7 @@ public class TinkersRainbow {
 
         // GUI -> server sync for the seared pattern interface output limit
         modEventBus.addListener(SearedControlPayload::register);
-        modEventBus.addListener(org.moliyy.tinkers_rainbow.crate.CrateTogglePayload::register);
+        modEventBus.addListener(org.moliyy.tinkers_rainbow.crate.CrateSortPayload::register);
         modEventBus.addListener(org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload::register);
 
         modEventBus.addListener(TinkersRainbow::onAddPackFinders);

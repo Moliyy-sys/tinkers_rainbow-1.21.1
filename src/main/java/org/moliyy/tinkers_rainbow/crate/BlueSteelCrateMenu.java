@@ -66,7 +66,17 @@ public class BlueSteelCrateMenu extends AbstractContainerMenu {
                 for (int column = 0; column < BlueSteelCrateBlockEntity.COLUMNS; column++) {
                     int index = column + row * BlueSteelCrateBlockEntity.COLUMNS;
                     this.addSlot(new Slot(plain, index,
-                            GRID_X + column * 18, GRID_Y + row * 18));
+                            GRID_X + column * 18, GRID_Y + row * 18) {
+                        @Override
+                        public int getMaxStackSize() {
+                            return plain.getMaxStackSize();
+                        }
+
+                        @Override
+                        public int getMaxStackSize(ItemStack stack) {
+                            return plain.getMaxStackSize();
+                        }
+                    });
                 }
             }
             for (int i = 0; i < BlueSteelCrateBlockEntity.UPGRADE_SLOTS; i++) {
@@ -74,7 +84,22 @@ public class BlueSteelCrateMenu extends AbstractContainerMenu {
                         UPGRADE_X, UPGRADE_Y + i * 18) {
                     @Override
                     public boolean mayPlace(ItemStack stack) {
-                        return false;
+                        return stack.getItem() instanceof CrateStackUpgradeItem;
+                    }
+
+                    @Override
+                    public boolean mayPickup(Player player) {
+                        if (this.getItem().getItem() instanceof CrateStackUpgradeItem item
+                                && !plain.canRemoveUpgrade(item.getMultiplier())) {
+                            int newLimit = 64 * CrateStackUpgrades.computeMultiplierAfterRemoval(
+                                    plain.getUpgrades(), item.getMultiplier());
+                            if (!player.level().isClientSide) {
+                                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                                        "gui.tinkers_rainbow.stack_upgrade.too_many_items", newLimit), true);
+                            }
+                            return false;
+                        }
+                        return true;
                     }
 
                     @Override

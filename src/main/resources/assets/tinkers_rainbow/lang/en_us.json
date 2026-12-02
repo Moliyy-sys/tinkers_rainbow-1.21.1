@@ -423,5 +423,14 @@
   "gui.tinkers_rainbow.blue_steel_crate.packed": "Packed: safe to mine now",
   "gui.tinkers_rainbow.blue_steel_crate.need_tape": "The crate contains items - pack it with packing tape before mining",
   "gui.tinkers_rainbow.blue_steel_crate.search": "Search: name / id / pinyin / initials",
-  "block.tinkers_rainbow.sophisticated_blue_steel_crate": "Sophisticated Blue Steel Crate"
+  "block.tinkers_rainbow.sophisticated_blue_steel_crate": "Sophisticated Blue Steel Crate",
+  "item.tinkers_rainbow.basic_stack_upgrade": "Basic Stack Upgrade",
+  "item.tinkers_rainbow.advanced_stack_upgrade": "Advanced Stack Upgrade",
+  "item.tinkers_rainbow.super_stack_upgrade": "Super Stack Upgrade",
+  "gui.tinkers_rainbow.stack_upgrade.too_many_items": "Some items exceed the new stack limit (%s), cannot remove this upgrade",
+  "gui.tinkers_rainbow.crate.sort_by_name": "A",
+  "gui.tinkers_rainbow.crate.sort_by_quantity": "#",
+  "gui.tinkers_rainbow.crate.sort_by_tag": "T",
+  "gui.tinkers_rainbow.crate.compact": "C",
+  "gui.tinkers_rainbow.crate.sorted": "Crate sorted"
 }

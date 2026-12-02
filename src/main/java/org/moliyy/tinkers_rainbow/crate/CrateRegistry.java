@@ -34,6 +34,7 @@ public final class CrateRegistry {
                     .strength(4.0F, 12.0F)
                     .requiresCorrectToolForDrops()
                     .noLootTable()
+                    .noOcclusion()
                     .sound(SoundType.METAL)));
 
     public static final DeferredItem<BlockItem> BLUE_STEEL_CRATE_ITEM =
@@ -63,6 +64,7 @@ public final class CrateRegistry {
                     .strength(4.0F, 12.0F)
                     .requiresCorrectToolForDrops()
                     .noLootTable()
+                    .noOcclusion()
                     .sound(SoundType.METAL)));
 
     public static final DeferredItem<BlockItem> SOPHISTICATED_CRATE_ITEM =
@@ -97,6 +99,15 @@ public final class CrateRegistry {
             MENUS.register("sophisticated_blue_steel_crate_gui",
                     () -> IMenuTypeExtension.create(
                             net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu::fromBuffer));
+
+    public static final DeferredItem<CrateStackUpgradeItem> BASIC_STACK_UPGRADE =
+            ITEMS.register("basic_stack_upgrade", () -> new CrateStackUpgradeItem(2, new net.minecraft.world.item.Item.Properties()));
+
+    public static final DeferredItem<CrateStackUpgradeItem> ADVANCED_STACK_UPGRADE =
+            ITEMS.register("advanced_stack_upgrade", () -> new CrateStackUpgradeItem(4, new net.minecraft.world.item.Item.Properties()));
+
+    public static final DeferredItem<CrateStackUpgradeItem> SUPER_STACK_UPGRADE =
+            ITEMS.register("super_stack_upgrade", () -> new CrateStackUpgradeItem(8, new net.minecraft.world.item.Item.Properties()));
 
     public static final DeferredHolder<MenuType<?>, MenuType<BlueSteelCrateMenu>> BLUE_STEEL_CRATE_MENU =
             MENUS.register("blue_steel_crate", () -> IMenuTypeExtension.create(BlueSteelCrateMenu::new));

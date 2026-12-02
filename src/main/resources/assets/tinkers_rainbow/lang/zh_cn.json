@@ -471,5 +471,14 @@
   "gui.tinkers_rainbow.blue_steel_crate.packed": "已封装：现在可以安全挖掘",
   "gui.tinkers_rainbow.blue_steel_crate.need_tape": "箱子内有物品，请先用包装带封装后再挖掘",
   "gui.tinkers_rainbow.blue_steel_crate.search": "搜索：中文 / 英文 / 拼音 / 首字母",
-  "block.tinkers_rainbow.sophisticated_blue_steel_crate": "精妙蓝钢板条箱"
+  "block.tinkers_rainbow.sophisticated_blue_steel_crate": "精妙蓝钢板条箱",
+  "item.tinkers_rainbow.basic_stack_upgrade": "基础堆叠升级",
+  "item.tinkers_rainbow.advanced_stack_upgrade": "高级堆叠升级",
+  "item.tinkers_rainbow.super_stack_upgrade": "超级堆叠升级",
+  "gui.tinkers_rainbow.stack_upgrade.too_many_items": "物品堆叠超过取下后的上限（%s），无法取下该升级",
+  "gui.tinkers_rainbow.crate.sort_by_name": "名称",
+  "gui.tinkers_rainbow.crate.sort_by_quantity": "数量",
+  "gui.tinkers_rainbow.crate.sort_by_tag": "标签",
+  "gui.tinkers_rainbow.crate.compact": "整理",
+  "gui.tinkers_rainbow.crate.sorted": "箱子已整理"
 }

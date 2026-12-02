@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "tinkers_rainbow:basic_stack_upgrade",
+    "tinkers_rainbow:advanced_stack_upgrade",
+    "tinkers_rainbow:super_stack_upgrade"
+  ]
+}

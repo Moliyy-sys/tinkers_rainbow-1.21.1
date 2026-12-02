@@ -68,12 +68,13 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        if (level.isClientSide) {
-            return null;
-        }
         return (tickLevel, pos, tickState, blockEntity) -> {
             if (blockEntity instanceof SophisticatedBlueSteelCrateBlockEntity crate) {
-                StorageBlockEntity.serverTick(tickLevel, pos, crate);
+                // 客户端也要应用合并后的堆叠上限，否则界面上限/tooltip 会停在精妙自己的数值
+                crate.applyCrateStackUpgradeLimit();
+                if (!tickLevel.isClientSide) {
+                    StorageBlockEntity.serverTick(tickLevel, pos, crate);
+                }
             }
         };
     }

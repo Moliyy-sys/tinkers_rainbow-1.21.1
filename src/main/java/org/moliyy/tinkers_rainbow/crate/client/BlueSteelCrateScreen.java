@@ -19,7 +19,6 @@ import org.moliyy.tinkers_rainbow.Config;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
 import org.moliyy.tinkers_rainbow.crate.BlueSteelCrateBlockEntity;
 import org.moliyy.tinkers_rainbow.crate.BlueSteelCrateMenu;
-import org.moliyy.tinkers_rainbow.crate.CrateTogglePayload;
 
 /** 蓝钢板条箱 GUI：156 格，支持亮色/暗色主题切换。 */
 public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrateMenu> {
@@ -100,29 +99,10 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderThemeButton(guiGraphics, mouseX, mouseY);
+        renderSortButtons(guiGraphics, mouseX, mouseY);
+        renderStackLimitTooltip(guiGraphics, mouseX, mouseY);
         renderSearchDimming(guiGraphics);
-        renderUpgradeToggles(guiGraphics);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
-    }
-
-    /** 升级槽右下角的开关指示：绿色=启用，红色=关闭（点击/右键可切换）。 */
-    private void renderUpgradeToggles(GuiGraphics guiGraphics) {
-        int mask = this.menu.getToggleMask();
-        for (int i = 0; i < BlueSteelCrateBlockEntity.UPGRADE_SLOTS; i++) {
-            int index = BlueSteelCrateBlockEntity.SLOT_COUNT + i;
-            if (index >= this.menu.slots.size()) {
-                break;
-            }
-            var slot = this.menu.slots.get(index);
-            if (slot == null || slot.getItem().isEmpty()) {
-                continue;
-            }
-            boolean disabled = (mask & (1 << i)) != 0;
-            int x = this.leftPos + slot.x + 10;
-            int y = this.topPos + slot.y + 10;
-            guiGraphics.fill(x, y, x + 6, y + 6, 0xFF000000);
-            guiGraphics.fill(x + 1, y + 1, x + 5, y + 5, disabled ? 0xFFD64545 : 0xFF3FBF5F);
-        }
     }
 
     /** 搜索时把不匹配的槽位压暗，方便快速定位。 */
@@ -156,6 +136,47 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
                 && mouseY >= y && mouseY < y + THEME_BUTTON_SIZE;
     }
 
+    /** 悬停物品槽时显示“数量 / 单格上限”。 */
+    private void renderStackLimitTooltip(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        var slot = this.getSlotUnderMouse();
+        if (slot == null || !slot.hasItem() || slot.index >= BlueSteelCrateBlockEntity.SLOT_COUNT) {
+            return;
+        }
+        if (!(this.menu.getBlockEntity() instanceof BlueSteelCrateBlockEntity crate)) {
+            return;
+        }
+        int max = crate.getMaxStackSize();
+        var text = net.minecraft.network.chat.Component.literal(slot.getItem().getCount() + " / " + max);
+        guiGraphics.renderTooltip(this.font, text, mouseX, mouseY);
+    }
+
+    private static final int SORT_BUTTON_X = 2;
+    private static final int SORT_BUTTON_Y = 150;
+    private static final int SORT_BUTTON_STEP = 22;
+
+    private static final String[] SORT_LABEL_KEYS = {
+            "gui.tinkers_rainbow.crate.sort_by_name",
+            "gui.tinkers_rainbow.crate.sort_by_quantity",
+            "gui.tinkers_rainbow.crate.sort_by_tag",
+            "gui.tinkers_rainbow.crate.compact"
+    };
+
+    /** 左侧升级槽下方的排序/整理按钮。 */
+    private void renderSortButtons(GuiGraphics guiGraphics, int mouseX, int mouseY) {
+        for (int i = 0; i < SORT_LABEL_KEYS.length; i++) {
+            int x = this.leftPos + SORT_BUTTON_X;
+            int y = this.topPos + SORT_BUTTON_Y + i * SORT_BUTTON_STEP;
+            boolean hovered = mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 18;
+            guiGraphics.fill(x, y, x + 18, y + 18, hovered ? 0xFF5A6274 : 0xFF3A3F4B);
+            guiGraphics.fill(x + 1, y + 1, x + 17, y + 17, hovered ? 0xFF4A5162 : 0xFF2C303A);
+            var font = this.font;
+            var label = net.minecraft.network.chat.Component.translatable(SORT_LABEL_KEYS[i]);
+            int textX = x + (18 - font.width(label)) / 2;
+            int textY = y + (18 - 8) / 2;
+            guiGraphics.drawString(font, label, textX, textY, 0xFFE8ECF5, false);
+        }
+    }
+
     private void renderThemeButton(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         int x = themeButtonX();
         int y = themeButtonY();
@@ -186,15 +207,15 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
             toggleTheme();
             return true;
         }
-        if (button == 1 && this.getSlotUnderMouse() != null) {
-            int index = this.menu.slots.indexOf(this.getSlotUnderMouse());
-            int upgradeStart = BlueSteelCrateBlockEntity.SLOT_COUNT;
-            int upgradeEnd = upgradeStart + BlueSteelCrateBlockEntity.UPGRADE_SLOTS;
-            if (index >= upgradeStart && index < upgradeEnd
-                    && !this.menu.slots.get(index).getItem().isEmpty()) {
-                net.neoforged.neoforge.network.PacketDistributor.sendToServer(
-                        new CrateTogglePayload(index - upgradeStart));
-                return true;
+        if (button == 0) {
+            for (int i = 0; i < SORT_LABEL_KEYS.length; i++) {
+                int x = this.leftPos + SORT_BUTTON_X;
+                int y = this.topPos + SORT_BUTTON_Y + i * SORT_BUTTON_STEP;
+                if (mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 18) {
+                    net.neoforged.neoforge.network.PacketDistributor.sendToServer(
+                            new org.moliyy.tinkers_rainbow.crate.CrateSortPayload(i));
+                    return true;
+                }
             }
         }
         return super.mouseClicked(mouseX, mouseY, button);

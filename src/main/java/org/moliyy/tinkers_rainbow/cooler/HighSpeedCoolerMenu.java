@@ -42,6 +42,16 @@ public class HighSpeedCoolerMenu extends AbstractContainerMenu implements ISeare
                     public boolean mayPlace(ItemStack stack) {
                         return false;
                     }
+
+                    @Override
+                    public int getMaxStackSize() {
+                        return blockEntity.getMaxStackSize();
+                    }
+
+                    @Override
+                    public int getMaxStackSize(ItemStack stack) {
+                        return blockEntity.getMaxStackSize();
+                    }
                 });
             }
         }

@@ -50,6 +50,16 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
         protected void onContentsChanged(int slot) {
             HighSpeedCoolerBlockEntity.this.setChanged();
         }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return HighSpeedCoolerBlockEntity.this.getMaxStackSize();
+        }
+
+        @Override
+        public int getStackLimit(int slot, ItemStack stack) {
+            return getSlotLimit(slot);
+        }
     };
 
     private final OutputSink sink = new OutputSink() {
@@ -66,6 +76,13 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
 
     public HighSpeedCoolerBlockEntity(BlockPos pos, BlockState state) {
         super(CoolerRegistry.HIGH_SPEED_COOLER_BLOCK_ENTITY.get(), pos, state);
+        this.getUpgrades().setAllowStackUpgrades(true);
+    }
+
+    /** 输出槽单格上限：64 × 本模组堆叠升级倍率。 */
+    @Override
+    public int getMaxStackSize() {
+        return 64 * org.moliyy.tinkers_rainbow.crate.CrateStackUpgrades.computeMultiplier(this.getUpgrades());
     }
 
     // ------------------------------------------------------------------

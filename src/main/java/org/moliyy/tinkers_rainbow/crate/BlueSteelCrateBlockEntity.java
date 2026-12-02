@@ -31,6 +31,16 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
         protected void onContentsChanged(int slot) {
             BlueSteelCrateBlockEntity.this.setChanged();
         }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 64 * CrateStackUpgrades.computeMultiplier(BlueSteelCrateBlockEntity.this.upgrades);
+        }
+
+        @Override
+        public int getStackLimit(int slot, ItemStack stack) {
+            return getSlotLimit(slot);
+        }
     };
 
     private final ItemStackHandler upgrades = new ItemStackHandler(UPGRADE_SLOTS) {
@@ -46,7 +56,22 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return false;
+            return stack.getItem() instanceof CrateStackUpgradeItem;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            ItemStack current = this.getStackInSlot(slot);
+            if (!simulate && !current.isEmpty() && current.getItem() instanceof CrateStackUpgradeItem item) {
+                int newLimit = 64 * CrateStackUpgrades.computeMultiplierAfterRemoval(
+                        BlueSteelCrateBlockEntity.this.upgrades, item.getMultiplier());
+                for (int i = 0; i < SLOT_COUNT; i++) {
+                    if (BlueSteelCrateBlockEntity.this.inventory.getStackInSlot(i).getCount() > newLimit) {
+                        return ItemStack.EMPTY;
+                    }
+                }
+            }
+            return super.extractItem(slot, amount, simulate);
         }
     };
 
@@ -63,6 +88,26 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
 
     public ItemStackHandler getInventory() {
         return this.inventory;
+    }
+
+    @Override
+    public int getMaxStackSize() {
+        return 64 * CrateStackUpgrades.computeMultiplier(this.upgrades);
+    }
+
+    /** 取下某个堆叠升级后是否会超出物品数量上限。 */
+    public boolean canRemoveUpgrade(int removedValue) {
+        int newLimit = 64 * CrateStackUpgrades.computeMultiplierAfterRemoval(this.upgrades, removedValue);
+        for (int i = 0; i < SLOT_COUNT; i++) {
+            if (this.inventory.getStackInSlot(i).getCount() > newLimit) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public ItemStackHandler getUpgrades() {
+        return this.upgrades;
     }
 
     public boolean isPacked() {
@@ -158,6 +203,11 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
         if (slot >= SLOT_COUNT) {
             int upgrade = slot - SLOT_COUNT;
             if (upgrade >= 0 && upgrade < UPGRADE_SLOTS) {
+                ItemStack current = this.upgrades.getStackInSlot(upgrade);
+                if (stack.isEmpty() && current.getItem() instanceof CrateStackUpgradeItem item
+                        && !canRemoveUpgrade(item.getMultiplier())) {
+                    return;
+                }
                 this.upgrades.setStackInSlot(upgrade, stack);
             }
             return;

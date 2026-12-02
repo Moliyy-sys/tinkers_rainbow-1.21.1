@@ -7,12 +7,18 @@
     },
     "C": {
       "item": "minecraft:chest"
+    },
+    "K": {
+      "item": "minecraft:barrel"
+    },
+    "J": {
+      "item": "tinkers_rainbow:blue_steel_block"
     }
   },
   "pattern": [
-    "III",
-    "ICI",
-    "III"
+    "IKI",
+    "CJC",
+    "IKI"
   ],
   "result": {
     "count": 1,

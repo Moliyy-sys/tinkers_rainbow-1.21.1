@@ -80,6 +80,39 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
         return false;
     }
 
+    private int appliedStackMultiplier = 1;
+
+    /** 按本模组堆叠升级重算单格上限（同类加算、不同类乘算）。 */
+    public void applyCrateStackUpgradeLimit() {
+        IStorageWrapper wrapper = this.getStorageWrapper();
+        if (wrapper == null || wrapper.getInventoryHandler() == null) {
+            return;
+        }
+        int multiplier = CrateStackUpgrades.computeMultiplier(wrapper.getUpgradeHandler());
+        int ssLimit = net.p3pp3rf1y.sophisticatedcore.upgrades.stack.StackUpgradeItem
+                .getInventorySlotLimit(wrapper);
+        int target = ssLimit * multiplier;
+        // 界面反复打开时精妙会重新按自己的公式初始化上限，必须比较“当前值”而不是缓存值
+        if (wrapper.getInventoryHandler().getBaseSlotLimit() != target) {
+            this.appliedStackMultiplier = target;
+            wrapper.getInventoryHandler().setBaseSlotLimit(target);
+        }
+    }
+
+    /** 是否装有本模组的堆叠升级（用于 tooltip 显示合并后的真实上限）。 */
+    public boolean hasModdedStackUpgrade() {
+        IStorageWrapper wrapper = this.getStorageWrapper();
+        if (wrapper == null || wrapper.getUpgradeHandler() == null) {
+            return false;
+        }
+        for (var upgradeWrapper : wrapper.getUpgradeHandler().getSlotWrappers().values()) {
+            if (upgradeWrapper.getUpgradeStack().getItem() instanceof CrateStackUpgradeItem) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public boolean isPacked() {
         return this.packed;
     }

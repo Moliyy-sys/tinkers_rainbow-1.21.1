@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "tinkers_rainbow:blue_steel"
+    },
+    "C": {
+      "item": "minecraft:glass"
+    },
+    "J": {
+      "item": "tinkers_rainbow:blue_steel_block"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CJC",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:basic_stack_upgrade"
+  }
+}

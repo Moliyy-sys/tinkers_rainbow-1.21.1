@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "tinkers_rainbow:blue_steel_block"
+    },
+    "C": {
+      "item": "tconstruct:manyullyn_ingot"
+    },
+    "J": {
+      "item": "tinkers_rainbow:advanced_stack_upgrade"
+    }
+  },
+  "pattern": [
+    "ICI",
+    "CJC",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:super_stack_upgrade"
+  }
+}
