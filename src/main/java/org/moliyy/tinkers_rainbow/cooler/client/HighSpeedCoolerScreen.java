@@ -57,32 +57,15 @@ public class HighSpeedCoolerScreen extends AbstractSearedOutputScreen<HighSpeedC
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
-        renderStackLimitTooltip(guiGraphics, mouseX, mouseY);
-    }
-
-    /** 悬停输出槽时显示“数量 / 单格上限”。 */
-    private void renderStackLimitTooltip(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        var slot = this.getSlotUnderMouse();
-        if (slot == null || !slot.hasItem()) {
-            return;
-        }
-        int containerSlot = slot.getContainerSlot();
-        if (containerSlot < 1 || containerSlot >= org.moliyy.tinkers_rainbow.cooler.HighSpeedCoolerBlockEntity.UPGRADE_START) {
-            return;
-        }
-        int max = this.menu.getBlockEntity().getMaxStackSize();
-        var text = Component.literal(slot.getItem().getCount() + " / " + max);
-        guiGraphics.renderTooltip(this.font, text, mouseX, mouseY);
-    }
-
-    @Override
     protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         guiGraphics.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 0xFFFFFF, false);
         drawLimitStatus(guiGraphics, 52, 78);
         guiGraphics.drawString(this.font,
                 Component.translatable("gui.tinkers_rainbow.cooling_balance.upgrades"), 8, 132, 0x888888, false);
+        var upgradesLabel = Component.translatable("gui.tinkers_rainbow.cooling_balance.upgrades");
+        guiGraphics.drawString(this.font,
+                Integer.toString(this.menu.getBlockEntity().getMaxStackSize()),
+                8 + this.font.width(upgradesLabel) + 4, 132, 0x3A3F4B, false);
         drawCooldownBar(guiGraphics, 8, 162, 160);
         guiGraphics.drawString(this.font,
                 Component.translatable("gui.tinkers_rainbow.seared_output.slot.cast"),

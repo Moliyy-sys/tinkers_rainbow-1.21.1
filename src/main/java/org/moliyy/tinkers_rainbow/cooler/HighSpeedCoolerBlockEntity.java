@@ -45,7 +45,7 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
         }
     };
 
-    private final ItemStackHandler outputs = new ItemStackHandler(OUTPUT_SLOTS) {
+    private final ItemStackHandler outputs = new org.moliyy.tinkers_rainbow.crate.CrateItemStackHandler(OUTPUT_SLOTS) {
         @Override
         protected void onContentsChanged(int slot) {
             HighSpeedCoolerBlockEntity.this.setChanged();

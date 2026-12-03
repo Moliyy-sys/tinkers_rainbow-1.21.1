@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
-/** 精妙存储（Sophisticated Storage）联动的软兼容层：只用物品 id 判断，避免未安装时加载其类。 */
+
 public final class SophisticatedSupport {
 
     private static final String PACKING_TAPE = "packing_tape";

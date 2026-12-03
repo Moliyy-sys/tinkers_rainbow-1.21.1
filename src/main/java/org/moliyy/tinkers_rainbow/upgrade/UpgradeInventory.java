@@ -3,7 +3,6 @@ package org.moliyy.tinkers_rainbow.upgrade;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/** 4 格升级槽：只接受升级插件（以及 AE2 加速卡）。 */
 public class UpgradeInventory extends ItemStackHandler {
 
     private boolean allowStackUpgrades;

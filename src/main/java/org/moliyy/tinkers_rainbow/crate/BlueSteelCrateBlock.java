@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** 蓝钢板条箱（独立版）：156 格库存 + 搜索栏；装了精妙存储时可用基础升级转成精妙版。 */
+
 public class BlueSteelCrateBlock extends BaseEntityBlock {
 
     public BlueSteelCrateBlock(Properties properties) {
@@ -64,15 +64,6 @@ public class BlueSteelCrateBlock extends BaseEntityBlock {
             serverPlayer.openMenu(crate, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
-    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        if (level.getBlockEntity(pos) instanceof BlueSteelCrateBlockEntity crate
-                && !crate.isPacked() && crate.hasStoredItems()) {
-            return 0.0F;
-        }
-        return super.getDestroyProgress(state, player, level, pos);
     }
 
     @Override

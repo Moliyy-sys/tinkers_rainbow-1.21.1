@@ -480,5 +480,7 @@
   "gui.tinkers_rainbow.crate.sort_by_quantity": "数量",
   "gui.tinkers_rainbow.crate.sort_by_tag": "标签",
   "gui.tinkers_rainbow.crate.compact": "整理",
-  "gui.tinkers_rainbow.crate.sorted": "箱子已整理"
+  "gui.tinkers_rainbow.crate.sorted": "箱子已整理",
+  "gui.tinkers_rainbow.crate.max_stack": "最大堆叠: %s",
+  "message.tinkers_rainbow.crate_use_packing_tape": "请使用打包带拆卸"
 }

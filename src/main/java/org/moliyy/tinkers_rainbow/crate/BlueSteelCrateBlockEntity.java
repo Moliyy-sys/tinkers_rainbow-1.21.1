@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/** 未安装精妙存储时的独立版蓝钢板条箱：156 格库存 + 5 个预留槽位。 */
+
 public class BlueSteelCrateBlockEntity extends BlockEntity implements Container, MenuProvider {
 
     public static final int ROWS = 12;
@@ -26,7 +26,7 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
     public static final int SLOT_COUNT = ROWS * COLUMNS;
     public static final int UPGRADE_SLOTS = 5;
 
-    private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
+    private final CrateItemStackHandler inventory = new CrateItemStackHandler(SLOT_COUNT) {
         @Override
         protected void onContentsChanged(int slot) {
             BlueSteelCrateBlockEntity.this.setChanged();
@@ -56,13 +56,13 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.getItem() instanceof CrateStackUpgradeItem;
+            return stack.getItem() instanceof StackUpgradeLike;
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             ItemStack current = this.getStackInSlot(slot);
-            if (!simulate && !current.isEmpty() && current.getItem() instanceof CrateStackUpgradeItem item) {
+            if (!simulate && !current.isEmpty() && current.getItem() instanceof StackUpgradeLike item) {
                 int newLimit = 64 * CrateStackUpgrades.computeMultiplierAfterRemoval(
                         BlueSteelCrateBlockEntity.this.upgrades, item.getMultiplier());
                 for (int i = 0; i < SLOT_COUNT; i++) {
@@ -130,11 +130,10 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
 
     public ItemStack createPackedItem(BlockState state) {
         ItemStack stack = new ItemStack(CrateRegistry.BLUE_STEEL_CRATE.get());
-        CompoundTag tag = new CompoundTag();
-        if (this.level != null) {
-            tag.put("Inventory", this.inventory.serializeNBT(this.level.registryAccess()));
-            tag.put("Upgrades", this.upgrades.serializeNBT(this.level.registryAccess()));
-        }
+        // 一次写完（Inventory + Upgrades + Packed），避免反复序列化大库存
+        CompoundTag tag = this.level == null
+                ? new CompoundTag()
+                : this.saveWithoutMetadata(this.level.registryAccess());
         tag.putBoolean("Packed", true);
         tag.putString("id", "tinkers_rainbow:blue_steel_crate");
         stack.set(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA,
@@ -204,7 +203,7 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
             int upgrade = slot - SLOT_COUNT;
             if (upgrade >= 0 && upgrade < UPGRADE_SLOTS) {
                 ItemStack current = this.upgrades.getStackInSlot(upgrade);
-                if (stack.isEmpty() && current.getItem() instanceof CrateStackUpgradeItem item
+                if (stack.isEmpty() && current.getItem() instanceof StackUpgradeLike item
                         && !canRemoveUpgrade(item.getMultiplier())) {
                     return;
                 }

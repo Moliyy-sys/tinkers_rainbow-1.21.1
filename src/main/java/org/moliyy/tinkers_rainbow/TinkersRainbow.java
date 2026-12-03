@@ -39,13 +39,11 @@ import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-// The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(TinkersRainbow.MODID)
 public class TinkersRainbow {
     public static final String MODID = "tinkers_rainbow";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    /** True when Applied Energistics 2 is installed at runtime; the AE2 integration is optional. */
     private static final boolean AE2_LOADED = detectAe2();
 
     public static boolean isAe2Loaded() {
@@ -100,8 +98,6 @@ public class TinkersRainbow {
                         output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.ADVANCED_STACK_UPGRADE.get());
                         output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.SUPER_STACK_UPGRADE.get());
 
-                        output.accept(org.moliyy.tinkers_rainbow.crate.CrateRegistry.SOPHISTICATED_CRATE_ITEM.get());
-
                         output.accept(org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.FUEL_GENERATOR_ITEM.get());
 
                         org.moliyy.tinkers_rainbow.upgrade.UpgradeItems.ITEMS.getEntries()
@@ -113,12 +109,13 @@ public class TinkersRainbow {
 
         modEventBus.addListener(this::commonSetup);
 
-        // GUI -> server sync for the seared pattern interface output limit
         modEventBus.addListener(SearedControlPayload::register);
         modEventBus.addListener(org.moliyy.tinkers_rainbow.crate.CrateSortPayload::register);
         modEventBus.addListener(org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload::register);
 
         modEventBus.addListener(TinkersRainbow::onAddPackFinders);
+
+        org.moliyy.tinkers_rainbow.crate.CrateIntegration.init(modEventBus);
 
         RainbowBlocks.BLOCKS.register(modEventBus);
 

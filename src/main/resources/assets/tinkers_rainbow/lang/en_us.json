@@ -432,5 +432,7 @@
   "gui.tinkers_rainbow.crate.sort_by_quantity": "#",
   "gui.tinkers_rainbow.crate.sort_by_tag": "T",
   "gui.tinkers_rainbow.crate.compact": "C",
-  "gui.tinkers_rainbow.crate.sorted": "Crate sorted"
+  "gui.tinkers_rainbow.crate.sorted": "Crate sorted",
+  "gui.tinkers_rainbow.crate.max_stack": "Max stack: %s",
+  "message.tinkers_rainbow.crate_use_packing_tape": "Use packing tape to dismantle this crate"
 }

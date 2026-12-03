@@ -14,6 +14,16 @@
     "juri_ingot": "#ff5977",
     "wakamo_ingot": "#333333",
     "marcoot_ingot": "#F3F0F3",
-    "rio_ingot": "#787272"
+    "rio_ingot": "#787272",
+    
+    "aurora_crystal": "#8AFFD1",
+    "apple_ingot": "#FD1E2B",
+    "blue_steel": "#7BC9FF",
+    "marine_orb": "#2F6FFF",
+    "chromatic_node": "#F9B845",
+    "gene_metal": "#671283",
+    "eligma": "#DB3DD4",
+    "orange_gem": "#F97432",
+    "pyroxenes": "#3FD8E8"
   }
 }

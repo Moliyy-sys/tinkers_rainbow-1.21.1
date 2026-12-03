@@ -6,7 +6,7 @@ import java.util.List;
 
 import net.minecraft.world.item.ItemStack;
 
-/** 普通蓝钢板条箱的整理/排序：先合并可叠加物品，再按所选规则排序。 */
+
 public final class CrateSorting {
 
     private CrateSorting() {

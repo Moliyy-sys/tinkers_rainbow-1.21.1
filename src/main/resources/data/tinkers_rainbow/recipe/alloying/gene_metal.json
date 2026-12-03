@@ -3,6 +3,8 @@
   "inputs": [
     { "amount": 90, "fluid": "tinkers_rainbow:molten_pyroxenes"},
     { "amount": 270, "fluid": "tinkers_rainbow:molten_eligma" },
+    { "amount": 270, "fluid": "tinkers_rainbow:molten_aurora_crystal" },
+    { "amount": 270, "fluid": "tinkers_rainbow:molten_starcore_ingot" },
     { "amount": 270, "fluid": "tinkers_rainbow:molten_blue_steel" }
   ],
   "result": { "amount": 270, "fluid": "tinkers_rainbow:molten_gene_metal" },

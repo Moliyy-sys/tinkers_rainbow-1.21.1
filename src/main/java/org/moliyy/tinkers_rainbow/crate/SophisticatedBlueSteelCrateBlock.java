@@ -26,7 +26,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.p3pp3rf1y.sophisticatedstorage.block.IStorageBlock;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockEntity;
 
-/** 精妙蓝钢板条箱：接入精妙存储的 StorageBlockEntity，全部精妙存储升级可用。 */
+
 public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements IStorageBlock {
 
     public SophisticatedBlueSteelCrateBlock(Properties properties) {
@@ -61,7 +61,7 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return CrateRegistry.createSophisticatedBlockEntity(pos, state);
+        return new SophisticatedBlueSteelCrateBlockEntity(pos, state);
     }
 
     @Nullable
@@ -85,10 +85,13 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
         if (level.getBlockEntity(pos) instanceof BlockEntity blockEntity && SophisticatedSupport.isLoaded()) {
             if (SophisticatedSupport.isPackingTape(stack)) {
                 if (!level.isClientSide) {
-                    if (blockEntity instanceof SophisticatedBlueSteelCrateBlockEntity crate) {
-                        crate.setPacked(true);
-                    } else if (blockEntity instanceof BlueSteelCrateBlockEntity crate) {
-                        crate.setPacked(true);
+                    ItemStack drop = CrateConverter.createDrop(level, pos, state);
+                    if (drop != null) {
+                        Block.popResource(level, pos, drop);
+                        level.removeBlock(pos, false);
+                        if (!player.getAbilities().instabuild) {
+                            stack.shrink(1);
+                        }
                     }
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -105,7 +108,7 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
                 // 精妙版直接打开精妙存储原版界面，排序/整理/开关/升级页签全部原生可用
                 serverPlayer.openMenu(new net.minecraft.world.SimpleMenuProvider(
                                 (id, inventory, p) -> new net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu(
-                                        CrateRegistry.SOPHISTICATED_CRATE_GUI.get(), id, p, pos),
+                                        SophisticatedCrateIntegration.SOPHISTICATED_CRATE_GUI.get(), id, p, pos),
                                 Component.translatable("block.tinkers_rainbow.sophisticated_blue_steel_crate")),
                         buffer -> net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu
                                 .writeMenuData(buffer, serverPlayer, pos));
@@ -117,22 +120,14 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     }
 
     @Override
-    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (blockEntity instanceof SophisticatedBlueSteelCrateBlockEntity crate
-                && !crate.isPacked() && crate.hasStoredItems()) {
-            return 0.0F;
-        }
-        if (blockEntity instanceof BlueSteelCrateBlockEntity crate
-                && !crate.isPacked() && crate.hasStoredItems()) {
-            return 0.0F;
-        }
-        return super.getDestroyProgress(state, player, level, pos);
-    }
-
-    @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (!level.isClientSide) {
+            boolean packingTape = SophisticatedSupport.isPackingTape(player.getMainHandItem())
+                    || SophisticatedSupport.isPackingTape(player.getOffhandItem());
+            if (!packingTape && !player.getAbilities().instabuild) {
+                player.displayClientMessage(
+                        Component.translatable("message.tinkers_rainbow.crate_use_packing_tape"), true);
+            }
             if (player.getAbilities().instabuild) {
                 CrateConverter.clear(level, pos);
             } else {

@@ -6,7 +6,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 import org.jetbrains.annotations.Nullable;
 
-/** 冷却平衡模式下的升级插件类型。数值在 {@code Config} 的 {@code [cooling_balance]} 段配置。 */
 public enum UpgradeType {
 
     /** 基础速度：+20% 冷却速度。 */

@@ -10,7 +10,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 
-/** 客户端 -> 服务端：普通蓝钢板条箱的排序/整理。 */
+
 public record CrateSortPayload(int mode) implements CustomPacketPayload {
 
     public static final int MODE_NAME = 0;

@@ -5,7 +5,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.p3pp3rf1y.sophisticatedcore.common.gui.SlotSuppliedHandler;
 import net.p3pp3rf1y.sophisticatedcore.upgrades.IUpgradeItem;
 
-/** 只有安装了精妙存储时才会加载的菜单槽位构建器，避免独立版加载精妙存储类。 */
 public final class SophisticatedMenuSlots {
 
     private SophisticatedMenuSlots() {

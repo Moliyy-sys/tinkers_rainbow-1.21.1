@@ -63,7 +63,6 @@ public class TinkersRainbowClient {
         NeoForge.EVENT_BUS.addListener(TinkersRainbowClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(TinkersRainbowClient::onRenderGui);
         NeoForge.EVENT_BUS.addListener(TinkersRainbowClient::onKeyInput);
-        NeoForge.EVENT_BUS.addListener(TinkersRainbowClient::onScreenRenderPost);
     }
 
     @SubscribeEvent
@@ -80,86 +79,11 @@ public class TinkersRainbowClient {
                 org.moliyy.tinkers_rainbow.generator.client.FuelGeneratorScreen::new);
         event.register(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BLUE_STEEL_CRATE_MENU.get(),
                 org.moliyy.tinkers_rainbow.crate.client.BlueSteelCrateScreen::new);
-        if (net.neoforged.fml.ModList.get().isLoaded("sophisticatedstorage")) {
-            event.register((net.minecraft.world.inventory.MenuType) org.moliyy.tinkers_rainbow.crate.CrateRegistry
-                            .SOPHISTICATED_CRATE_GUI.get(),
-                    net.p3pp3rf1y.sophisticatedstorage.client.gui.StorageScreen::constructScreen);
-        }
+        org.moliyy.tinkers_rainbow.crate.client.CrateClientScreens.register(event);
         if (!TinkersRainbow.isAe2Loaded()) {
             return;
         }
         org.moliyy.tinkers_rainbow.integration.ae2.client.Ae2ClientIntegration.registerScreens(event);
-    }
-
-    /** 装有本模组堆叠升级的精妙存储方块：悬停物品格时显示合并后的真实上限。 */
-    public static void onScreenRenderPost(net.neoforged.neoforge.client.event.ScreenEvent.Render.Post event) {
-        if (!net.neoforged.fml.ModList.get().isLoaded("sophisticatedstorage")) {
-            return;
-        }
-        if (!(event.getScreen() instanceof net.p3pp3rf1y.sophisticatedstorage.client.gui.StorageScreen screen)) {
-            return;
-        }
-        if (!(screen.getMenu() instanceof net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu menu)) {
-            return;
-        }
-        if (!(menu.getStorageBlockEntity()
-                instanceof net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockEntity storage)) {
-            return;
-        }
-        var wrapper = storage.getStorageWrapper();
-        if (wrapper == null) {
-            return;
-        }
-        var slot = screen.getSlotUnderMouse();
-        if (slot == null || !slot.hasItem()) {
-            return;
-        }
-        int containerSlot = slot.getContainerSlot();
-        if (containerSlot < 0 || containerSlot >= wrapper.getInventoryHandler().getSlots()) {
-            return;
-        }
-        java.util.List<ItemStack> upgradeStacks = new java.util.ArrayList<>();
-        for (var menuSlot : menu.slots) {
-            upgradeStacks.add(menuSlot.getItem());
-        }
-        int multiplier = org.moliyy.tinkers_rainbow.crate.CrateStackUpgrades.computeMultiplierFromStacks(upgradeStacks);
-        if (multiplier <= 1) {
-            return;
-        }
-        int max = net.p3pp3rf1y.sophisticatedcore.upgrades.stack.StackUpgradeItem
-                .getInventorySlotLimit(wrapper) * multiplier;
-        var font = screen.getMinecraft().font;
-        var text = net.minecraft.network.chat.Component.literal(slot.getItem().getCount() + " / " + max);
-        event.getGuiGraphics().renderTooltip(font, text, event.getMouseX(), event.getMouseY());
-    }
-
-    /** 精妙容器（含原版精妙箱子）在客户端也应用合并后的上限，保证拖拽/分堆正确。 */
-    private static void applyClientStorageStackLimit(Player player) {
-        if (!net.neoforged.fml.ModList.get().isLoaded("sophisticatedstorage")) {
-            return;
-        }
-        if (!(player.containerMenu
-                instanceof net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu menu)) {
-            return;
-        }
-        if (!(menu.getStorageBlockEntity()
-                instanceof net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockEntity storage)) {
-            return;
-        }
-        var wrapper = storage.getStorageWrapper();
-        if (wrapper == null || wrapper.getInventoryHandler() == null) {
-            return;
-        }
-        java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
-        for (var slot : menu.slots) {
-            stacks.add(slot.getItem());
-        }
-        int multiplier = org.moliyy.tinkers_rainbow.crate.CrateStackUpgrades.computeMultiplierFromStacks(stacks);
-        int target = net.p3pp3rf1y.sophisticatedcore.upgrades.stack.StackUpgradeItem
-                .getInventorySlotLimit(wrapper) * multiplier;
-        if (wrapper.getInventoryHandler().getBaseSlotLimit() != target) {
-            wrapper.getInventoryHandler().setBaseSlotLimit(target);
-        }
     }
 
     public static void onKeyInput(InputEvent.Key event) {
@@ -176,8 +100,6 @@ public class TinkersRainbowClient {
             hasShieldTool = false;
             return;
         }
-
-        applyClientStorageStackLimit(player);
 
         hasCooldownTool = false;
         hasShieldTool = false;

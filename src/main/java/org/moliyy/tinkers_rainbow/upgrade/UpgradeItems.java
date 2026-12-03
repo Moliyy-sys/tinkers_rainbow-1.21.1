@@ -7,7 +7,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 
-/** 6 种升级插件的物品注册。 */
 public final class UpgradeItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(TinkersRainbow.MODID);

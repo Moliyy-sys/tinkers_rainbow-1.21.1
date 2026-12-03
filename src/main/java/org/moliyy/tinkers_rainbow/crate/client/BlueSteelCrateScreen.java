@@ -100,7 +100,7 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderThemeButton(guiGraphics, mouseX, mouseY);
         renderSortButtons(guiGraphics, mouseX, mouseY);
-        renderStackLimitTooltip(guiGraphics, mouseX, mouseY);
+        renderMaxStackLabel(guiGraphics);
         renderSearchDimming(guiGraphics);
         this.renderTooltip(guiGraphics, mouseX, mouseY);
     }
@@ -136,18 +136,13 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
                 && mouseY >= y && mouseY < y + THEME_BUTTON_SIZE;
     }
 
-    /** 悬停物品槽时显示“数量 / 单格上限”。 */
-    private void renderStackLimitTooltip(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-        var slot = this.getSlotUnderMouse();
-        if (slot == null || !slot.hasItem() || slot.index >= BlueSteelCrateBlockEntity.SLOT_COUNT) {
-            return;
-        }
+    /** GUI 顶部实时显示当前单格最大堆叠量。 */
+    private void renderMaxStackLabel(GuiGraphics guiGraphics) {
         if (!(this.menu.getBlockEntity() instanceof BlueSteelCrateBlockEntity crate)) {
             return;
         }
-        int max = crate.getMaxStackSize();
-        var text = net.minecraft.network.chat.Component.literal(slot.getItem().getCount() + " / " + max);
-        guiGraphics.renderTooltip(this.font, text, mouseX, mouseY);
+        guiGraphics.drawString(this.font, Integer.toString(crate.getMaxStackSize()),
+                this.leftPos + 8, this.topPos + 20, 0xFF3A3F4B, false);
     }
 
     private static final int SORT_BUTTON_X = 2;

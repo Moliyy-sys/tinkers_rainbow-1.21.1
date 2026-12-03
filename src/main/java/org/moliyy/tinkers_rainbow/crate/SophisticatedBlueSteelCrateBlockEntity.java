@@ -16,7 +16,7 @@ import net.p3pp3rf1y.sophisticatedcore.api.IStorageWrapper;
 import net.p3pp3rf1y.sophisticatedstorage.block.SophisticatedOpenersCounter;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockEntity;
 
-/** 蓝钢板条箱：原生接入精妙存储的 StorageBlockEntity，全部精妙存储升级由精妙存储本体处理。 */
+
 public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity implements MenuProvider {
 
     public static final int ROWS = 12;
@@ -47,8 +47,7 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
     private boolean packed;
 
     public SophisticatedBlueSteelCrateBlockEntity(BlockPos pos, BlockState state) {
-        super(pos, state, (net.minecraft.world.level.block.entity.BlockEntityType<? extends StorageBlockEntity>)
-                (net.minecraft.world.level.block.entity.BlockEntityType<?>) CrateRegistry.SOPHISTICATED_CRATE_BLOCK_ENTITY.get());
+        super(pos, state, SophisticatedCrateIntegration.SOPHISTICATED_CRATE_BLOCK_ENTITY.get());
     }
 
     @Override
@@ -88,10 +87,11 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
         if (wrapper == null || wrapper.getInventoryHandler() == null) {
             return;
         }
-        int multiplier = CrateStackUpgrades.computeMultiplier(wrapper.getUpgradeHandler());
+        int multiplier = SophisticatedStackSupport.computeMultiplier(wrapper.getUpgradeHandler());
         int ssLimit = net.p3pp3rf1y.sophisticatedcore.upgrades.stack.StackUpgradeItem
                 .getInventorySlotLimit(wrapper);
-        int target = ssLimit * multiplier;
+        int nativeProduct = SophisticatedStackSupport.computeNativeProduct(wrapper.getUpgradeHandler());
+        int target = (ssLimit / Math.max(1, nativeProduct)) * multiplier;
         // 界面反复打开时精妙会重新按自己的公式初始化上限，必须比较“当前值”而不是缓存值
         if (wrapper.getInventoryHandler().getBaseSlotLimit() != target) {
             this.appliedStackMultiplier = target;
@@ -101,16 +101,7 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
 
     /** 是否装有本模组的堆叠升级（用于 tooltip 显示合并后的真实上限）。 */
     public boolean hasModdedStackUpgrade() {
-        IStorageWrapper wrapper = this.getStorageWrapper();
-        if (wrapper == null || wrapper.getUpgradeHandler() == null) {
-            return false;
-        }
-        for (var upgradeWrapper : wrapper.getUpgradeHandler().getSlotWrappers().values()) {
-            if (upgradeWrapper.getUpgradeStack().getItem() instanceof CrateStackUpgradeItem) {
-                return true;
-            }
-        }
-        return false;
+        return SophisticatedStackSupport.hasModdedStackUpgrade(this.getStorageWrapper());
     }
 
     public boolean isPacked() {
@@ -124,7 +115,7 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
 
     /** 生成一个带有当前精妙存储内容 NBT 的箱子物品。 */
     public ItemStack createPackedItem(BlockState state) {
-        ItemStack stack = new ItemStack(CrateRegistry.BLUE_STEEL_CRATE.get());
+        ItemStack stack = new ItemStack(SophisticatedCrateIntegration.SOPHISTICATED_CRATE.get());
         CompoundTag tag = new CompoundTag();
         if (this.level != null) {
             this.saveAdditional(tag, this.level.registryAccess());
@@ -142,7 +133,7 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.tinkers_rainbow.blue_steel_crate");
+        return Component.translatable("block.tinkers_rainbow.sophisticated_blue_steel_crate");
     }
 
     @Override
