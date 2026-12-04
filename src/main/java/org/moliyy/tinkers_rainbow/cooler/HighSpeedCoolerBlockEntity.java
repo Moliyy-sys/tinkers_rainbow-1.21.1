@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import org.moliyy.tinkers_rainbow.smeltery.AbstractSearedOutputBlockEntity;
@@ -57,7 +58,7 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
         }
 
         @Override
-        public int getStackLimit(int slot, ItemStack stack) {
+        public int getStackLimit(int slot, @NotNull ItemStack stack) {
             return getSlotLimit(slot);
         }
     };
@@ -76,13 +77,18 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
 
     public HighSpeedCoolerBlockEntity(BlockPos pos, BlockState state) {
         super(CoolerRegistry.HIGH_SPEED_COOLER_BLOCK_ENTITY.get(), pos, state);
-        this.getUpgrades().setAllowStackUpgrades(true);
+        if (this.getUpgrades() != null) {
+            this.getUpgrades().setAllowStackUpgrades(true);
+        }
     }
 
     /** 输出槽单格上限：64 × 本模组堆叠升级倍率。 */
     @Override
     public int getMaxStackSize() {
-        return 64 * org.moliyy.tinkers_rainbow.crate.CrateStackUpgrades.computeMultiplier(this.getUpgrades());
+        if (this.getUpgrades() != null) {
+            return 64 * org.moliyy.tinkers_rainbow.crate.CrateStackUpgrades.computeMultiplier(this.getUpgrades());
+        }
+        return 64;
     }
 
     // ------------------------------------------------------------------
@@ -155,7 +161,7 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
     // ------------------------------------------------------------------
 
     @Override
-    public Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable("block.tinkers_rainbow.high_speed_cooler");
     }
 
@@ -183,8 +189,11 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
             }
         }
         for (int i = 0; i < UPGRADE_SLOTS; i++) {
-            ItemStack stack = getUpgrades().getStackInSlot(i);
-            if (!stack.isEmpty()) {
+            ItemStack stack = null;
+            if (getUpgrades() != null) {
+                stack = getUpgrades().getStackInSlot(i);
+            }
+            if (stack != null && !stack.isEmpty()) {
                 Block.popResource(level, worldPosition, stack);
                 getUpgrades().setStackInSlot(i, ItemStack.EMPTY);
             }
@@ -207,31 +216,37 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
     }
 
     @Override
-    public ItemStack getItem(int slot) {
+    public @NotNull ItemStack getItem(int slot) {
         if (slot == CAST_SLOT) {
             return castSlot.getStackInSlot(0);
         }
         if (slot >= UPGRADE_START) {
-            return getUpgrades().getStackInSlot(slot - UPGRADE_START);
+            ItemStack stack = null;
+            if (getUpgrades() != null) {
+                stack = getUpgrades().getStackInSlot(slot - UPGRADE_START);
+            }
+            return stack != null ? stack : ItemStack.EMPTY;
         }
         int output = slot - 1;
         return output >= 0 && output < OUTPUT_SLOTS ? outputs.getStackInSlot(output) : ItemStack.EMPTY;
     }
 
     @Override
-    public ItemStack removeItem(int slot, int amount) {
+    public @NotNull ItemStack removeItem(int slot, int amount) {
         if (slot == CAST_SLOT) {
             return castSlot.extractItem(0, amount, false);
         }
         if (slot >= UPGRADE_START) {
-            return getUpgrades().extractItem(slot - UPGRADE_START, amount, false);
+            if (getUpgrades() != null) {
+                return getUpgrades().extractItem(slot - UPGRADE_START, amount, false);
+            }
         }
         int output = slot - 1;
         return output >= 0 && output < OUTPUT_SLOTS ? outputs.extractItem(output, amount, false) : ItemStack.EMPTY;
     }
 
     @Override
-    public ItemStack removeItemNoUpdate(int slot) {
+    public @NotNull ItemStack removeItemNoUpdate(int slot) {
         ItemStack stack = getItem(slot);
         setItem(slot, ItemStack.EMPTY);
         return stack;
@@ -242,7 +257,9 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
         if (slot == CAST_SLOT) {
             castSlot.setStackInSlot(0, stack);
         } else if (slot >= UPGRADE_START) {
-            getUpgrades().setStackInSlot(slot - UPGRADE_START, stack);
+            if (getUpgrades() != null) {
+                getUpgrades().setStackInSlot(slot - UPGRADE_START, stack);
+            }
         } else {
             int output = slot - 1;
             if (output >= 0 && output < OUTPUT_SLOTS) {
@@ -254,7 +271,10 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot >= UPGRADE_START) {
-            return getUpgrades().isItemValid(slot - UPGRADE_START, stack);
+            if (getUpgrades() != null) {
+                return getUpgrades().isItemValid(slot - UPGRADE_START, stack);
+            }
+            return false;
         }
         // only the cast slot is a player input; the other slots are outputs
         return slot == CAST_SLOT;
@@ -264,7 +284,9 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
     public void clearContent() {
         castSlot.setStackInSlot(0, ItemStack.EMPTY);
         for (int i = 0; i < UPGRADE_SLOTS; i++) {
-            getUpgrades().setStackInSlot(i, ItemStack.EMPTY);
+            if (getUpgrades() != null) {
+                getUpgrades().setStackInSlot(i, ItemStack.EMPTY);
+            }
         }
         for (int i = 0; i < OUTPUT_SLOTS; i++) {
             outputs.setStackInSlot(i, ItemStack.EMPTY);
@@ -292,4 +314,6 @@ public class HighSpeedCoolerBlockEntity extends AbstractSearedOutputBlockEntity 
         tag.put(TAG_CAST, castSlot.serializeNBT(registries));
         tag.put(TAG_OUTPUTS, outputs.serializeNBT(registries));
     }
+
+
 }

@@ -103,6 +103,24 @@ public class TinkersRainbow {
                         org.moliyy.tinkers_rainbow.upgrade.UpgradeItems.ITEMS.getEntries()
                                 .forEach(entry -> output.accept(entry.get()));
 
+                        // 百锻护符：两个部件、铸模，以及用蓝钢做出来的护符本身
+                        output.accept(org.moliyy.tinkers_rainbow.charm.CharmRegistry.HUNDRED_FORGED_GEM.get());
+                        output.accept(org.moliyy.tinkers_rainbow.charm.CharmRegistry.HUNDRED_FORGED_CHAIN.get());
+                        org.moliyy.tinkers_rainbow.charm.CharmRegistry.GEM_CASTS
+                                .forEach(cast -> output.accept(cast.get()));
+                        org.moliyy.tinkers_rainbow.charm.CharmRegistry.CHAIN_CASTS
+                                .forEach(cast -> output.accept(cast.get()));
+                        if (org.moliyy.tinkers_rainbow.charm.CharmRegistry.CHARM_DEFINITION.isDataLoaded()
+                                && slimeknights.tconstruct.library.materials.MaterialRegistry.isFullyLoaded()) {
+                            slimeknights.tconstruct.library.materials.definition.MaterialVariantId blueSteel =
+                                    slimeknights.tconstruct.library.materials.definition.MaterialVariantId.parse("tinkers_rainbow:blue_steel");
+                            output.accept(slimeknights.tconstruct.library.tools.helper.ToolBuildHandler.buildItemFromMaterials(
+                                    org.moliyy.tinkers_rainbow.charm.CharmRegistry.HUNDRED_FORGED_CHARM.get(),
+                                    slimeknights.tconstruct.library.tools.nbt.MaterialNBT.of(
+                                            slimeknights.tconstruct.library.materials.definition.MaterialVariant.of(blueSteel),
+                                            slimeknights.tconstruct.library.materials.definition.MaterialVariant.of(blueSteel))));
+                        }
+
                     }).build());
 
     public TinkersRainbow(IEventBus modEventBus, ModContainer modContainer) {
@@ -138,6 +156,8 @@ public class TinkersRainbow {
         org.moliyy.tinkers_rainbow.crate.CrateRegistry.init(modEventBus);
 
         org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.init(modEventBus);
+
+        org.moliyy.tinkers_rainbow.charm.CharmRegistry.init(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.p3pp3rf1y.sophisticatedcore.api.IStorageWrapper;
 import net.p3pp3rf1y.sophisticatedstorage.block.SophisticatedOpenersCounter;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockEntity;
+import org.jetbrains.annotations.NotNull;
 
 
 public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity implements MenuProvider {
@@ -26,15 +27,15 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
 
     private final SophisticatedOpenersCounter openersCounter = new SophisticatedOpenersCounter() {
         @Override
-        protected void onOpen(Level level, BlockPos pos, BlockState state) {
+        protected void onOpen(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state) {
         }
 
         @Override
-        protected void onClose(Level level, BlockPos pos, BlockState state) {
+        protected void onClose(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state) {
         }
 
         @Override
-        protected void openerCountChanged(Level level, BlockPos pos, BlockState state, int previous, int current) {
+        protected void openerCountChanged(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, int previous, int current) {
         }
 
         @Override
@@ -51,12 +52,12 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
     }
 
     @Override
-    protected String getStorageType() {
+    protected @NotNull String getStorageType() {
         return "blue_steel_crate";
     }
 
     @Override
-    public SophisticatedOpenersCounter getOpenersCounter() {
+    public @NotNull SophisticatedOpenersCounter getOpenersCounter() {
         return this.openersCounter;
     }
 
@@ -65,7 +66,8 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
         return this.getStorageWrapper();
     }
 
-    public boolean hasStoredItems() {
+    @SuppressWarnings("ConstantConditions")
+    public  boolean hasStoredItems() {
         IStorageWrapper wrapper = this.getStorageWrapper();
         if (wrapper == null || wrapper.getInventoryHandler() == null) {
             return false;
@@ -79,9 +81,8 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
         return false;
     }
 
-    private int appliedStackMultiplier = 1;
-
     /** 按本模组堆叠升级重算单格上限（同类加算、不同类乘算）。 */
+    @SuppressWarnings("ConstantConditions")
     public void applyCrateStackUpgradeLimit() {
         IStorageWrapper wrapper = this.getStorageWrapper();
         if (wrapper == null || wrapper.getInventoryHandler() == null) {
@@ -94,7 +95,6 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
         int target = (ssLimit / Math.max(1, nativeProduct)) * multiplier;
         // 界面反复打开时精妙会重新按自己的公式初始化上限，必须比较“当前值”而不是缓存值
         if (wrapper.getInventoryHandler().getBaseSlotLimit() != target) {
-            this.appliedStackMultiplier = target;
             wrapper.getInventoryHandler().setBaseSlotLimit(target);
         }
     }
@@ -132,23 +132,23 @@ public class SophisticatedBlueSteelCrateBlockEntity extends StorageBlockEntity i
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable("block.tinkers_rainbow.sophisticated_blue_steel_crate");
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+    public AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         return new BlueSteelCrateMenu(containerId, playerInventory, this);
     }
 
     @Override
-    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    public void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         this.packed = tag.getBoolean("Packed");
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    public void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putBoolean("Packed", this.packed);
     }

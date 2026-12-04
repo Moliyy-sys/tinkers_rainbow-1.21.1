@@ -7,6 +7,7 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.blocks.RainbowBlocks;
 import org.moliyy.tinkers_rainbow.items.RainbowItems;
 
@@ -44,7 +45,7 @@ public class ModLootTableProvider extends LootTableProvider {
         }
 
         @Override
-        protected Iterable<Block> getKnownBlocks() {
+        protected @NotNull Iterable<Block> getKnownBlocks() {
             return RainbowBlocks.BLOCKS.getEntries().stream()
                     .map(holder -> (Block) holder.get())
                     .collect(Collectors.toList());

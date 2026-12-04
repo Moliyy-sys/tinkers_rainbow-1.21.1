@@ -1,17 +1,20 @@
 package org.moliyy.tinkers_rainbow.crate;
 
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 import net.p3pp3rf1y.sophisticatedcore.common.gui.SlotSuppliedHandler;
 import net.p3pp3rf1y.sophisticatedcore.upgrades.IUpgradeItem;
+import org.jetbrains.annotations.NotNull;
 
 public final class SophisticatedMenuSlots {
 
     private SophisticatedMenuSlots() {
     }
 
-    public static java.util.List<net.minecraft.world.inventory.Slot> createSlots(BlockEntity blockEntity) {
-        java.util.List<net.minecraft.world.inventory.Slot> slotsList = new java.util.ArrayList<>();
+    public static java.util.List<Slot> createSlots(BlockEntity blockEntity) {
+        java.util.List<Slot> slotsList = new java.util.ArrayList<>();
         if (!(blockEntity instanceof SophisticatedBlueSteelCrateBlockEntity crate)) {
             return slotsList;
         }
@@ -42,7 +45,7 @@ public final class SophisticatedMenuSlots {
             slotsList.add(new SlotSuppliedHandler(() -> crate.storageWrapper().getUpgradeHandler(),
                     i, BlueSteelCrateMenu.UPGRADE_X, BlueSteelCrateMenu.UPGRADE_Y + i * 18) {
                 @Override
-                public boolean mayPlace(net.minecraft.world.item.ItemStack stack) {
+                public boolean mayPlace(@NotNull ItemStack stack) {
                     return stack.getItem() instanceof IUpgradeItem<?>
                             && this.getItemHandler().isItemValid(this.getSlotIndex(), stack);
                 }

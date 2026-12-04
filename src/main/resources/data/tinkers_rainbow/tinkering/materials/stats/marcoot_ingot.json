@@ -1,5 +1,11 @@
 {
   "stats": {
+    "tinkers_rainbow:charm_gem": {
+      "durability": 1000
+    },
+    "tinkers_rainbow:charm_chain": {
+      "durability": 0.0
+    },
     "tconstruct:head": {
       "durability": 2000,
       "mining_speed": 8.0,

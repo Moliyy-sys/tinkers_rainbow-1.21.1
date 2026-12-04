@@ -2,7 +2,6 @@ package org.moliyy.tinkers_rainbow.crate.client;
 
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-/** 精妙版界面注册门面：不引用精妙存储类型，未安装时不加载。 */
 public final class CrateClientScreens {
 
     public interface Holder {

@@ -3,6 +3,7 @@ package org.moliyy.tinkers_rainbow.client;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 import org.moliyy.tinkers_rainbow.model.MuffinEntity;
 import org.moliyy.tinkers_rainbow.model.MuffinModel;
@@ -16,7 +17,7 @@ public class MuffinRenderer extends MobRenderer<MuffinEntity, MuffinModel<Muffin
     }
 
     @Override
-    public ResourceLocation getTextureLocation(MuffinEntity entity) {
+    public @NotNull ResourceLocation getTextureLocation(@NotNull MuffinEntity entity) {
         return TEXTURE;
     }
 }

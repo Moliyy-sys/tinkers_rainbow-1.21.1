@@ -19,6 +19,8 @@
       }
     },
     "supportedStats": [
+      "tinkers_rainbow:charm_gem",
+      "tinkers_rainbow:charm_chain",
       "tconstruct:head",
       "tconstruct:handle",
       "tconstruct:binding",

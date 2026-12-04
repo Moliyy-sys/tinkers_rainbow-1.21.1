@@ -88,6 +88,34 @@ public class Config {
         public final ModConfigSpec.IntValue aeAccelerationSpeedPercent;
         public final ModConfigSpec.IntValue aeAccelerationInstantCards;
                 public final ModConfigSpec.IntValue fluidCoolingTicks;
+
+        /** 高级时运额外掉落白名单：物品 id 或标签 id，列表非空时只有名单内的条目会掉落。 */
+        public final ModConfigSpec.ConfigValue<List<? extends String>> advanceFortuneWhitelist;
+        /** 高级时运额外掉落黑名单：优先级高于白名单。 */
+        public final ModConfigSpec.ConfigValue<List<? extends String>> advanceFortuneBlacklist;
+
+        /** 默认只保留原版的额外掉落：粗铁 / 粗金 / 粗铜与原版矿物。 */
+        public static final List<String> DEFAULT_FORTUNE_WHITELIST = List.of(
+                "c:raw_materials/iron",
+                "c:raw_materials/gold",
+                "c:raw_materials/copper",
+                "minecraft:coal",
+                "minecraft:redstone",
+                "minecraft:amethyst_shard",
+                "minecraft:diamond",
+                "minecraft:emerald",
+                "minecraft:netherite_scrap");
+
+        /** 默认把其它模组的粗矿放进黑名单，避免掉落超级稀有的矿石破坏平衡。 */
+        public static final List<String> DEFAULT_FORTUNE_BLACKLIST = List.of(
+                "c:raw_materials/platinum",
+                "c:raw_materials/osmium",
+                "c:raw_materials/iridium",
+                "c:raw_materials/silver",
+                "c:raw_materials/lead",
+                "c:raw_materials/nickel",
+                "c:raw_materials/zinc",
+                "c:raw_materials/tin");
         Common(ModConfigSpec.Builder builder) {
 
             useDarkGui = builder.comment("Use dark GUI textures instead of light ones")
@@ -214,6 +242,26 @@ public class Config {
             fluidCoolingTicks = builder.comment("Cooling ticks used when outputting pure fluid")
                     .defineInRange("fluid_cooling_ticks", 40, 1, 72000);
             builder.pop();
+
+            builder.comment("Advance Fortune (高级时运) extra drop filter").push("advance_fortune");
+            advanceFortuneWhitelist = builder.comment(
+                            "高级时运额外掉落的允许列表，支持物品 id（minecraft:diamond）和标签 id（c:raw_materials/iron）。",
+                            "列表非空时只有名单内的条目会掉落；留空表示不按白名单限制。",
+                            "默认只保留原版：粗铁/粗金/粗铜，以及煤炭、红石、紫水晶、钻石、绿宝石、下界合金碎片。")
+                    .defineListAllowEmpty("whitelist", DEFAULT_FORTUNE_WHITELIST, () -> "",
+                            Config.Common::validateResourceLocation);
+            advanceFortuneBlacklist = builder.comment(
+                            "高级时运额外掉落的禁用列表，优先级高于白名单。",
+                            "默认把其它模组的粗矿（铂、锇、铱、银、铅、镍、锌、锡）放进黑名单，",
+                            "避免掉落超级稀有的矿石破坏平衡；需要时可以自行删除或补充。")
+                    .defineListAllowEmpty("blacklist", DEFAULT_FORTUNE_BLACKLIST, () -> "",
+                            Config.Common::validateResourceLocation);
+            builder.pop();
+        }
+
+        /** 配置项允许物品 id 或标签 id，只要是合法的资源位置即可。 */
+        private static boolean validateResourceLocation(final Object obj) {
+            return obj instanceof String entry && ResourceLocation.tryParse(entry) != null;
         }
 
         private static boolean validateItemName(final Object obj) {

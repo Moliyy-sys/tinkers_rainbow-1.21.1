@@ -179,6 +179,9 @@ dependencies {
 
     implementation "curse.maven:sophisticated-core-618298:9893448"
     implementation "curse.maven:sophisticated-storage-619320:9922514"
+
+    // Curios 是可选的运行时依赖：百锻护符通过反射接入 Curios，没装 Curios 时模组照常加载
+    localRuntime "curse.maven:curios-309927:9806453"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

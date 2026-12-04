@@ -1,10 +1,7 @@
 package org.moliyy.tinkers_rainbow.crate.client;
 
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -15,6 +12,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.Config;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
 import org.moliyy.tinkers_rainbow.crate.BlueSteelCrateBlockEntity;
@@ -25,7 +23,6 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
 
     private static final int THEME_BUTTON_SIZE = 16;
 
-    private EditBox searchBox;
     private final Map<Item, String[]> searchCache = new HashMap<>();
     private String lastQuery = "";
 
@@ -45,13 +42,13 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
     @Override
     protected void init() {
         super.init();
-        this.searchBox = new EditBox(this.font, this.leftPos + 8, this.topPos + 4, this.imageWidth - 16, 14,
+        EditBox searchBox = new EditBox(this.font, this.leftPos + 8, this.topPos + 4, this.imageWidth - 16, 14,
                 Component.translatable("gui.tinkers_rainbow.blue_steel_crate.search"));
-        this.searchBox.setMaxLength(64);
-        this.searchBox.setBordered(false);
-        this.searchBox.setResponder(text -> this.lastQuery = text == null ? "" : text.trim().toLowerCase());
-        this.searchBox.setValue("");
-        this.addRenderableWidget(this.searchBox);
+        searchBox.setMaxLength(64);
+        searchBox.setBordered(false);
+        searchBox.setResponder(text -> this.lastQuery = text == null ? "" : text.trim().toLowerCase());
+        searchBox.setValue("");
+        this.addRenderableWidget(searchBox);
     }
 
     /** 是否匹配搜索词：物品 id / 中文名 / 英文名 / 拼音 / 首字母。 */
@@ -96,7 +93,7 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderThemeButton(guiGraphics, mouseX, mouseY);
         renderSortButtons(guiGraphics, mouseX, mouseY);
@@ -106,6 +103,7 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
     }
 
     /** 搜索时把不匹配的槽位压暗，方便快速定位。 */
+    @SuppressWarnings("ConstantValue")
     private void renderSearchDimming(GuiGraphics guiGraphics) {
         if (this.lastQuery.isEmpty()) {
             return;
@@ -121,7 +119,7 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
     }
 
     private int themeButtonX() {
-        // 右上角被 13 列槽位占满，主题按钮放在右下角空白处
+
         return this.leftPos + this.imageWidth - 20;
     }
 
@@ -136,7 +134,7 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
                 && mouseY >= y && mouseY < y + THEME_BUTTON_SIZE;
     }
 
-    /** GUI 顶部实时显示当前单格最大堆叠量。 */
+
     private void renderMaxStackLabel(GuiGraphics guiGraphics) {
         if (!(this.menu.getBlockEntity() instanceof BlueSteelCrateBlockEntity crate)) {
             return;
@@ -156,7 +154,6 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
             "gui.tinkers_rainbow.crate.compact"
     };
 
-    /** 左侧升级槽下方的排序/整理按钮。 */
     private void renderSortButtons(GuiGraphics guiGraphics, int mouseX, int mouseY) {
         for (int i = 0; i < SORT_LABEL_KEYS.length; i++) {
             int x = this.leftPos + SORT_BUTTON_X;
@@ -222,7 +219,7 @@ public class BlueSteelCrateScreen extends AbstractContainerScreen<BlueSteelCrate
             Config.COMMON.useDarkGui.set(dark);
             Config.SPEC.save();
         } catch (Throwable ignored) {
-            // 配置未加载时保持旧主题
+
         }
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player != null) {

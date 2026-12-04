@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tinkers_rainbow:item/red_sand_cast/hundred_forged_chain"
+  }
+}

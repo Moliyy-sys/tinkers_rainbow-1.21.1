@@ -5,6 +5,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -16,6 +17,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.Tags;
+import org.moliyy.tinkers_rainbow.Config;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
@@ -111,6 +113,7 @@ public class AdvanceFortuneModifier extends Modifier implements EnchantmentModif
 
         // 1) 特殊物品
         for (FixedDrop drop : SPECIAL_DROPS) {
+            if (!isAllowed(BuiltInRegistries.ITEM.getKey(drop.item()).toString())) continue;
             if (RANDOM.nextDouble() <= drop.baseChance() * modifierLevel) {
                 int count = drop.baseNumber() * modifierLevel;
                 if (count > 0) {
@@ -119,11 +122,12 @@ public class AdvanceFortuneModifier extends Modifier implements EnchantmentModif
             }
         }
 
-        // 2) 自动收集所有 c:raw_materials/* 标签下的粗矿
+        // 2) 自动收集所有 c:raw_materials/* 标签下的粗矿（受黑白名单限制）
         Registry<Item> itemRegistry = level.registryAccess().registryOrThrow(Registries.ITEM);
         itemRegistry.getTags()
                 .filter(pair -> pair.getFirst().location().getNamespace().equals("c"))
                 .filter(pair -> pair.getFirst().location().getPath().startsWith("raw_materials/"))
+                .filter(pair -> isAllowed(pair.getFirst().location().toString()))
                 .forEach(pair -> {
                     TagKey<Item> tag = pair.getFirst();
                     String oreType = tag.location().getPath().substring("raw_materials/".length());
@@ -136,12 +140,25 @@ public class AdvanceFortuneModifier extends Modifier implements EnchantmentModif
 
                     List<Holder<Item>> items = holders.stream().toList();
                     Holder<Item> chosen = items.get(RANDOM.nextInt(items.size()));
+                    if (!isAllowed(BuiltInRegistries.ITEM.getKey(chosen.value()).toString())) return;
 
                     int count = NUMBER_MAP.getOrDefault(oreType, DEFAULT_NUMBER) * modifierLevel;
                     if (count > 0) {
                         Block.popResource(level, pos, new ItemStack(chosen.value(), count));
                     }
                 });
+    }
+
+    /**
+     * 额外掉落的黑白名单：黑名单优先级最高；白名单非空时只有名单内的条目允许掉落。
+     * 名单里既可以写物品 id（minecraft:diamond），也可以写标签 id（c:raw_materials/iron）。
+     */
+    private static boolean isAllowed(String id) {
+        if (Config.COMMON.advanceFortuneBlacklist.get().contains(id)) {
+            return false;
+        }
+        List<? extends String> whitelist = Config.COMMON.advanceFortuneWhitelist.get();
+        return whitelist.isEmpty() || whitelist.contains(id);
     }
 
     private record FixedDrop(Item item, double baseChance, int baseNumber) {}

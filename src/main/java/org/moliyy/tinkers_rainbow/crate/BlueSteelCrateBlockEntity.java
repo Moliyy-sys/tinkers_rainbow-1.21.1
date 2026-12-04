@@ -12,11 +12,10 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.NotNull;
 
 
 public class BlueSteelCrateBlockEntity extends BlockEntity implements Container, MenuProvider {
@@ -38,7 +37,7 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
         }
 
         @Override
-        public int getStackLimit(int slot, ItemStack stack) {
+        public int getStackLimit(int slot, @NotNull ItemStack stack) {
             return getSlotLimit(slot);
         }
     };
@@ -60,7 +59,7 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
         }
 
         @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+        public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
             ItemStack current = this.getStackInSlot(slot);
             if (!simulate && !current.isEmpty() && current.getItem() instanceof StackUpgradeLike item) {
                 int newLimit = 64 * CrateStackUpgrades.computeMultiplierAfterRemoval(
@@ -83,7 +82,7 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
 
     public BlueSteelCrateBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,
                                      BlockPos pos, BlockState state) {
-        super((net.minecraft.world.level.block.entity.BlockEntityType<?>) type, pos, state);
+        super(type, pos, state);
     }
 
     public ItemStackHandler getInventory() {
@@ -130,7 +129,6 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
 
     public ItemStack createPackedItem(BlockState state) {
         ItemStack stack = new ItemStack(CrateRegistry.BLUE_STEEL_CRATE.get());
-        // 一次写完（Inventory + Upgrades + Packed），避免反复序列化大库存
         CompoundTag tag = this.level == null
                 ? new CompoundTag()
                 : this.saveWithoutMetadata(this.level.registryAccess());
@@ -151,13 +149,13 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable("block.tinkers_rainbow.blue_steel_crate");
     }
 
     @Nullable
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+    public AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         return new BlueSteelCrateMenu(containerId, playerInventory, this);
     }
 
@@ -171,8 +169,9 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
         return !hasStoredItems();
     }
 
+    @SuppressWarnings("ConstantValue")
     @Override
-    public ItemStack getItem(int slot) {
+    public @NotNull ItemStack getItem(int slot) {
         if (slot >= SLOT_COUNT) {
             int upgrade = slot - SLOT_COUNT;
             return upgrade >= 0 && upgrade < UPGRADE_SLOTS ? this.upgrades.getStackInSlot(upgrade) : ItemStack.EMPTY;
@@ -180,8 +179,9 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
         return slot >= 0 ? this.inventory.getStackInSlot(slot) : ItemStack.EMPTY;
     }
 
+    @SuppressWarnings("ConstantValue")
     @Override
-    public ItemStack removeItem(int slot, int amount) {
+    public @NotNull ItemStack removeItem(int slot, int amount) {
         if (slot >= SLOT_COUNT) {
             int upgrade = slot - SLOT_COUNT;
             return upgrade >= 0 && upgrade < UPGRADE_SLOTS
@@ -191,14 +191,15 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
     }
 
     @Override
-    public ItemStack removeItemNoUpdate(int slot) {
+    public @NotNull ItemStack removeItemNoUpdate(int slot) {
         ItemStack stack = getItem(slot);
         setItem(slot, ItemStack.EMPTY);
         return stack;
     }
 
+    @SuppressWarnings("ConstantValue")
     @Override
-    public void setItem(int slot, ItemStack stack) {
+    public void setItem(int slot, @NotNull ItemStack stack) {
         if (slot >= SLOT_COUNT) {
             int upgrade = slot - SLOT_COUNT;
             if (upgrade >= 0 && upgrade < UPGRADE_SLOTS) {
@@ -217,7 +218,7 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
     }
 
     @Override
-    public boolean canPlaceItem(int slot, ItemStack stack) {
+    public boolean canPlaceItem(int slot, @NotNull ItemStack stack) {
         return slot >= 0 && slot < SLOT_COUNT;
     }
 
@@ -227,14 +228,14 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return level != null && level.getBlockEntity(worldPosition) == this
                 && player.distanceToSqr(worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D,
                         worldPosition.getZ() + 0.5D) <= 64.0D;
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("Inventory", net.minecraft.nbt.Tag.TAG_COMPOUND)) {
             this.inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
@@ -246,7 +247,7 @@ public class BlueSteelCrateBlockEntity extends BlockEntity implements Container,
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Inventory", this.inventory.serializeNBT(registries));
         tag.put("Upgrades", this.upgrades.serializeNBT(registries));

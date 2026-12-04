@@ -6,6 +6,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 
 public class BlueSteelCrateMenu extends AbstractContainerMenu {
@@ -32,7 +33,7 @@ public class BlueSteelCrateMenu extends AbstractContainerMenu {
                         }
 
                         @Override
-                        public int getMaxStackSize(ItemStack stack) {
+                        public int getMaxStackSize(@NotNull ItemStack stack) {
                             return plain.getMaxStackSize();
                         }
                     });
@@ -42,12 +43,12 @@ public class BlueSteelCrateMenu extends AbstractContainerMenu {
                 this.addSlot(new Slot(plain, BlueSteelCrateBlockEntity.SLOT_COUNT + i,
                         UPGRADE_X, UPGRADE_Y + i * 18) {
                     @Override
-                    public boolean mayPlace(ItemStack stack) {
+                    public boolean mayPlace(@NotNull ItemStack stack) {
                         return stack.getItem() instanceof StackUpgradeLike;
                     }
 
                     @Override
-                    public boolean mayPickup(Player player) {
+                    public boolean mayPickup(@NotNull Player player) {
                         if (this.getItem().getItem() instanceof StackUpgradeLike item
                                 && !plain.canRemoveUpgrade(item.getMultiplier())) {
                             int newLimit = 64 * CrateStackUpgrades.computeMultiplierAfterRemoval(
@@ -99,8 +100,9 @@ public class BlueSteelCrateMenu extends AbstractContainerMenu {
         return this.blockEntity;
     }
 
+    @SuppressWarnings("ConstantValue")
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NotNull ItemStack quickMoveStack(@NotNull Player player, int index) {
         Slot slot = this.slots.get(index);
         if (slot == null || !slot.hasItem()) {
             return ItemStack.EMPTY;

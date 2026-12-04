@@ -1,0 +1,27 @@
+{
+  "icon": {
+    "item": "tinkers_rainbow:hundred_forged_charm"
+  },
+  "sortIndex": 16,
+  "translation_key": "item.tinkers_rainbow.hundred_forged_charm",
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tinkers_rainbow:hundred_forged_gem"
+      },
+      "icon": "tinkers_rainbow:hundred_forged_gem",
+      "translation_key": "item.tinkers_rainbow.hundred_forged_gem",
+      "x": 33,
+      "y": 53
+    },
+    {
+      "filter": {
+        "item": "tinkers_rainbow:hundred_forged_chain"
+      },
+      "icon": "tinkers_rainbow:hundred_forged_chain",
+      "translation_key": "item.tinkers_rainbow.hundred_forged_chain",
+      "x": 33,
+      "y": 31
+    }
+  ]
+}

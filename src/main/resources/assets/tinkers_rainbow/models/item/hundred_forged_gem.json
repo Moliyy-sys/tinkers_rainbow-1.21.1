@@ -1,0 +1,7 @@
+{
+  "loader": "tconstruct:material",
+  "parent": "neoforge:item/default",
+  "textures": {
+    "texture": "tinkers_rainbow:item/tool/parts/hundred_forged_gem"
+  }
+}

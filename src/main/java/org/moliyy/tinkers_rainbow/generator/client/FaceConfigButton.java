@@ -1,21 +1,11 @@
 package org.moliyy.tinkers_rainbow.generator.client;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 import org.moliyy.tinkers_rainbow.generator.FuelGeneratorBlockEntity;
 
-/**
- * 六面配置按钮：按九宫格布局摆放，按钮上用箭头表示该面的工作模式。
- *
- * <ul>
- *     <li>↑ 上箭头 = 输出（能量输出）</li>
- *     <li>↓ 下箭头 = 输入（流体输入）</li>
- *     <li>↕ 上下箭头 = 输入 + 输出</li>
- *     <li>无箭头 = 关闭</li>
- * </ul>
- */
+
 public class FaceConfigButton extends TexturedButton {
 
     private final int face;
@@ -50,10 +40,7 @@ public class FaceConfigButton extends TexturedButton {
                 drawArrow(guiGraphics, cx - 4, cy, true, color);
                 drawArrow(guiGraphics, cx + 4, cy, false, color);
             }
-            case NONE -> {
-                // 关闭：画一个短横线
-                guiGraphics.fill(cx - 3, cy - 1, cx + 4, cy + 1, color);
-            }
+            case NONE -> guiGraphics.fill(cx - 3, cy - 1, cx + 4, cy + 1, color);
         }
     }
 

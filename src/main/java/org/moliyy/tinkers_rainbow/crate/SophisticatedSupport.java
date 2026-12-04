@@ -53,6 +53,7 @@ public final class SophisticatedSupport {
     }
 
     /** 是否是堆叠升级；返回堆叠倍率（无升级返回 1）。 */
+    @SuppressWarnings("ConstantConditions")
     public static double stackMultiplier(ItemStack stack) {
         ResourceLocation id = id(stack);
         if (!isSophisticated(id) || !id.getPath().contains("stack_upgrade")) {

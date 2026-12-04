@@ -7,6 +7,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * 允许单格数量超过 99 的物品栏。
@@ -27,7 +28,7 @@ public class CrateItemStackHandler extends ItemStackHandler {
     }
 
     @Override
-    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+    public @NotNull CompoundTag serializeNBT(HolderLookup.@NotNull Provider provider) {
         ListTag items = new ListTag();
         for (int i = 0; i < this.stacks.size(); i++) {
             ItemStack stack = this.stacks.get(i);
@@ -47,7 +48,7 @@ public class CrateItemStackHandler extends ItemStackHandler {
     }
 
     @Override
-    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
+    public void deserializeNBT(HolderLookup.@NotNull Provider provider, CompoundTag nbt) {
         if (nbt.contains("Size", Tag.TAG_INT)) {
             int size = nbt.getInt("Size");
             if (size != this.stacks.size()) {

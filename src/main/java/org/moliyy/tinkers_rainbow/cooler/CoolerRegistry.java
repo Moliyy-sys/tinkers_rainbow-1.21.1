@@ -3,6 +3,7 @@ package org.moliyy.tinkers_rainbow.cooler;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -16,14 +17,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-import org.jetbrains.annotations.Nullable;
 
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 
-/**
- * Registration of the high speed cooler. This block works without AE2, so it is registered from the main
- * mod constructor and not from the AE2 integration.
- */
 public final class CoolerRegistry {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(TinkersRainbow.MODID);
@@ -43,6 +40,7 @@ public final class CoolerRegistry {
     public static final DeferredItem<BlockItem> HIGH_SPEED_COOLER_ITEM =
             ITEMS.registerSimpleBlockItem(HIGH_SPEED_COOLER);
 
+    @SuppressWarnings("ConstantConditions")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HighSpeedCoolerBlockEntity>>
             HIGH_SPEED_COOLER_BLOCK_ENTITY = BLOCK_ENTITIES.register("high_speed_cooler",
             () -> BlockEntityType.Builder.of(HighSpeedCoolerBlockEntity::new,
@@ -63,7 +61,7 @@ public final class CoolerRegistry {
         modEventBus.addListener(CoolerRegistry::registerCapabilities);
     }
 
-    /** Exposes the output slots for extraction and the fluid tanks for draining by pipes. */
+
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
                 HIGH_SPEED_COOLER_BLOCK_ENTITY.get(),
@@ -74,18 +72,17 @@ public final class CoolerRegistry {
                     }
 
                     @Override
-                    public net.minecraft.world.item.ItemStack getStackInSlot(int slot) {
+                    public @NotNull ItemStack getStackInSlot(int slot) {
                         return blockEntity.getOutputInventory().getStackInSlot(slot);
                     }
 
                     @Override
-                    public net.minecraft.world.item.ItemStack insertItem(int slot, net.minecraft.world.item.ItemStack stack,
-                                                                         boolean simulate) {
+                    public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack stack, boolean simulate) {
                         return stack; // output only
                     }
 
                     @Override
-                    public net.minecraft.world.item.ItemStack extractItem(int slot, int amount, boolean simulate) {
+                    public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
                         return blockEntity.getOutputInventory().extractItem(slot, amount, simulate);
                     }
 
@@ -95,7 +92,7 @@ public final class CoolerRegistry {
                     }
 
                     @Override
-                    public boolean isItemValid(int slot, net.minecraft.world.item.ItemStack stack) {
+                    public boolean isItemValid(int slot, @NotNull ItemStack stack) {
                         return false;
                     }
                 });

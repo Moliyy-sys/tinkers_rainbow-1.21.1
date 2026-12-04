@@ -10,16 +10,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.Config;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
 import org.moliyy.tinkers_rainbow.generator.FuelGeneratorBlockEntity;
 import org.moliyy.tinkers_rainbow.generator.FuelGeneratorMenu;
 import org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload;
 
-/**
- * 燃液发电仓 GUI（竖版布局：左侧机器面板 + 竖排升级槽，右侧竖排玩家背包），
- * 支持亮色/暗色主题切换、六面输入输出配置、主动输出/抽入，以及 4 个升级插件槽。
- */
+
 public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMenu> {
 
     private static final int THEME_BUTTON_SIZE = 16;
@@ -88,7 +86,7 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
     }
 
     @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         updateSideButtons();
         updateActionButtons();
         super.render(guiGraphics, mouseX, mouseY, partialTick);

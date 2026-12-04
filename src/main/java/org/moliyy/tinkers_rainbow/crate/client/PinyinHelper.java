@@ -7,12 +7,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.zip.GZIPInputStream;
 
-import net.minecraft.client.Minecraft;
-
-/**
- * 中文拼音辅助：从 {@code assets/tinkers_rainbow/pinyin/pinyin.tsv.gz} 读取 2.6 万个汉字的带声调拼音，
- * 用于箱子搜索栏的「拼音 / 首字母」匹配。
- */
 public final class PinyinHelper {
 
     private static final String RESOURCE = "/assets/tinkers_rainbow/pinyin/pinyin.tsv.gz";
@@ -51,7 +45,6 @@ public final class PinyinHelper {
         return table;
     }
 
-    /** 整段文本的拼音（小写、无分隔），非汉字原样保留。 */
     public static String toPinyin(String text) {
         Map<Integer, String> map = table();
         if (map == null || text == null) {
@@ -69,7 +62,6 @@ public final class PinyinHelper {
         return builder.toString();
     }
 
-    /** 首字母/首拼音：汉字取拼音首字母，ASCII 字母原样保留。 */
     public static String toInitials(String text) {
         Map<Integer, String> map = table();
         if (map == null || text == null) {

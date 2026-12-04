@@ -100,6 +100,14 @@ versionRange="[19.2.0,)"
 ordering="AFTER"
 side="BOTH"
 
+# Curios is optional: the hundred forged charm only becomes wearable while it is installed.
+[[dependencies.tinkers_rainbow]]
+modId="curios"
+type="optional"
+versionRange="[9.0.0,)"
+ordering="AFTER"
+side="BOTH"
+
 # Features are specific properties of the game environment, that you may want to declare you require.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"

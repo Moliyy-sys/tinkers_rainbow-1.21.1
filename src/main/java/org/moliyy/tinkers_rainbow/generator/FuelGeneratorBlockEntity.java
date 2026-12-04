@@ -18,11 +18,11 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
+import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.recipe.fuel.MeltingFuel;
 import slimeknights.tconstruct.library.recipe.fuel.MeltingFuelLookup;
 
@@ -30,11 +30,7 @@ import org.moliyy.tinkers_rainbow.Config;
 import org.moliyy.tinkers_rainbow.upgrade.UpgradeInventory;
 import org.moliyy.tinkers_rainbow.upgrade.UpgradeType;
 
-/**
- * 燃液发电仓：输入匠魂燃料（{@code tconstruct:melting_fuel} 注册的流体），按配置公式把燃料转换成能量。
- *
- * <p>容量：流体 2,147,483,647 mB（int 上限），能量 2,147,483,647 RF。</p>
- */
+
 public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvider, Container {
 
     public static final int FLUID_CAPACITY = Integer.MAX_VALUE;
@@ -44,13 +40,11 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
     public static final int DATA_ENERGY = 1;
     public static final int DATA_TEMPERATURE = 2;
     public static final int DATA_GENERATED = 3;
-    /** 6 个面的配置（每个面 2 bit，打包在一个 int 里）。 */
     public static final int DATA_SIDE_MODES = 4;
     public static final int DATA_AUTO_PUSH = 5;
     public static final int DATA_AUTO_PULL = 6;
     public static final int DATA_COUNT = 7;
 
-    /** 单个面的工作模式。 */
     public enum SideMode {
         NONE, FLUID_IN, ENERGY_OUT, BOTH;
 
@@ -132,10 +126,6 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         super(GeneratorRegistry.FUEL_GENERATOR_BLOCK_ENTITY.get(), pos, state);
     }
 
-    // ------------------------------------------------------------------
-    // tick
-    // ------------------------------------------------------------------
-
     public static void serverTick(Level level, BlockPos pos, BlockState state, FuelGeneratorBlockEntity generator) {
         generator.tick();
     }
@@ -152,12 +142,10 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         MeltingFuel fuel = MeltingFuelLookup.findFuel(fluid.getFluid());
         temperature = fuel == null ? 0 : fuel.getTemperature();
         if (temperature <= 0) {
-            // 不是匠魂燃料：不发电（但保留流体，玩家可抽走）
             lastGenerated = 0;
             return;
         }
         int base = Math.max(1, Config.COMMON.fuelGeneratorMbPerTick.get());
-        // 速度升级：同时提高燃料消耗与发电量；并行升级：只提高发电量（燃料效率）
         double effectiveFuel = base * (double) speedMultiplier();
         double generated = GenerationFormula.evaluate(Config.COMMON.fuelGeneratorFormula.get(),
                 effectiveFuel, temperature) * (double) efficiencyMultiplier();
@@ -175,18 +163,18 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         if (this.autoPull) {
             pullFluid();
         }
-        // 能量仓放不下就暂停消耗，避免浪费燃料
+
         if ((long) energy + amount > ENERGY_CAPACITY) {
             lastGenerated = 0;
             return;
         }
-        // 燃料按小数累积，攒够 1 mB 再扣，保证 20%/40% 这类小数加成真实生效
+
         this.fuelFraction += effectiveFuel;
         int drain = (int) Math.floor(this.fuelFraction);
         if (drain > 0) {
             int actual = Math.min(drain, fluid.getAmount());
             if (actual <= 0) {
-                // 燃料耗尽：本 tick 不发电（累积保留）
+
                 this.fuelFraction = Math.min(this.fuelFraction, 1.0D);
                 lastGenerated = 0;
                 return;
@@ -201,10 +189,6 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         lastGenerated = (int) Math.min(Integer.MAX_VALUE, amount);
         setChanged();
     }
-
-    // ------------------------------------------------------------------
-    // state accessors
-    // ------------------------------------------------------------------
 
     public FluidStack getFluid() {
         return fluid;
@@ -230,7 +214,7 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
             }
 
             @Override
-            public FluidStack getFluidInTank(int tank) {
+            public @NotNull FluidStack getFluidInTank(int tank) {
                 return tank == 0 ? fluid : FluidStack.EMPTY;
             }
 
@@ -240,12 +224,12 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
             }
 
             @Override
-            public boolean isFluidValid(int tank, FluidStack stack) {
+            public boolean isFluidValid(int tank, @NotNull FluidStack stack) {
                 return isFuel(stack);
             }
 
             @Override
-            public int fill(FluidStack resource, FluidAction action) {
+            public int fill(@NotNull FluidStack resource, @NotNull FluidAction action) {
                 if (resource.isEmpty() || !isFuel(resource)) {
                     return 0;
                 }
@@ -272,12 +256,12 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
             }
 
             @Override
-            public FluidStack drain(FluidStack resource, FluidAction action) {
+            public @NotNull FluidStack drain(@NotNull FluidStack resource, @NotNull FluidAction action) {
                 return FluidStack.EMPTY;
             }
 
             @Override
-            public FluidStack drain(int maxDrain, FluidAction action) {
+            public @NotNull FluidStack drain(int maxDrain, @NotNull FluidAction action) {
                 return FluidStack.EMPTY;
             }
         };
@@ -322,9 +306,6 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         };
     }
 
-    // ------------------------------------------------------------------
-    // per side configuration
-    // ------------------------------------------------------------------
 
     public SideMode getSideMode(net.minecraft.core.Direction direction) {
         if (direction == null) {
@@ -384,7 +365,6 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         }
     }
 
-    /** 主动输出：把内部能量推给相邻的能量方块（只推配置为输出的面）。 */
     public void pushEnergy() {
         if (level == null || level.isClientSide || energy <= 0) {
             return;
@@ -412,7 +392,6 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         setChanged();
     }
 
-    /** 主动抽入：从相邻方块抽取匠魂燃料（只抽配置为输入的面）。 */
     public void pullFluid() {
         if (level == null || level.isClientSide) {
             return;
@@ -464,7 +443,6 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         return bytes;
     }
 
-    /** 方块被破坏时清空内部燃料（流体无法作为物品掉落）。 */
     public void dropContents() {
         if (level != null && !level.isClientSide) {
             for (int i = 0; i < UPGRADE_SLOTS; i++) {
@@ -481,15 +459,10 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         setChanged();
     }
 
-    // ------------------------------------------------------------------
-    // menu / sync / nbt
-    // ------------------------------------------------------------------
-
     public UpgradeInventory getUpgrades() {
         return upgrades;
     }
 
-    /** 速度倍率：提高每 tick 燃料消耗与发电量（效率不变）。 */
     public float speedMultiplier() {
         float bonus = (upgrades.count(UpgradeType.BASIC_SPEED) * Config.COMMON.fuelGeneratorBasicSpeedPercent.get()
                 + upgrades.count(UpgradeType.ADVANCED_SPEED) * Config.COMMON.fuelGeneratorAdvancedSpeedPercent.get())
@@ -497,17 +470,12 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         return 1.0F + bonus;
     }
 
-    /** 并行倍率：只提高发电量（燃料效率），不影响消耗。 */
     public float efficiencyMultiplier() {
         float bonus = (upgrades.count(UpgradeType.BASIC_PARALLEL) * Config.COMMON.fuelGeneratorBasicParallelPercent.get()
                 + upgrades.count(UpgradeType.ADVANCED_PARALLEL) * Config.COMMON.fuelGeneratorAdvancedParallelPercent.get())
                 / 100.0F;
         return 1.0F + bonus;
     }
-
-    // ------------------------------------------------------------------
-    // Container（4 个升级槽，供菜单使用）
-    // ------------------------------------------------------------------
 
     @Override
     public int getContainerSize() {
@@ -525,37 +493,37 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack getItem(int slot) {
+    public net.minecraft.world.item.@NotNull ItemStack getItem(int slot) {
         return slot >= 0 && slot < UPGRADE_SLOTS ? upgrades.getStackInSlot(slot) : net.minecraft.world.item.ItemStack.EMPTY;
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack removeItem(int slot, int amount) {
+    public net.minecraft.world.item.@NotNull ItemStack removeItem(int slot, int amount) {
         return slot >= 0 && slot < UPGRADE_SLOTS
                 ? upgrades.extractItem(slot, amount, false) : net.minecraft.world.item.ItemStack.EMPTY;
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack removeItemNoUpdate(int slot) {
+    public net.minecraft.world.item.@NotNull ItemStack removeItemNoUpdate(int slot) {
         net.minecraft.world.item.ItemStack stack = getItem(slot);
         setItem(slot, net.minecraft.world.item.ItemStack.EMPTY);
         return stack;
     }
 
     @Override
-    public void setItem(int slot, net.minecraft.world.item.ItemStack stack) {
+    public void setItem(int slot, net.minecraft.world.item.@NotNull ItemStack stack) {
         if (slot >= 0 && slot < UPGRADE_SLOTS) {
             upgrades.setStackInSlot(slot, stack);
         }
     }
 
     @Override
-    public boolean canPlaceItem(int slot, net.minecraft.world.item.ItemStack stack) {
+    public boolean canPlaceItem(int slot, net.minecraft.world.item.@NotNull ItemStack stack) {
         return upgrades.isItemValid(slot, stack);
     }
 
     @Override
-    public boolean stillValid(Player player) {
+    public boolean stillValid(@NotNull Player player) {
         return level != null && level.getBlockEntity(worldPosition) == this
                 && player.distanceToSqr(worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D,
                         worldPosition.getZ() + 0.5D) <= 64.0D;
@@ -569,17 +537,17 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    public Component getDisplayName() {
+    public @NotNull Component getDisplayName() {
         return Component.translatable("block.tinkers_rainbow.fuel_generator");
     }
 
     @Override
-    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+    public AbstractContainerMenu createMenu(int containerId, @NotNull Inventory playerInventory, @NotNull Player player) {
         return new FuelGeneratorMenu(containerId, playerInventory, this);
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public @NotNull CompoundTag getUpdateTag(HolderLookup.@NotNull Provider registries) {
         CompoundTag tag = super.getUpdateTag(registries);
         saveAdditional(tag, registries);
         return tag;
@@ -592,7 +560,7 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putInt("Energy", energy);
         tag.putInt("Temperature", temperature);
@@ -607,7 +575,7 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    protected void loadAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
         super.loadAdditional(tag, registries);
         energy = Math.max(0, tag.getInt("Energy"));
         temperature = tag.getInt("Temperature");

@@ -12,7 +12,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -25,6 +24,8 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import net.p3pp3rf1y.sophisticatedstorage.block.IStorageBlock;
 import net.p3pp3rf1y.sophisticatedstorage.block.StorageBlockEntity;
+import net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu;
+import org.jetbrains.annotations.NotNull;
 
 
 public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements IStorageBlock {
@@ -34,7 +35,7 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
+    protected @NotNull MapCodec<? extends BaseEntityBlock> codec() {
         return simpleCodec(SophisticatedBlueSteelCrateBlock::new);
     }
 
@@ -49,25 +50,26 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     }
 
     @Override
-    public void setTicking(Level level, BlockPos pos, BlockState state, boolean ticking) {
+    public void setTicking(@NotNull Level level, @NotNull BlockPos pos,
+                           @NotNull BlockState state, boolean ticking) {
         // 方块始终有 ticker，这里无需额外调度
     }
 
     @Override
-    public RenderShape getRenderShape(BlockState state) {
+    public @NotNull RenderShape getRenderShape(@NotNull BlockState state) {
         return RenderShape.MODEL;
     }
 
     @Nullable
     @Override
-    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+    public BlockEntity newBlockEntity(@NotNull BlockPos pos, @NotNull BlockState state) {
         return new SophisticatedBlueSteelCrateBlockEntity(pos, state);
     }
 
     @Nullable
     @Override
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
-                                                                  BlockEntityType<T> type) {
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NotNull Level level, @NotNull BlockState state,
+                                                                  @NotNull BlockEntityType<T> type) {
         return (tickLevel, pos, tickState, blockEntity) -> {
             if (blockEntity instanceof SophisticatedBlueSteelCrateBlockEntity crate) {
                 // 客户端也要应用合并后的堆叠上限，否则界面上限/tooltip 会停在精妙自己的数值
@@ -80,8 +82,8 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
+                                                       @NotNull Player player, @NotNull InteractionHand hand, @NotNull BlockHitResult hitResult) {
         if (level.getBlockEntity(pos) instanceof BlockEntity blockEntity && SophisticatedSupport.isLoaded()) {
             if (SophisticatedSupport.isPackingTape(stack)) {
                 if (!level.isClientSide) {
@@ -101,16 +103,16 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hitResult) {
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull Player player,
+                                               @NotNull BlockHitResult hitResult) {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
             if (level.getBlockEntity(pos) instanceof SophisticatedBlueSteelCrateBlockEntity) {
                 // 精妙版直接打开精妙存储原版界面，排序/整理/开关/升级页签全部原生可用
                 serverPlayer.openMenu(new net.minecraft.world.SimpleMenuProvider(
-                                (id, inventory, p) -> new net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu(
+                                (id, inventory, p) -> new StorageContainerMenu(
                                         SophisticatedCrateIntegration.SOPHISTICATED_CRATE_GUI.get(), id, p, pos),
                                 Component.translatable("block.tinkers_rainbow.sophisticated_blue_steel_crate")),
-                        buffer -> net.p3pp3rf1y.sophisticatedstorage.common.gui.StorageContainerMenu
+                        buffer -> StorageContainerMenu
                                 .writeMenuData(buffer, serverPlayer, pos));
             } else if (level.getBlockEntity(pos) instanceof net.minecraft.world.MenuProvider provider) {
                 serverPlayer.openMenu(provider, pos);
@@ -120,7 +122,7 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public @NotNull BlockState playerWillDestroy(@NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull Player player) {
         if (!level.isClientSide) {
             boolean packingTape = SophisticatedSupport.isPackingTape(player.getMainHandItem())
                     || SophisticatedSupport.isPackingTape(player.getOffhandItem());
@@ -141,7 +143,7 @@ public class SophisticatedBlueSteelCrateBlock extends BaseEntityBlock implements
     }
 
     @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
+    public void onRemove(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, @NotNull BlockState newState, boolean isMoving) {
         if (!state.is(newState.getBlock())) {
             CrateConverter.clear(level, pos);
         }

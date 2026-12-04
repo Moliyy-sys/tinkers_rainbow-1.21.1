@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:item_part_builder",
+  "pattern": "tinkers_rainbow:hundred_forged_gem",
+  "pattern_item": {
+    "tag": "c:sands/colorless"
+  },
+  "result": {
+    "count": 4,
+    "item": "tinkers_rainbow:hundred_forged_gem_sand_cast"
+  }
+}

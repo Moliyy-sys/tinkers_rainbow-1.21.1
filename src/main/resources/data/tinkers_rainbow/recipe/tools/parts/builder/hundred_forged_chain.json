@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 2,
+  "pattern": "tinkers_rainbow:hundred_forged_chain",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    },
+    {
+      "item": "tinkers_rainbow:hundred_forged_chain_cast"
+    }
+  ],
+  "result": {
+    "item": "tinkers_rainbow:hundred_forged_chain"
+  }
+}

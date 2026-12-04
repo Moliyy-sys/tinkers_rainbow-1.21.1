@@ -22,10 +22,7 @@ import org.joml.Vector3f;
 
 public class FunnelEntity extends Entity {
 
-    /**
-     * 相对玩家视角的四个方位 (right, forward)：随视角旋转，并整体后移，
-     * 避免浮游炮挡在准星前。right 向右为正，forward 向前为正。
-     */
+
     private static final double[][] LOCAL_OFFSETS = {
             {1.05, -0.05},
             {-1.05, -0.05},
@@ -34,7 +31,6 @@ public class FunnelEntity extends Entity {
     };
 
     private static final double ORBIT_HEIGHT = 1.35D;
-    /** 光束每 10 tick 结算一次伤害；单次伤害 = 玩家当前攻击力（含手持武器）。 */
     private static final int FIRE_INTERVAL = 10;
     private static final double RANGE = 16.0D;
 
@@ -44,11 +40,9 @@ public class FunnelEntity extends Entity {
     private static final EntityDataAccessor<Vector3f> DATA_AIM =
             SynchedEntityData.defineId(FunnelEntity.class, EntityDataSerializers.VECTOR3);
 
-    /** 当前目标位置（世界坐标），用于客户端绘制信标光束。 */
     private static final EntityDataAccessor<Vector3f> DATA_TARGET =
             SynchedEntityData.defineId(FunnelEntity.class, EntityDataSerializers.VECTOR3);
 
-    /** 是否有有效目标（控制光束是否绘制）。 */
     private static final EntityDataAccessor<Boolean> DATA_HAS_TARGET =
             SynchedEntityData.defineId(FunnelEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -68,12 +62,10 @@ public class FunnelEntity extends Entity {
         builder.define(DATA_HAS_TARGET, false);
     }
 
-    /** 客户端渲染使用：目标位置（无目标时无意义）。 */
     public Vector3f getTargetPosition() {
         return this.entityData.get(DATA_TARGET);
     }
 
-    /** 客户端渲染使用：当前是否有目标（决定是否画信标光束）。 */
     public boolean hasBeamTarget() {
         return this.entityData.get(DATA_HAS_TARGET);
     }
@@ -119,7 +111,6 @@ public class FunnelEntity extends Entity {
                 this.entityData.set(DATA_AIM,
                         new Vector3f((float) normalized.x, (float) normalized.y, (float) normalized.z));
             }
-            // 同步目标位置与“有目标”标记，客户端据此绘制信标光束
             this.entityData.set(DATA_TARGET, new Vector3f((float) eye.x, (float) eye.y, (float) eye.z));
             this.entityData.set(DATA_HAS_TARGET, true);
             if (--fireCooldown <= 0) {
@@ -142,7 +133,6 @@ public class FunnelEntity extends Entity {
     private void followOwner(Player owner) {
         double[] offset = LOCAL_OFFSETS[getSlot() & 3];
         double bob = Math.sin((owner.tickCount + getSlot() * 20) * 0.12D) * 0.12D;
-        // 把 (right, forward) 依据玩家视角 yaw 旋转到世界坐标，浮游炮随视角一起转
         double yaw = Math.toRadians(owner.getYRot());
         double cos = Math.cos(yaw);
         double sin = Math.sin(yaw);
@@ -178,9 +168,7 @@ public class FunnelEntity extends Entity {
         if (damage <= 0.0D || !target.isAlive() || target.isRemoved()) {
             return;
         }
-        // 单次伤害 = 玩家当前攻击力（随玩家手持武器/攻击力属性实时变化）
         target.hurt(level().damageSources().indirectMagic(this, owner), (float) damage);
-        // 光束本体由客户端 FunnelRenderer 用 BeaconRenderer 绘制，服务端不再发离散粒子
     }
 
     @Override

@@ -53,6 +53,7 @@ public class SophisticatedCrateIntegration implements CrateIntegration.Holder {
     public static final DeferredItem<BlockItem> SOPHISTICATED_CRATE_ITEM =
             ITEMS.registerSimpleBlockItem(SOPHISTICATED_CRATE);
 
+    @SuppressWarnings("ConstantConditions")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SophisticatedBlueSteelCrateBlockEntity>>
             SOPHISTICATED_CRATE_BLOCK_ENTITY = BLOCK_ENTITIES.register("sophisticated_blue_steel_crate",
             () -> BlockEntityType.Builder.of(SophisticatedBlueSteelCrateBlockEntity::new,
@@ -78,6 +79,7 @@ public class SophisticatedCrateIntegration implements CrateIntegration.Holder {
         }
     }
 
+    @SuppressWarnings("ConstantValue")
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SOPHISTICATED_CRATE_BLOCK_ENTITY.get(),
                 (blockEntity, context) -> blockEntity instanceof StorageBlockEntity storage
@@ -117,6 +119,7 @@ public class SophisticatedCrateIntegration implements CrateIntegration.Holder {
         }
     }
 
+    @SuppressWarnings("ConstantValue")
     @Override
     public IItemHandler getItemHandler(BlockEntity blockEntity) {
         if (blockEntity instanceof StorageBlockEntity storage && storage.getStorageWrapper() != null) {

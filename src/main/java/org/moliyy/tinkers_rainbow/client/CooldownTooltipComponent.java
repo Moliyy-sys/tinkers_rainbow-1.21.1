@@ -4,6 +4,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 
 public class CooldownTooltipComponent implements ClientTooltipComponent {
@@ -30,12 +31,12 @@ public class CooldownTooltipComponent implements ClientTooltipComponent {
     }
 
     @Override
-    public int getWidth(Font font) {
+    public int getWidth(@NotNull Font font) {
         return 90;
     }
 
     @Override
-    public void renderImage(Font font, int x, int y, GuiGraphics guiGraphics) {
+    public void renderImage(@NotNull Font font, int x, int y, @NotNull GuiGraphics guiGraphics) {
         if (isReady) {
             guiGraphics.blit(READY, x, y, 0, 0, 90, 50, 90, 50);
         } else {

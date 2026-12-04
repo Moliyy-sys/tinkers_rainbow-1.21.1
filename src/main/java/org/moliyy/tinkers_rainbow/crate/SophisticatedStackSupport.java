@@ -41,6 +41,7 @@ public final class SophisticatedStackSupport {
         return product;
     }
 
+    @SuppressWarnings("ConstantConditions")
     public static boolean hasModdedStackUpgrade(IStorageWrapper wrapper) {
         if (wrapper == null || wrapper.getUpgradeHandler() == null) {
             return false;

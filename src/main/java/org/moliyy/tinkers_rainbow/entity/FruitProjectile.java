@@ -12,11 +12,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
+import org.jetbrains.annotations.NotNull;
 
-/**
- * 水果弹药：用水果（苹果片、西瓜片等）当弹药射出去时生成的投掷物。
- * 渲染为对应的水果物品，命中时按配置公式造成伤害。
- */
+
 public class FruitProjectile extends ThrowableItemProjectile {
 
     public static final float DEFAULT_DAMAGE = 1.0F;
@@ -33,7 +31,7 @@ public class FruitProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    protected Item getDefaultItem() {
+    protected @NotNull Item getDefaultItem() {
         return Items.APPLE;
     }
 
@@ -46,7 +44,7 @@ public class FruitProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    protected void onHitEntity(EntityHitResult result) {
+    protected void onHitEntity(@NotNull EntityHitResult result) {
         super.onHitEntity(result);
         if (this.level().isClientSide) {
             return;
@@ -59,7 +57,7 @@ public class FruitProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    protected void onHitBlock(BlockHitResult result) {
+    protected void onHitBlock(@NotNull BlockHitResult result) {
         super.onHitBlock(result);
         if (!this.level().isClientSide) {
             this.discard();
@@ -67,13 +65,13 @@ public class FruitProjectile extends ThrowableItemProjectile {
     }
 
     @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
+    public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putFloat("FruitDamage", this.damage);
     }
 
     @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
+    public void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("FruitDamage")) {
             this.damage = tag.getFloat("FruitDamage");

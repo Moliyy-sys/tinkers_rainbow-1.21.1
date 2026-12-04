@@ -45,6 +45,7 @@ public final class CrateRegistry {
     public static final DeferredItem<BlockItem> BLUE_STEEL_CRATE_ITEM =
             ITEMS.registerSimpleBlockItem(BLUE_STEEL_CRATE);
 
+    @SuppressWarnings("ConstantConditions")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> BLUE_STEEL_CRATE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("blue_steel_crate",
                     () -> BlockEntityType.Builder.of(CrateRegistry::createSimpleBlockEntity,

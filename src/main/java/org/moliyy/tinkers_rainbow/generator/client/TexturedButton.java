@@ -9,19 +9,12 @@ import net.minecraft.resources.ResourceLocation;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
 
-/**
- * 使用自定义贴图的按钮。
- *
- * <p>贴图路径：{@code assets/tinkers_rainbow/textures/gui/widget/button.png}（模板为 16x16 白色，
- * 会被拉伸到按钮大小）。直接替换这张图即可换成自己的精细美术，无需改代码。</p>
- */
+
 public class TexturedButton extends Button {
 
-    /** 主题按钮贴图：textures/gui/dark/button.png 或 light/button.png（用户自定义）。 */
     public static final ResourceLocation FALLBACK_TEXTURE = ResourceLocation.fromNamespaceAndPath(
             TinkersRainbow.MODID, "textures/gui/widget/button.png");
 
-    /** 当前主题的按钮贴图。 */
     public static ResourceLocation texture() {
         return GuiTextures.getGuiTexture("button");
     }
@@ -42,7 +35,6 @@ public class TexturedButton extends Button {
 
     @Override
     protected void renderWidget(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        // 16x16 的模板贴图缩放到整个按钮
         guiGraphics.blit(texture(), getX(), getY(), getWidth(), getHeight(), 0.0F, 0.0F, 16, 16, 16, 16);
         if (isHoveredOrFocused()) {
             guiGraphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0x33FFFFFF);

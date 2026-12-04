@@ -8,6 +8,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.smeltery.AbstractSearedOutputBlockEntity;
 import org.moliyy.tinkers_rainbow.smeltery.ISearedControlMenu;
 
@@ -39,7 +40,7 @@ public class HighSpeedCoolerMenu extends AbstractContainerMenu implements ISeare
                 int index = 1 + column + row * OUTPUT_COLUMNS;
                 this.addSlot(new Slot(blockEntity, index, 8 + column * 18, 18 + row * 18) {
                     @Override
-                    public boolean mayPlace(ItemStack stack) {
+                    public boolean mayPlace(@NotNull ItemStack stack) {
                         return false;
                     }
 
@@ -49,7 +50,7 @@ public class HighSpeedCoolerMenu extends AbstractContainerMenu implements ISeare
                     }
 
                     @Override
-                    public int getMaxStackSize(ItemStack stack) {
+                    public int getMaxStackSize(@NotNull ItemStack stack) {
                         return blockEntity.getMaxStackSize();
                     }
                 });
@@ -101,7 +102,7 @@ public class HighSpeedCoolerMenu extends AbstractContainerMenu implements ISeare
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int index) {
+    public @NotNull ItemStack quickMoveStack(@NotNull Player player, int index) {
         Slot slot = this.slots.get(index);
         if (slot == null || !slot.hasItem()) {
             return ItemStack.EMPTY;

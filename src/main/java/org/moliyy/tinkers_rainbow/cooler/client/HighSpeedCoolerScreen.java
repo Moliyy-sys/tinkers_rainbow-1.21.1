@@ -8,13 +8,7 @@ import org.moliyy.tinkers_rainbow.cooler.HighSpeedCoolerMenu;
 import org.moliyy.tinkers_rainbow.smeltery.OutputMode;
 import org.moliyy.tinkers_rainbow.smeltery.client.AbstractSearedOutputScreen;
 
-/**
- * GUI of the high speed cooler.
- *
- * <p>A chest-like layout: 27 item output slots in a 9x3 grid, the cast slot, the shared limit / transfer /
- * output controls and the player inventory. Reuses the shared {@link AbstractSearedOutputScreen} logic,
- * including the live dark/light theme toggle.</p>
- */
+
 public class HighSpeedCoolerScreen extends AbstractSearedOutputScreen<HighSpeedCoolerMenu> {
 
     public HighSpeedCoolerScreen(HighSpeedCoolerMenu menu, Inventory playerInventory, Component title) {
@@ -33,14 +27,14 @@ public class HighSpeedCoolerScreen extends AbstractSearedOutputScreen<HighSpeedC
 
     @Override
     protected int getThemeButtonTopOffset() {
-        // keep the icon inside the title bar, above the first row of output slots
+
         return 1;
     }
 
     @Override
     protected void init() {
         super.init();
-        // offsets are relative to the GUI origin; the base screen re-anchors them every frame
+
         addLimitBox(0, 100);
         addOutputModeCycleButton(8, 122, 76, OutputMode.BASIN, OutputMode.TABLE);
         addTransferModeCycleButton(88, 122, 80);
@@ -50,7 +44,7 @@ public class HighSpeedCoolerScreen extends AbstractSearedOutputScreen<HighSpeedC
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
         super.renderBg(guiGraphics, partialTick, mouseX, mouseY);
-        // 4 个升级插槽的底框（与原版 GUI 贴图无关，随主题变色）
+
         for (int i = 0; i < org.moliyy.tinkers_rainbow.cooler.HighSpeedCoolerBlockEntity.UPGRADE_SLOTS; i++) {
             drawSlotFrame(guiGraphics, this.leftPos + 8 + i * 18 - 1, this.topPos + 142 - 1);
         }

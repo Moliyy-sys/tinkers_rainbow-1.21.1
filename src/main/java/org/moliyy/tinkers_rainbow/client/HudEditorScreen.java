@@ -22,12 +22,12 @@ public class HudEditorScreen extends Screen {
 
 
         int cdX = getBarX(Config.COMMON.cooldownBarX.get(), CooldownHudRenderer.RENDER_WIDTH);
-        int cdY = getBarY(Config.COMMON.cooldownBarY.get(), CooldownHudRenderer.RENDER_HEIGHT, -80);
+        int cdY = getBarY(Config.COMMON.cooldownBarY.get(), -80);
         CooldownHudRenderer.render(guiGraphics, this.font, cdX, cdY, 1.0f, 0, true);
 
 
         int shX = getBarX(Config.COMMON.shieldBarX.get(), ShieldHudRenderer.RENDER_WIDTH);
-        int shY = getBarY(Config.COMMON.shieldBarY.get(), ShieldHudRenderer.RENDER_HEIGHT, -100);
+        int shY = getBarY(Config.COMMON.shieldBarY.get(), -100);
         ShieldHudRenderer.render(guiGraphics, this.font, shX, shY, 100f, 100f, false, 1.0f, 0);
     }
 
@@ -36,7 +36,7 @@ public class HudEditorScreen extends Screen {
         if (button == 0) {
 
             int cdX = getBarX(Config.COMMON.cooldownBarX.get(), CooldownHudRenderer.RENDER_WIDTH);
-            int cdY = getBarY(Config.COMMON.cooldownBarY.get(), CooldownHudRenderer.RENDER_HEIGHT, -80);
+            int cdY = getBarY(Config.COMMON.cooldownBarY.get(), -80);
             if (mouseX >= cdX && mouseX <= cdX + CooldownHudRenderer.RENDER_WIDTH && mouseY >= cdY && mouseY <= cdY + CooldownHudRenderer.RENDER_HEIGHT) {
                 draggingMode = 1;
                 dragOffsetX = (int) (mouseX - cdX);
@@ -46,7 +46,7 @@ public class HudEditorScreen extends Screen {
 
 
             int shX = getBarX(Config.COMMON.shieldBarX.get(), ShieldHudRenderer.RENDER_WIDTH);
-            int shY = getBarY(Config.COMMON.shieldBarY.get(), ShieldHudRenderer.RENDER_HEIGHT, -100);
+            int shY = getBarY(Config.COMMON.shieldBarY.get(), -100);
             if (mouseX >= shX && mouseX <= shX + ShieldHudRenderer.RENDER_WIDTH && mouseY >= shY && mouseY <= shY + ShieldHudRenderer.RENDER_HEIGHT) {
                 draggingMode = 2;
                 dragOffsetX = (int) (mouseX - shX);
@@ -94,7 +94,7 @@ public class HudEditorScreen extends Screen {
         return configX == -1 ? (this.width / 2 - (width / 2)) : configX;
     }
 
-    private int getBarY(int configY, int height, int defaultOffset) {
+    private int getBarY(int configY, int defaultOffset) {
         return configY == -1 ? (this.height + defaultOffset) : configY;
     }
 

@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
+import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 
 
@@ -25,7 +26,7 @@ public record CrateSortPayload(int mode) implements CustomPacketPayload {
             StreamCodec.composite(ByteBufCodecs.VAR_INT, CrateSortPayload::mode, CrateSortPayload::new);
 
     @Override
-    public Type<? extends CustomPacketPayload> type() {
+    public @NotNull Type<? extends CustomPacketPayload> type() {
         return TYPE;
     }
 

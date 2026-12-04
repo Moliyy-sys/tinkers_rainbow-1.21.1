@@ -1,5 +1,11 @@
 {
   "stats": {
+    "tinkers_rainbow:charm_gem": {
+      "durability": 1200
+    },
+    "tinkers_rainbow:charm_chain": {
+      "durability": 0.8
+    },
     "tconstruct:binding": {},
     "tconstruct:handle": {
       "durability": 0.8,
