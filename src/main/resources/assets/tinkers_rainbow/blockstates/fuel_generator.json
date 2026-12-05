@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "tinkers_rainbow:block/fuel_generator"
+    },
+    "facing=east": {
+      "model": "tinkers_rainbow:block/fuel_generator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tinkers_rainbow:block/fuel_generator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tinkers_rainbow:block/fuel_generator",
+      "y": 270
     }
   }
 }

@@ -107,6 +107,38 @@ public final class FluxEnergy {
     }
 
 
+    /**
+     * 方块上所有可用的 RF 存储：无面 + 六个面各一份（去重）。
+     * 有些模组（如 Mekanism 的能量立方）按面返回不同的能力实例，逐面尝试才能抽到电。
+     */
+    public static java.util.List<IEnergyStorage> findBlockEnergies(Level level, BlockPos pos) {
+        java.util.List<IEnergyStorage> found = new java.util.ArrayList<>();
+        if (level == null || pos == null) {
+            return found;
+        }
+        IEnergyStorage nullSide = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, null);
+        if (nullSide != null) {
+            found.add(nullSide);
+        }
+        for (Direction direction : Direction.values()) {
+            IEnergyStorage storage = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, direction);
+            if (storage == null) {
+                continue;
+            }
+            boolean duplicate = false;
+            for (IEnergyStorage existing : found) {
+                if (existing == storage) {
+                    duplicate = true;
+                    break;
+                }
+            }
+            if (!duplicate) {
+                found.add(storage);
+            }
+        }
+        return found;
+    }
+
     @Nullable
     public static IEnergyStorage findBlockEnergy(Level level, BlockPos pos) {
         if (level == null || pos == null) {

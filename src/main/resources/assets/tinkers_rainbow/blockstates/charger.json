@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "tinkers_rainbow:block/charger"
+    },
+    "facing=east": {
+      "model": "tinkers_rainbow:block/charger",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tinkers_rainbow:block/charger",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tinkers_rainbow:block/charger",
+      "y": 270
     }
   }
 }

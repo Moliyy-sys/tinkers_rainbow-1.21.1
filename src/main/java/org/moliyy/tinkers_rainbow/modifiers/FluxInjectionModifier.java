@@ -1,4 +1,4 @@
-package org.moliyy.tinkers_rainbow.flux;
+package org.moliyy.tinkers_rainbow.modifiers;
 
 import java.util.List;
 import javax.annotation.Nullable;
@@ -7,9 +7,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
+import org.moliyy.tinkers_rainbow.flux.FluxEnergy;
 import slimeknights.mantle.client.TooltipKey;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.ModifierEntry;

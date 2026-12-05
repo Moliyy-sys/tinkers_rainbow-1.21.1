@@ -26,6 +26,7 @@
       "id": "tinkers_rainbow:seared_pattern_interface",
       "required": false
     },
-    "tinkers_rainbow:blue_steel_crate"
+    "tinkers_rainbow:blue_steel_crate",
+    "tinkers_rainbow:charger"
   ]
 }

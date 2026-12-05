@@ -17,6 +17,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 import org.moliyy.tinkers_rainbow.charm.CuriosCompat;
+import org.moliyy.tinkers_rainbow.modifiers.FluxInjectionModifier;
+import org.moliyy.tinkers_rainbow.modifiers.WindEnergyModifier;
 import slimeknights.mantle.recipe.helper.LoadableRecipeSerializer;
 import slimeknights.tconstruct.library.modifiers.util.ModifierDeferredRegister;
 import slimeknights.tconstruct.library.modifiers.util.StaticModifier;
@@ -56,6 +58,14 @@ public final class FluxRegistry {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<FluxInjectionRecipe>>
             FLUX_INJECTION_SERIALIZER = SERIALIZERS.register("flux_injection",
             () -> LoadableRecipeSerializer.of(FluxInjectionRecipe.LOADER));
+
+    @SuppressWarnings("deprecation")
+    public static final StaticModifier<WindEnergyModifier> WIND_CLEAN_ENERGY =
+            MODIFIERS.register("wind_clean_energy", WindEnergyModifier::new);
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<WindEnergyRecipe>>
+            WIND_ENERGY_SERIALIZER = SERIALIZERS.register("wind_clean_energy",
+            () -> LoadableRecipeSerializer.of(WindEnergyRecipe.LOADER));
 
     private FluxRegistry() {
     }

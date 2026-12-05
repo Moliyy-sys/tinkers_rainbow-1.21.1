@@ -106,23 +106,29 @@ public final class CapacitorChargeHandler {
         }
 
         FluxChunks.keepLoaded(target, player.getUUID(), bound.pos());
-        IEnergyStorage source = FluxEnergy.findBlockEnergy(target, bound.pos());
         IEnergyStorage sink = capacitor.stack().getCapability(Capabilities.EnergyStorage.ITEM);
-        if (source == null || sink == null || !source.canExtract()) {
+        if (sink == null) {
             return;
         }
         int want = Math.min(PULL_PER_CYCLE, sink.getMaxEnergyStored() - sink.getEnergyStored());
         if (want <= 0) {
             return;
         }
-        int available = source.extractEnergy(want, true);
-        if (available <= 0) {
-            return;
-        }
-        int accepted = sink.receiveEnergy(available, false);
-        if (accepted > 0) {
-            source.extractEnergy(accepted, false);
-            capacitor.writeBack();
+        // 逐个能力实例尝试：不看 canExtract、不依赖 simulate，
+        // 只要 extractEnergy 真给出电量就说明可以取（Mekanism 等模组的处理器不一定如实报告）。
+        for (IEnergyStorage source : FluxEnergy.findBlockEnergies(target, bound.pos())) {
+            int drained = source.extractEnergy(want, false);
+            if (drained <= 0) {
+                continue;
+            }
+            int accepted = sink.receiveEnergy(drained, false);
+            if (accepted < drained) {
+                source.receiveEnergy(drained - accepted, false);
+            }
+            if (accepted > 0) {
+                capacitor.writeBack();
+                return;
+            }
         }
     }
 

@@ -1,6 +1,50 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "tinkers_rainbow:block/charger"
-  }
+    "front": "tinkers_rainbow:block/charger_front",
+    "side": "tinkers_rainbow:block/charger_side",
+    "top": "tinkers_rainbow:block/charger_top",
+    "bottom": "tinkers_rainbow:block/charger_bottom",
+    "particle": "tinkers_rainbow:block/charger_front"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
 }
