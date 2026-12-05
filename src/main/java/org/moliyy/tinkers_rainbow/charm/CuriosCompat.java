@@ -21,8 +21,10 @@ import com.mojang.logging.LogUtils;
  * {@code ICurioItem} 代理，把护符限制在 charm 栏位，并允许右键直接佩戴。
  */
 public final class CuriosCompat {
-    /** Curios 护符栏位的标识，与 Curios 自带的 data/curios/curios/slots/charm.json 对应 */
-    public static final String CHARM_SLOT = "charm";
+    /** 百锻护符专用的自定义栏位（与 data/tinkers_rainbow/curios/slots/hundred_forged_charm.json 对应） */
+    public static final String CHARM_SLOT = "hundred_forged_charm";
+    /** 蓝钢电容专用的自定义栏位 */
+    public static final String CAPACITOR_SLOT = "capacitor";
 
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String MOD_ID = "curios";
@@ -37,9 +39,11 @@ public final class CuriosCompat {
     private static Method registerCurio;
     private static Method getStacksHandler;
     private static Method isSlotActive;
+    private static Method getCurios;
     private static Method getStacks;
     private static Method getSlots;
     private static Method getStackInSlot;
+    private static Method setStackInSlot;
     /** 读取饰品栏失败时只报一次，避免每个伤害事件都刷屏 */
     private static boolean warned;
 
@@ -55,9 +59,11 @@ public final class CuriosCompat {
                 registerCurio = api.getMethod("registerCurio", Item.class, Class.forName(CURIO_ITEM));
                 getStacksHandler = itemHandler.getMethod("getStacksHandler", String.class);
                 isSlotActive = itemHandler.getMethod("isSlotActive", String.class, int.class);
+                getCurios = itemHandler.getMethod("getCurios");
                 getStacks = stacksHandler.getMethod("getStacks");
                 getSlots = dynamicStacks.getMethod("getSlots");
                 getStackInSlot = dynamicStacks.getMethod("getStackInSlot", int.class);
+                setStackInSlot = dynamicStacks.getMethod("setStackInSlot", int.class, ItemStack.class);
             } catch (Throwable error) {
                 loaded = false;
                 LOGGER.warn("Curios is installed but its API could not be resolved, the hundred forged charm will not be equippable", error);
@@ -74,19 +80,20 @@ public final class CuriosCompat {
         return LOADED;
     }
 
-    /** 把百锻护符注册成 Curios 的护符。没装 Curios 时什么都不做。 */
-    public static void register(Item charm) {
+    /** 把物品注册成 Curios 饰品，只允许放进指定栏位。没装 Curios 时什么都不做。 */
+    public static void register(Item item, String slot) {
         if (!LOADED) {
-            LOGGER.info("Curios is not installed: the hundred forged charm cannot be worn, every other feature works as usual");
+            LOGGER.info("Curios is not installed: {} cannot be worn, every other feature works as usual", item);
             return;
         }
         try {
             Class<?> curioItem = Class.forName(CURIO_ITEM);
-            Object curio = Proxy.newProxyInstance(curioItem.getClassLoader(), new Class<?>[]{curioItem}, new CharmCurio());
-            registerCurio.invoke(null, charm, curio);
-            LOGGER.info("Registered the hundred forged charm as a Curios charm");
+            Object curio = Proxy.newProxyInstance(curioItem.getClassLoader(), new Class<?>[]{curioItem},
+                    new SlotCurio(slot));
+            registerCurio.invoke(null, item, curio);
+            LOGGER.info("Registered {} as a Curios item for the {} slot", item, slot);
         } catch (Throwable error) {
-            LOGGER.warn("Failed to register the hundred forged charm as a Curios item", error);
+            LOGGER.warn("Failed to register {} as a Curios item", item, error);
         }
     }
 
@@ -132,21 +139,93 @@ public final class CuriosCompat {
     }
 
     /**
-     * 反射代理出来的 {@code ICurioItem}：只接受护符栏位，允许右键佩戴，
+     * 实体身上所有饰品栏物品（含所有槽位），用于电容给玩家身上的 RF 物品充电。
+     * 没装 Curios 时返回空列表。
+     */
+    public static java.util.List<ItemStack> getEquippedStacks(LivingEntity entity) {
+        java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
+        for (CurioSlot slot : getEquippedSlots(entity)) {
+            stacks.add(slot.stack());
+        }
+        return stacks;
+    }
+
+    /**
+     * 实体身上所有饰品槽位（含回写操作）。
+     * <p>
+     * 直接改 {@code ItemStack} 的 NBT 不会触发 Curios 的同步包，客户端会一直显示旧电量；
+     * 所以充完电要调用 {@link CurioSlot#sync()} 把堆叠写回槽位，让 Curios 通知客户端。
+     */
+    public static java.util.List<CurioSlot> getEquippedSlots(LivingEntity entity) {
+        if (!LOADED || entity == null || entity.level().isClientSide()) {
+            return java.util.List.of();
+        }
+        try {
+            Object inventory = unwrap(getCuriosInventory.invoke(null, entity));
+            if (inventory == null) {
+                return java.util.List.of();
+            }
+            java.util.Map<?, ?> curios = (java.util.Map<?, ?>) getCurios.invoke(inventory);
+            java.util.List<CurioSlot> slots = new java.util.ArrayList<>();
+            for (java.util.Map.Entry<?, ?> entry : curios.entrySet()) {
+                Object handler = entry.getValue();
+                if (handler == null) {
+                    continue;
+                }
+                Object slotStacks = getStacks.invoke(handler);
+                int size = (Integer) getSlots.invoke(slotStacks);
+                for (int i = 0; i < size; i++) {
+                    ItemStack stack = (ItemStack) getStackInSlot.invoke(slotStacks, i);
+                    if (stack != null && !stack.isEmpty()) {
+                        slots.add(new CurioSlot(String.valueOf(entry.getKey()), i, stack, slotStacks));
+                    }
+                }
+            }
+            return slots;
+        } catch (Throwable error) {
+            if (!warned) {
+                warned = true;
+                LOGGER.warn("Failed to read the Curios slots", error);
+            }
+            return java.util.List.of();
+        }
+    }
+
+    /** 一个已佩戴的饰品槽位；{@link #sync()} 会把当前堆叠写回，触发 Curios 同步。 */
+    public record CurioSlot(String identifier, int index, ItemStack stack, Object handler) {
+        public void sync() {
+            try {
+                if (setStackInSlot != null) {
+                    setStackInSlot.invoke(handler, index, stack);
+                }
+            } catch (Throwable ignored) {
+                // 同步失败不影响服务端数据
+            }
+        }
+    }
+
+    /**
+     * 反射代理出来的 {@code ICurioItem}：只接受指定栏位，允许右键佩戴，
      * 其余行为交给 Curios 自己的默认实现（装备音效、掉落规则等）。
      */
-    private static final class CharmCurio implements InvocationHandler {
+    private static final class SlotCurio implements InvocationHandler {
+        private final String slot;
+
+        private SlotCurio(String slot) {
+            this.slot = slot;
+        }
+
         @Override
         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
             switch (method.getName()) {
                 case "canEquip":
-                    return isCharmSlot(args);
+                    return matchesSlot(args);
                 case "canUnequip":
                 case "canEquipFromUse":
                 case "hasCurioCapability":
                     return true;
                 case "toString":
-                    return "HundredForgedCharmCurio";
+                    return "TinkersRainbowCurio[" + slot + "]";
                 case "hashCode":
                     return System.identityHashCode(proxy);
                 case "equals":
@@ -159,14 +238,14 @@ public final class CuriosCompat {
             }
         }
 
-        /** 只允许放进护符（charm）栏位。 */
-        private static boolean isCharmSlot(Object[] args) {
+        /** 只允许放进自己的栏位。 */
+        private boolean matchesSlot(Object[] args) {
             if (args == null || args.length == 0 || args[0] == null) {
                 return false;
             }
             try {
                 Object identifier = args[0].getClass().getMethod("identifier").invoke(args[0]);
-                return CHARM_SLOT.equals(identifier);
+                return slot.equals(identifier);
             } catch (Throwable error) {
                 return false;
             }

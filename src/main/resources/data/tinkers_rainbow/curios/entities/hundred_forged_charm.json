@@ -3,6 +3,7 @@
     "minecraft:player"
   ],
   "slots": [
-    "charm"
+    "hundred_forged_charm",
+    "capacitor"
   ]
 }

@@ -77,6 +77,8 @@ public class TinkersRainbowClient {
                 org.moliyy.tinkers_rainbow.cooler.client.HighSpeedCoolerScreen::new);
         event.register(org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.FUEL_GENERATOR_MENU.get(),
                 org.moliyy.tinkers_rainbow.generator.client.FuelGeneratorScreen::new);
+        event.register(org.moliyy.tinkers_rainbow.charger.ChargerRegistry.CHARGER_MENU.get(),
+                org.moliyy.tinkers_rainbow.charger.client.ChargerScreen::new);
         event.register(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BLUE_STEEL_CRATE_MENU.get(),
                 org.moliyy.tinkers_rainbow.crate.client.BlueSteelCrateScreen::new);
         org.moliyy.tinkers_rainbow.crate.client.CrateClientScreens.register(event);
@@ -84,6 +86,18 @@ public class TinkersRainbowClient {
             return;
         }
         org.moliyy.tinkers_rainbow.integration.ae2.client.Ae2ClientIntegration.registerScreens(event);
+    }
+
+    /** 给所有匠魂工具和蓝钢电容画红色 RF 条。 */
+    @SubscribeEvent
+    static void registerItemDecorations(RegisterItemDecorationsEvent event) {
+        for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            if (item instanceof slimeknights.tconstruct.library.tools.item.IModifiable) {
+                event.register(item, org.moliyy.tinkers_rainbow.client.FluxItemDecorator.INSTANCE);
+            }
+        }
+        org.moliyy.tinkers_rainbow.flux.FluxRegistry.allCapacitors().forEach(capacitor ->
+                event.register(capacitor.get(), org.moliyy.tinkers_rainbow.client.FluxItemDecorator.INSTANCE));
     }
 
     public static void onKeyInput(InputEvent.Key event) {

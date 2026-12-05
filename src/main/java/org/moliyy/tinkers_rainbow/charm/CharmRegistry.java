@@ -60,7 +60,7 @@ public final class CharmRegistry {
             MaterialRegistry.getInstance().registerStatType(CharmGemStats.TYPE);
             MaterialRegistry.getInstance().registerStatType(CharmChainStats.TYPE);
             // Curios 是软依赖：装了才把护符注册成饰品，没装时护符仍可制造、只是戴不上
-            CuriosCompat.register(HUNDRED_FORGED_CHARM.get());
+            CuriosCompat.register(HUNDRED_FORGED_CHARM.get(), CuriosCompat.CHARM_SLOT);
         });
     }
 

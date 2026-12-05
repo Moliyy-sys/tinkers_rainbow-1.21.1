@@ -121,6 +121,11 @@ public class TinkersRainbow {
                                             slimeknights.tconstruct.library.materials.definition.MaterialVariant.of(blueSteel))));
                         }
 
+                        // 蓝钢电容（四个等级）与充能器
+                        org.moliyy.tinkers_rainbow.flux.FluxRegistry.allCapacitors()
+                                .forEach(capacitor -> output.accept(capacitor.get()));
+                        output.accept(org.moliyy.tinkers_rainbow.charger.ChargerRegistry.CHARGER_ITEM.get());
+
                     }).build());
 
     public TinkersRainbow(IEventBus modEventBus, ModContainer modContainer) {
@@ -130,6 +135,7 @@ public class TinkersRainbow {
         modEventBus.addListener(SearedControlPayload::register);
         modEventBus.addListener(org.moliyy.tinkers_rainbow.crate.CrateSortPayload::register);
         modEventBus.addListener(org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload::register);
+        modEventBus.addListener(org.moliyy.tinkers_rainbow.charger.ChargerPayload::register);
 
         modEventBus.addListener(TinkersRainbow::onAddPackFinders);
 
@@ -158,6 +164,10 @@ public class TinkersRainbow {
         org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.init(modEventBus);
 
         org.moliyy.tinkers_rainbow.charm.CharmRegistry.init(modEventBus);
+
+        org.moliyy.tinkers_rainbow.flux.FluxRegistry.init(modEventBus);
+
+        org.moliyy.tinkers_rainbow.charger.ChargerRegistry.init(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 
@@ -217,6 +227,7 @@ public class TinkersRainbow {
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         LOGGER.info("HELLO from server starting");
+
     }
 
 }

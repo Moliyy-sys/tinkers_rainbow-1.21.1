@@ -2,8 +2,8 @@
   "loader": "tconstruct:tool",
   "parent": "neoforge:item/default",
   "textures": {
-    "chain": "tinkers_rainbow:item/tool/hundred_forged_charm/chain",
-    "gem": "tinkers_rainbow:item/tool/hundred_forged_charm/gem"
+    "chain": "tinkers_rainbow:item/tool/parts/hundred_forged_chain",
+    "gem": "tinkers_rainbow:item/tool/parts/hundred_forged_gem"
   },
   "parts": [
     {

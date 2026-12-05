@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "tinkers_rainbow:advanced_blue_steel_capacitor"
+    },
+    "R": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "pattern": [
+    "RRR",
+    "RCR",
+    "RRR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:ultimate_blue_steel_capacitor"
+  }
+}

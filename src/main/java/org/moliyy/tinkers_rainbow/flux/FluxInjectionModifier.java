@@ -1,0 +1,73 @@
+package org.moliyy.tinkers_rainbow.flux;
+
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import org.moliyy.tinkers_rainbow.TinkersRainbow;
+import slimeknights.mantle.client.TooltipKey;
+import slimeknights.tconstruct.library.modifiers.Modifier;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.ModifierHooks;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
+import slimeknights.tconstruct.library.modifiers.hook.behavior.ToolDamageModifierHook;
+import slimeknights.tconstruct.library.modifiers.hook.display.TooltipModifierHook;
+import slimeknights.tconstruct.library.module.ModuleHookMap;
+import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
+
+
+public class FluxInjectionModifier extends Modifier implements ToolDamageModifierHook, TooltipModifierHook {
+    public static final ModifierId ID =
+            new ModifierId(ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "flux_injection"));
+
+    @Override
+    protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
+        hookBuilder.addHook(this, ModifierHooks.TOOL_DAMAGE, ModifierHooks.TOOLTIP);
+    }
+
+
+    public static boolean has(IToolStackView tool) {
+        if (tool == null) {
+            return false;
+        }
+        ModifierEntry entry = tool.getModifier(ID);
+        return entry != null && entry.getLevel() > 0 && ID.equals(entry.getId());
+    }
+
+    @Override
+    public int onDamageTool(IToolStackView tool, ModifierEntry modifier, int amount, LivingEntity holder) {
+        if (amount <= 0) {
+            return amount;
+        }
+        int stored = FluxEnergy.getToolEnergy(tool);
+        if (stored <= 0) {
+            return amount;
+        }
+        int needed = amount * FluxEnergy.RF_PER_DURABILITY;
+        if (stored >= needed) {
+            FluxEnergy.setToolEnergy(tool, stored - needed);
+            return 0;
+        }
+
+        int covered = stored / FluxEnergy.RF_PER_DURABILITY;
+        FluxEnergy.setToolEnergy(tool, stored - covered * FluxEnergy.RF_PER_DURABILITY);
+        return amount - covered;
+    }
+
+    @Override
+    public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player,
+                           List<Component> tooltip, TooltipKey key, TooltipFlag flag) {
+
+        tooltip.add(Component.translatable("tooltip.tinkers_rainbow.flux_injection.energy",
+                        FluxEnergy.getToolEnergy(tool), FluxEnergy.getToolCapacity(tool))
+                .withStyle(style -> style.withColor(0xFF3B30)));
+        tooltip.add(Component.translatable("tooltip.tinkers_rainbow.flux_injection.rate",
+                        FluxEnergy.RF_PER_DURABILITY)
+                .withStyle(ChatFormatting.GRAY));
+    }
+}

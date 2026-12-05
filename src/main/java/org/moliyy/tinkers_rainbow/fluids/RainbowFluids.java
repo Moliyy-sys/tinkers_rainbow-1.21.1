@@ -6,6 +6,7 @@ import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
+import slimeknights.mantle.fluid.TextureFluidType;
 import slimeknights.mantle.registration.deferred.FluidDeferredRegister;
 import slimeknights.mantle.registration.object.FlowingFluidObject;
 
@@ -107,7 +108,7 @@ public class RainbowFluids {
 
     private static FlowingFluidObject<BaseFlowingFluid> register(String name, int temp, int light, int visk) {
         FlowingFluidObject<BaseFlowingFluid> fluid = FLUIDS.register(name)
-                .type(hot(name, temp, visk).lightLevel(light))
+                .type(() -> new TextureFluidType(hot(name, temp, visk).lightLevel(light)))
                 .block(MapColor.COLOR_BLUE, light)
                 .bucket()
                 .flowing();

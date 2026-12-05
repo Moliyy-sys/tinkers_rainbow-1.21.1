@@ -8,14 +8,6 @@
     {
       "path": "tinkers_rainbow:item/tool/parts/hundred_forged_chain",
       "stat_type": "tinkers_rainbow:charm_chain"
-    },
-    {
-      "path": "tinkers_rainbow:item/tool/hundred_forged_charm/gem",
-      "stat_type": "tinkers_rainbow:charm_gem"
-    },
-    {
-      "path": "tinkers_rainbow:item/tool/hundred_forged_charm/chain",
-      "stat_type": "tinkers_rainbow:charm_chain"
     }
   ]
 }
