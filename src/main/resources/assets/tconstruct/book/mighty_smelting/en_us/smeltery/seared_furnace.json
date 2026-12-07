@@ -1,0 +1,21 @@
+{
+  "title": "Seared Furnace",
+  "item": "tinkers_rainbow:seared_furnace",
+  "text": [
+    {
+      "text": "A master of furnaces. Every slot holds up to 16 items, so it smelts a whole stack at once."
+    },
+    {
+      "text": "Build: 3x3 to 11x11, at least 3 tall. Cover the floor, ceiling and walls with seared blocks and leave the inside hollow. The controller can sit anywhere on the shell."
+    },
+    {
+      "text": "Fuel: place a Seared Furnace Tank in the shell and fill it with lava or other hot fluids, or put fuel in the slot in the GUI."
+    },
+    {
+      "text": "Slots: 9 plus 3 for every inner space. Smelting speed grows with fuel temperature and drops when a slot holds more items."
+    },
+    {
+      "text": "Automation: install speed upgrades by right-clicking with them. A Seared Furnace Input Port accepts items from hoppers or pipes; High Speed Coolers and Seared Interfaces pull the finished items out."
+    }
+  ]
+}

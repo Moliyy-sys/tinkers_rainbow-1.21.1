@@ -139,7 +139,7 @@ public final class CuriosCompat {
     }
 
     /**
-     * 实体身上所有饰品栏物品（含所有槽位），用于电容给玩家身上的 RF 物品充电。
+     * 实体身上所有饰品栏物品（含所有槽位），用于电容给玩家身上的 FE 物品充电。
      * 没装 Curios 时返回空列表。
      */
     public static java.util.List<ItemStack> getEquippedStacks(LivingEntity entity) {

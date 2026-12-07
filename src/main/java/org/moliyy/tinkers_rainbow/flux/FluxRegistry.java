@@ -158,7 +158,7 @@ public final class FluxRegistry {
         }
     }
 
-    /** 通量注入过的匠魂工具：RF 存在工具的持久化数据里。 */
+    /** 通量注入过的匠魂工具：FE 存在工具的持久化数据里。 */
     private static final class ToolEnergy implements IEnergyStorage {
         private final ItemStack stack;
 

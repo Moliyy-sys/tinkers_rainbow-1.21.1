@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 
-/** 充能器方块：打开后把带 RF 存储的物品放进槽位即可充电。 */
+/** 充能器方块：打开后把带 FE 存储的物品放进槽位即可充电。 */
 public class ChargerBlock extends BaseEntityBlock {
     /** 朝向：正面（有发光面板的一面）朝玩家 */
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;

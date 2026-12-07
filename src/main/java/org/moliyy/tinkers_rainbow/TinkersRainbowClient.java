@@ -71,6 +71,11 @@ public class TinkersRainbowClient {
     }
 
     @SubscribeEvent
+    static void clientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(org.moliyy.tinkers_rainbow.smeltery.client.SmelteryUpgradeButton::register);
+    }
+
+    @SubscribeEvent
     static void registerMenuScreens(RegisterMenuScreensEvent event) {
         // the high speed cooler works without AE2
         event.register(org.moliyy.tinkers_rainbow.cooler.CoolerRegistry.HIGH_SPEED_COOLER_MENU.get(),
@@ -79,6 +84,10 @@ public class TinkersRainbowClient {
                 org.moliyy.tinkers_rainbow.generator.client.FuelGeneratorScreen::new);
         event.register(org.moliyy.tinkers_rainbow.charger.ChargerRegistry.CHARGER_MENU.get(),
                 org.moliyy.tinkers_rainbow.charger.client.ChargerScreen::new);
+        event.register(org.moliyy.tinkers_rainbow.smeltery.SmelteryUpgradeRegistry.SMELTERY_UPGRADE_MENU.get(),
+                org.moliyy.tinkers_rainbow.smeltery.client.SmelteryUpgradeScreen::new);
+        event.register(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FURNACE_MENU.get(),
+                org.moliyy.tinkers_rainbow.searedfurnace.client.SearedFurnaceScreen::new);
         event.register(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BLUE_STEEL_CRATE_MENU.get(),
                 org.moliyy.tinkers_rainbow.crate.client.BlueSteelCrateScreen::new);
         org.moliyy.tinkers_rainbow.crate.client.CrateClientScreens.register(event);

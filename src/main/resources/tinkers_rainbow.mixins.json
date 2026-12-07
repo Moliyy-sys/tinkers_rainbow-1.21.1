@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "org.moliyy.tinkers_rainbow.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "smeltery.MeltingModuleInventoryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

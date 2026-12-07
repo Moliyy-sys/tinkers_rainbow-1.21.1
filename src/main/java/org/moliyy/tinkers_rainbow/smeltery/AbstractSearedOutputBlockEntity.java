@@ -194,6 +194,13 @@ public abstract class AbstractSearedOutputBlockEntity extends SmelteryComponentB
 
     protected abstract OutputSink getOutputSink();
 
+    /**
+     * 对外暴露同一个 sink，供其它方块（例如焦黑熔炉）主动把产物推进来。
+     */
+    public OutputSink outputSink() {
+        return getOutputSink();
+    }
+
     /** Whether the block may currently operate (AE: node online; cooler: always when formed). */
     protected abstract boolean canOperate();
 

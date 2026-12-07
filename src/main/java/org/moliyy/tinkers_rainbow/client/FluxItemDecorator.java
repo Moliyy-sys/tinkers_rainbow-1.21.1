@@ -9,8 +9,8 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 
 /**
- * 物品上的红色 RF 条：用于蓝钢电容和通了通量注入的匠魂工具。
- * 工具同时有绿色的耐久条，RF 条画在耐久条上方一格；电容没有耐久条，画在标准位置。
+ * 物品上的红色 FE 条：用于蓝钢电容和通了通量注入的匠魂工具。
+ * 工具同时有绿色的耐久条，FE 条画在耐久条上方一格；电容没有耐久条，画在标准位置。
  */
 public final class FluxItemDecorator implements IItemDecorator {
     public static final FluxItemDecorator INSTANCE = new FluxItemDecorator();
@@ -37,7 +37,7 @@ public final class FluxItemDecorator implements IItemDecorator {
             return false;
         }
         int stored = storage.getEnergyStored();
-        // 匠魂工具有绿色耐久条，RF 条往上挪一格
+        // 匠魂工具有绿色耐久条，FE 条往上挪一格
         int barY = y + (stack.getItem() instanceof IModifiable ? 11 : 13);
         int filled = Math.round(BAR_WIDTH * Math.max(0.0F, Math.min(1.0F, stored / (float) max)));
         guiGraphics.fill(x + 2, barY, x + 2 + BAR_WIDTH, barY + BAR_HEIGHT, BAR_BACKGROUND);

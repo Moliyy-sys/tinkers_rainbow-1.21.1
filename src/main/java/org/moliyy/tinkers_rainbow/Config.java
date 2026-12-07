@@ -94,10 +94,10 @@ public class Config {
         /** 高级时运额外掉落黑名单：优先级高于白名单。 */
         public final ModConfigSpec.ConfigValue<List<? extends String>> advanceFortuneBlacklist;
 
-        /** 充能器内部 RF 缓存上限。 */
+        /** 充能器内部 FE 缓存上限。 */
         public final ModConfigSpec.IntValue chargerCapacity;
-        /** 充能器每 tick 向物品充入的 RF。 */
-        public final ModConfigSpec.IntValue chargerRfPerTick;
+        /** 充能器每 tick 向物品充入的 FE。 */
+        public final ModConfigSpec.IntValue chargerFePerTick;
 
         /** 默认只保留原版的额外掉落：粗铁 / 粗金 / 粗铜与原版矿物。 */
         public static final List<String> DEFAULT_FORTUNE_WHITELIST = List.of(
@@ -264,10 +264,10 @@ public class Config {
             builder.pop();
 
             builder.comment("Charger (充能器) Settings").push("charger");
-            chargerCapacity = builder.comment("充能器内部 RF 缓存上限")
+            chargerCapacity = builder.comment("充能器内部 FE 缓存上限")
                     .defineInRange("capacity", Integer.MAX_VALUE, 1, Integer.MAX_VALUE);
-            chargerRfPerTick = builder.comment("充能器每 tick 向物品充入的 RF")
-                    .defineInRange("rf_per_tick", 1_000_000, 1, Integer.MAX_VALUE);
+            chargerFePerTick = builder.comment("充能器每 tick 向物品充入的 FE")
+                    .defineInRange("fe_per_tick", 1_000_000, 1, Integer.MAX_VALUE);
             builder.pop();
         }
 

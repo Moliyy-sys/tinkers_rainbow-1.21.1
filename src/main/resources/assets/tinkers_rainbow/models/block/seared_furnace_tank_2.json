@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "tconstruct:block/smeltery/seared/bricks",
+    "side": "tconstruct:block/smeltery/seared/bricks",
+    "top": "tconstruct:block/smeltery/seared/bricks",
+    "front": "tinkers_rainbow:block/seared_fuel_tank_front",
+    "fluid": "tinkers_rainbow:block/seared_furnace_tank_fluid"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#side",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        1,
+        0.05
+      ],
+      "to": [
+        9.5,
+        9,
+        0.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fluid"
+        },
+        "south": {
+          "texture": "#fluid"
+        },
+        "east": {
+          "texture": "#fluid"
+        },
+        "west": {
+          "texture": "#fluid"
+        },
+        "up": {
+          "texture": "#fluid"
+        },
+        "down": {
+          "texture": "#fluid"
+        }
+      }
+    }
+  ]
+}

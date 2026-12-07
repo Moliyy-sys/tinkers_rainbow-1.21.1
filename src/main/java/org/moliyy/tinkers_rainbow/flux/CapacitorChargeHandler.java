@@ -17,11 +17,11 @@ import org.moliyy.tinkers_rainbow.charm.CuriosCompat;
 public final class CapacitorChargeHandler {
     /** 处理间隔（tick） */
     private static final int INTERVAL_TICKS = 10;
-    /** 每次处理从绑定方块最多取多少 RF */
+    /** 每次处理从绑定方块最多取多少 FE */
     private static final int PULL_PER_CYCLE = 50_000;
-    /** 每次处理每个物品最多充多少 RF */
+    /** 每次处理每个物品最多充多少 FE */
     private static final int PUSH_PER_ITEM = 5_000;
-    /** 每次处理单枚电容最多放出多少 RF */
+    /** 每次处理单枚电容最多放出多少 FE */
     private static final int PUSH_PER_CYCLE = 50_000;
 
     private CapacitorChargeHandler() {
@@ -65,7 +65,7 @@ public final class CapacitorChargeHandler {
         }
     }
 
-    /** 玩家身上所有可能带 RF 的物品：背包、盔甲、副手、饰品栏。 */
+    /** 玩家身上所有可能带 FE 的物品：背包、盔甲、副手、饰品栏。 */
     private static List<Entry> gatherStacks(ServerPlayer player) {
         List<Entry> entries = new ArrayList<>();
         Inventory inventory = player.getInventory();
@@ -132,7 +132,7 @@ public final class CapacitorChargeHandler {
         }
     }
 
-    /** 把电容里的电充给玩家身上其它带 RF 的物品。 */
+    /** 把电容里的电充给玩家身上其它带 FE 的物品。 */
     private static void pushToOtherItems(Entry capacitor, List<Entry> entries) {
         IEnergyStorage source = capacitor.stack().getCapability(Capabilities.EnergyStorage.ITEM);
         if (source == null || source.getEnergyStored() <= 0) {

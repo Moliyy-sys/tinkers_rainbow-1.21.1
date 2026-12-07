@@ -18,14 +18,14 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 public final class FluxEnergy {
     /** 通量注入后工具的默认储量上限（被更高档电容强化时会被替换） */
     public static final int MAX_ENERGY = 1_000_000;
-    /** 1 点耐久相当于多少 RF */
-    public static final int RF_PER_DURABILITY = 100;
+    /** 1 点耐久相当于多少 FE */
+    public static final int FE_PER_DURABILITY = 100;
 
     private static final String TAG_ENERGY = "Energy";
-    /** 工具持久化数据里存 RF 的键 */
+    /** 工具持久化数据里存 FE 的键 */
     public static final ResourceLocation TOOL_KEY =
             ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "flux_energy");
-    /** 工具持久化数据里存 RF 上限的键（由强化时使用的电容档位决定） */
+    /** 工具持久化数据里存 FE 上限的键（由强化时使用的电容档位决定） */
     public static final ResourceLocation TOOL_CAPACITY_KEY =
             ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "flux_capacity");
 
@@ -79,7 +79,7 @@ public final class FluxEnergy {
     }
 
 
-    /** 工具的储电上限：由强化时消耗的电容档位决定，默认 1,000,000 RF。 */
+    /** 工具的储电上限：由强化时消耗的电容档位决定，默认 1,000,000 FE。 */
     public static int getToolCapacity(IToolStackView tool) {
         int capacity = tool.getPersistentData().getInt(TOOL_CAPACITY_KEY);
         return capacity > 0 ? capacity : MAX_ENERGY;
@@ -97,7 +97,7 @@ public final class FluxEnergy {
         tool.getPersistentData().putInt(TOOL_KEY, clampTo(getToolCapacity(tool), energy));
     }
 
-    /** 该物品是否带 RF 存储（电容或通了通量注入的工具）。 */
+    /** 该物品是否带 FE 存储（电容或通了通量注入的工具）。 */
     public static boolean hasEnergyStorage(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -108,7 +108,7 @@ public final class FluxEnergy {
 
 
     /**
-     * 方块上所有可用的 RF 存储：无面 + 六个面各一份（去重）。
+     * 方块上所有可用的 FE 存储：无面 + 六个面各一份（去重）。
      * 有些模组（如 Mekanism 的能量立方）按面返回不同的能力实例，逐面尝试才能抽到电。
      */
     public static java.util.List<IEnergyStorage> findBlockEnergies(Level level, BlockPos pos) {

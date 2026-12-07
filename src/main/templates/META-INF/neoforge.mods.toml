@@ -111,3 +111,8 @@ side="BOTH"
 # Features are specific properties of the game environment, that you may want to declare you require.
 #[features.${mod_id}]
 #openGLVersion="[3.2,)"
+
+[[mixins]]
+config = "tinkers_rainbow.mixins.json"
+
+# Optional client-side integration: the interactive multiblock 3D preview needs JEI + LowDragLib.

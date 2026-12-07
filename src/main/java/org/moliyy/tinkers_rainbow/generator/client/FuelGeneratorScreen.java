@@ -197,7 +197,7 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
                 "gui.tinkers_rainbow.fuel_generator.generated", generated), 8, 54, mutedColor, false);
 
         // 燃料输入槽（竖直燃料罐）与电量槽（竖直能量罐）
-        // 显示刻度：燃料 10 万 mB、能量 100 万 RF 视为满格（数值仍以文字为准）
+        // 显示刻度：燃料 10 万 mB、能量 100 万 FE 视为满格（数值仍以文字为准）
         renderVerticalGauge(guiGraphics, 104, 92, 18, 72, (float) (fluid / 100000.0D),
                 0xFF09B4C6, 0xFF09BFD5);
         renderVerticalGauge(guiGraphics, 126, 92, 18, 72, (float) (energy / 1000000.0D),

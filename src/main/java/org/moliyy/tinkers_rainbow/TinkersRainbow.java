@@ -125,6 +125,9 @@ public class TinkersRainbow {
                         org.moliyy.tinkers_rainbow.flux.FluxRegistry.allCapacitors()
                                 .forEach(capacitor -> output.accept(capacitor.get()));
                         output.accept(org.moliyy.tinkers_rainbow.charger.ChargerRegistry.CHARGER_ITEM.get());
+                        output.accept(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FURNACE_ITEM.get());
+                        output.accept(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FUEL_TANK_ITEM.get());
+                        output.accept(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FURNACE_INPUT_ITEM.get());
 
                     }).build());
 
@@ -168,6 +171,10 @@ public class TinkersRainbow {
         org.moliyy.tinkers_rainbow.flux.FluxRegistry.init(modEventBus);
 
         org.moliyy.tinkers_rainbow.charger.ChargerRegistry.init(modEventBus);
+
+        org.moliyy.tinkers_rainbow.smeltery.SmelteryUpgradeRegistry.init(modEventBus);
+
+        org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.init(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

@@ -2,13 +2,13 @@ package org.moliyy.tinkers_rainbow.flux;
 
 
 public enum CapacitorTier {
-    /** 蓝钢电容：1,000,000 RF */
+    /** 蓝钢电容：1,000,000 FE */
     BASE("blue_steel_capacitor", 1_000_000),
-    /** 基础蓝钢电容：5,000,000 RF */
+    /** 基础蓝钢电容：5,000,000 FE */
     BASIC("basic_blue_steel_capacitor", 5_000_000),
-    /** 高级蓝钢电容：100,000,000 RF */
+    /** 高级蓝钢电容：100,000,000 FE */
     ADVANCED("advanced_blue_steel_capacitor", 100_000_000),
-    /** 终极蓝钢电容：2,147,483,647 RF（int 上限），可远程绑定方块充电 */
+    /** 终极蓝钢电容：2,147,483,647 FE（int 上限），可远程绑定方块充电 */
     ULTIMATE("ultimate_blue_steel_capacitor", Integer.MAX_VALUE);
 
     private final String itemName;

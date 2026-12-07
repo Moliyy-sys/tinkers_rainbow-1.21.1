@@ -91,6 +91,9 @@ public final class CharmEffects {
         EquipmentContext context = EquipmentContext.withTool(wearer, tool, EquipmentSlot.CHEST);
         float protection = 0;
         for (ModifierEntry entry : modifiers) {
+            if (CharmTraitFilter.isBlocked(entry)) {
+                continue;
+            }
             protection = entry.getHook(ModifierHooks.PROTECTION)
                     .getProtectionModifier(tool, entry, context, EquipmentSlot.CHEST, source, protection);
         }
@@ -115,6 +118,9 @@ public final class CharmEffects {
                 .defaultCooldown()
                 .build();
         for (ModifierEntry entry : modifiers) {
+            if (CharmTraitFilter.isBlocked(entry)) {
+                continue;
+            }
             result = entry.getHook(ModifierHooks.MELEE_DAMAGE).getMeleeDamage(tool, entry, context, baseDamage, result);
         }
         return result;
@@ -139,6 +145,9 @@ public final class CharmEffects {
         }
         ToolHarvestContext context = new ToolHarvestContext(level, player, state, pos, Direction.UP, true, true);
         for (ModifierEntry entry : modifiers) {
+            if (CharmTraitFilter.isBlocked(entry)) {
+                continue;
+            }
             entry.getHook(ModifierHooks.BLOCK_BREAK).afterBlockBreak(tool, entry, context);
         }
     }

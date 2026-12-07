@@ -29,7 +29,7 @@ import org.moliyy.tinkers_rainbow.Config;
 import org.moliyy.tinkers_rainbow.flux.FluxEnergy;
 
 /**
- * 充能器：内部缓存 RF，每 tick 把电量充进槽位里带 RF 存储的物品
+ * 充能器：内部缓存 FE，每 tick 把电量充进槽位里带 FE 存储的物品
  * （蓝钢电容、通了通量注入的匠魂工具等）。
  * <p>
  * 与燃液发电仓一样支持六面独立配置（输入 / 输出 / 双向 / 关闭）以及
@@ -77,7 +77,7 @@ public class ChargerBlockEntity extends BlockEntity implements MenuProvider, Con
     private final SideMode[] sideModes = {SideMode.BOTH, SideMode.BOTH, SideMode.BOTH,
             SideMode.BOTH, SideMode.BOTH, SideMode.BOTH};
 
-    /** 充能槽：只接受带 RF 存储的物品 */
+    /** 充能槽：只接受带 FE 存储的物品 */
     private final ItemStackHandler item = new ItemStackHandler(SLOT_COUNT) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -231,7 +231,7 @@ public class ChargerBlockEntity extends BlockEntity implements MenuProvider, Con
         sendBlockUpdate();
     }
 
-    /** 把缓存里的 RF 推向允许输出的面。 */
+    /** 把缓存里的 FE 推向允许输出的面。 */
     public void pushEnergy() {
         if (level == null || level.isClientSide || energy <= 0) {
             return;
@@ -308,7 +308,7 @@ public class ChargerBlockEntity extends BlockEntity implements MenuProvider, Con
     }
 
     public int getChargeRate() {
-        return Math.max(1, Config.COMMON.chargerRfPerTick.get());
+        return Math.max(1, Config.COMMON.chargerFePerTick.get());
     }
 
     public int getEnergy() {

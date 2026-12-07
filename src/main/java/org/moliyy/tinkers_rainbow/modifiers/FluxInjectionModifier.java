@@ -48,14 +48,14 @@ public class FluxInjectionModifier extends Modifier implements ToolDamageModifie
         if (stored <= 0) {
             return amount;
         }
-        int needed = amount * FluxEnergy.RF_PER_DURABILITY;
+        int needed = amount * FluxEnergy.FE_PER_DURABILITY;
         if (stored >= needed) {
             FluxEnergy.setToolEnergy(tool, stored - needed);
             return 0;
         }
 
-        int covered = stored / FluxEnergy.RF_PER_DURABILITY;
-        FluxEnergy.setToolEnergy(tool, stored - covered * FluxEnergy.RF_PER_DURABILITY);
+        int covered = stored / FluxEnergy.FE_PER_DURABILITY;
+        FluxEnergy.setToolEnergy(tool, stored - covered * FluxEnergy.FE_PER_DURABILITY);
         return amount - covered;
     }
 
@@ -67,7 +67,7 @@ public class FluxInjectionModifier extends Modifier implements ToolDamageModifie
                         FluxEnergy.getToolEnergy(tool), FluxEnergy.getToolCapacity(tool))
                 .withStyle(style -> style.withColor(0xFF3B30)));
         tooltip.add(Component.translatable("tooltip.tinkers_rainbow.flux_injection.rate",
-                        FluxEnergy.RF_PER_DURABILITY)
+                        FluxEnergy.FE_PER_DURABILITY)
                 .withStyle(ChatFormatting.GRAY));
     }
 }

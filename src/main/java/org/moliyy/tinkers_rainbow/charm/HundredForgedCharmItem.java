@@ -35,6 +35,9 @@ public class HundredForgedCharmItem extends ModifiableItem {
             tooltip.add(Component.translatable("item.tinkers_rainbow.hundred_forged_charm.no_curios")
                     .withStyle(ChatFormatting.RED));
         }
+        // 部分材料词条在护符上被禁用（防止破坏平衡/崩溃）
+        tooltip.add(Component.translatable("item.tinkers_rainbow.hundred_forged_charm.filtered_traits",
+                CharmTraitFilter.blockedCount()).withStyle(ChatFormatting.DARK_GRAY));
         if (ToolStack.isInitialized(stack) && !CharmEffects.isActive(ToolStack.from(stack))) {
             tooltip.add(Component.translatable("item.tinkers_rainbow.hundred_forged_charm.broken")
                     .withStyle(ChatFormatting.RED));

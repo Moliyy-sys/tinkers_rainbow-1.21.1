@@ -98,7 +98,7 @@ public class ChargerScreen extends AbstractContainerScreen<ChargerMenu> {
                 GAUGE_WIDTH, GAUGE_HEIGHT, energy / (float) capacity);
     }
 
-    /** 竖直能量罐：从底部向上填充，红色系（和工具的 RF 条同色）。 */
+    /** 竖直能量罐：从底部向上填充，红色系（和工具的 FE 条同色）。 */
     private void renderVerticalGauge(GuiGraphics guiGraphics, int x, int y, int width, int height, float ratio) {
         int innerHeight = height - 2;
         int filled = (int) (innerHeight * Math.max(0.0F, Math.min(1.0F, ratio)));
