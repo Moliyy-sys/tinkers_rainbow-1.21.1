@@ -4,6 +4,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -15,6 +16,52 @@ public class RainbowItems {
 
     public static final DeferredRegister.Items ITEMS =
             DeferredRegister.createItems(TinkersRainbow.MODID);
+
+
+
+    /** 自动售卖机的方块物品：在这里注册，避免 RainbowBlocks 反向引用 Items 造成初始化环。 */
+    public static final DeferredItem<BlockItem> SNACK_VENDING_MACHINE_ITEM =
+            ITEMS.registerSimpleBlockItem(RainbowBlocks.SNACK_VENDING_MACHINE);
+    public static final DeferredItem<Item> CREDIT = ITEMS.registerSimpleItem("credit");
+
+    public static final java.util.Map<String, DeferredItem<Item>> SNACK_FOODS = new java.util.LinkedHashMap<>();
+
+    public static final DeferredItem<Item> AGED_SYNTH_CHEESE = snack("aged_synth_cheese", 4, 1.0f);
+
+    public static final DeferredItem<Item> BW_SANDWICH = snack("bw_sandwich", 5, 1.2f);
+
+    public static final DeferredItem<Item> CHEF32 = snack("chef32", 6, 1.5f);
+
+    public static final DeferredItem<Item> FUN_COOKIE = snack("fun_cookie", 2, 0.6f);
+
+    public static final DeferredItem<Item> GOLD_MONKEY_CANDY = snack("gold_monkey_candy", 3, 0.8f);
+
+    public static final DeferredItem<Item> KAKA_SEEDS = snack("kaka_seeds", 2, 0.4f);
+
+    public static final DeferredItem<Item> KONJAC_JELLY = snack("konjac_jelly", 3, 0.5f);
+
+    public static final DeferredItem<Item> PROTEIN_CRACKER = snack("protein_cracker", 4, 0.9f);
+
+    public static final DeferredItem<Item> RACCOON_NOODLE = snack("raccoon_noodle", 6, 1.4f);
+
+    public static final DeferredItem<Item> RAINBOW_BITS = snack("rainbow_bits", 3, 0.7f);
+
+    public static final DeferredItem<Item> SILKY_MILK_CHOC = snack("silky_milk_choc", 5, 1.1f);
+
+    public static final DeferredItem<Item> TIGER_PAW_CLAW = snack("tiger_paw_claw", 6, 1.6f);
+
+    public static final DeferredItem<Item> WHITE_RABBIT_CANDY = snack("white_rabbit_candy", 2, 0.5f);
+
+    private static DeferredItem<Item> snack(String id, int nutrition, float saturation) {
+        DeferredItem<Item> item = ITEMS.register(id,
+                () -> new Item(new Item.Properties()
+                        .food(new FoodProperties.Builder()
+                                .nutrition(nutrition)
+                                .saturationModifier(saturation)
+                                .build())));
+        SNACK_FOODS.put(id, item);
+        return item;
+    }
 
     public static final DeferredItem<Item> BLUE_STEEL_INGOT =
             ITEMS.registerSimpleItem("blue_steel");
@@ -97,7 +144,6 @@ public class RainbowItems {
     public static final DeferredItem<Item> MARCOOT_INGOT =
             ITEMS.registerSimpleItem("marcoot_ingot");
 
-    /** 苹果锭：3 级匠魂材料，由苹果熔炼/合成而来。 */
     public static final DeferredItem<Item> APPLE_INGOT =
             ITEMS.registerSimpleItem("apple_ingot");
 
@@ -158,9 +204,10 @@ public class RainbowItems {
 
     public static final DeferredItem<SpawnEggItem> MUFFIN_SPAWN_EGG =
             ITEMS.register("muffin_spawn_egg",
-            () -> new SpawnEggItem(
-                    RainbowEntityTypes.MUFFIN.get(), 0x8A2BE2,
-                    0x32CD32, new Item.Properties())
-    );
-
+                    () -> new DeferredSpawnEggItem(
+                            RainbowEntityTypes.MUFFIN,
+                            0x8A2BE2,
+                            0x32CD32,
+                            new Item.Properties())
+            );
 }

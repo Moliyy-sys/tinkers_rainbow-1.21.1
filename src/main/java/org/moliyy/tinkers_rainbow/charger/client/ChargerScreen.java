@@ -8,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -17,6 +18,9 @@ import org.moliyy.tinkers_rainbow.charger.ChargerBlockEntity;
 import org.moliyy.tinkers_rainbow.charger.ChargerMenu;
 import org.moliyy.tinkers_rainbow.charger.ChargerPayload;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
+import org.moliyy.tinkers_rainbow.client.IconButton;
+import org.moliyy.tinkers_rainbow.client.SideConfigModel;
+import org.moliyy.tinkers_rainbow.client.SideConfigScreen;
 import org.moliyy.tinkers_rainbow.generator.client.TexturedButton;
 
 /**
@@ -48,6 +52,88 @@ public class ChargerScreen extends AbstractContainerScreen<ChargerMenu> {
         this.inventoryLabelY = 1000;
     }
 
+
+    /** 侧向配置界面的数据模型（读当前菜单同步值；写操作发原有网络包）。 */
+    private final SideConfigModel configModel = new SideConfigModel() {
+        @Override
+        public int packedSides() {
+            return menu.getMenuData(ChargerBlockEntity.DATA_SIDE_MODES);
+        }
+
+        @Override
+        public boolean autoPush() {
+            return menu.getMenuData(ChargerBlockEntity.DATA_AUTO_PUSH) != 0;
+        }
+
+        @Override
+        public boolean autoPull() {
+            return menu.getMenuData(ChargerBlockEntity.DATA_AUTO_PULL) != 0;
+        }
+
+        @Override
+        public void cycleSide(int face) {
+            PacketDistributor.sendToServer(new ChargerPayload(ChargerPayload.ACTION_CYCLE_SIDE, face));
+        }
+
+        @Override
+        public void togglePush() {
+            PacketDistributor.sendToServer(new ChargerPayload(ChargerPayload.ACTION_TOGGLE_PUSH, 0));
+        }
+
+        @Override
+        public void togglePull() {
+            PacketDistributor.sendToServer(new ChargerPayload(ChargerPayload.ACTION_TOGGLE_PULL, 0));
+        }
+
+        @Override
+        public String titleKey() {
+            return "gui.tinkers_rainbow.charger.config.title";
+        }
+
+        @Override
+        public String sideTooltipKey() {
+            return "gui.tinkers_rainbow.charger.side.tooltip";
+        }
+
+        @Override
+        public String pushKey() {
+            return "gui.tinkers_rainbow.charger.push.state";
+        }
+
+        @Override
+        public String pullKey() {
+            return "gui.tinkers_rainbow.charger.pull.state";
+        }
+
+        @Override
+        public String faceKey(int face) {
+            return switch (face) {
+                case 0 -> "gui.tinkers_rainbow.charger.side.down";
+                case 1 -> "gui.tinkers_rainbow.charger.side.up";
+                case 2 -> "gui.tinkers_rainbow.charger.side.north";
+                case 3 -> "gui.tinkers_rainbow.charger.side.south";
+                case 4 -> "gui.tinkers_rainbow.charger.side.west";
+                default -> "gui.tinkers_rainbow.charger.side.east";
+            };
+        }
+
+        @Override
+        public String modeKey(int mode) {
+            return switch (mode) {
+                case 1 -> "gui.tinkers_rainbow.charger.side.input";
+                case 2 -> "gui.tinkers_rainbow.charger.side.output";
+                case 3 -> "gui.tinkers_rainbow.charger.side.both";
+                default -> "gui.tinkers_rainbow.charger.side.none";
+            };
+        }
+    };
+
+    private void openConfig() {
+        if (this.minecraft != null) {
+            this.minecraft.setScreen(new ChargerConfigScreen(this.configModel));
+        }
+    }
+
     private boolean darkTheme() {
         return GuiTextures.isDarkTheme();
     }
@@ -57,25 +143,11 @@ public class ChargerScreen extends AbstractContainerScreen<ChargerMenu> {
         super.init();
         this.sideButtons.clear();
         this.sideTooltips.clear();
-        // 六面配置九宫格：
-        //   . U .
-        //   L C R
-        //   . D A
-        addFaceButton(1, 1, 0); // UP（顶面）
-        addFaceButton(4, 0, 1); // WEST（左面）
-        addFaceButton(2, 1, 1); // NORTH（前面）
-        addFaceButton(5, 2, 1); // EAST（右面）
-        addFaceButton(0, 1, 2); // DOWN（下面）
-        addFaceButton(3, 2, 2); // SOUTH（后面）
-
-        this.pushButton = new TexturedButton(this.leftPos + 60, this.topPos + 130, 46, 14,
-                Component.translatable("gui.tinkers_rainbow.charger.push"),
-                b -> PacketDistributor.sendToServer(new ChargerPayload(ChargerPayload.ACTION_TOGGLE_PUSH, 0)));
-        this.pullButton = new TexturedButton(this.leftPos + 60, this.topPos + 148, 46, 14,
-                Component.translatable("gui.tinkers_rainbow.charger.pull"),
-                b -> PacketDistributor.sendToServer(new ChargerPayload(ChargerPayload.ACTION_TOGGLE_PULL, 0)));
-        this.addRenderableWidget(this.pushButton);
-        this.addRenderableWidget(this.pullButton);
+        // 齿轮按钮：打开独立的"侧向配置"界面（六面配置 + 主动输入/输出）
+        // 齿轮放在主题按钮下方，避免被遮挡
+        this.addRenderableWidget(new IconButton(this.leftPos + this.imageWidth - 22, this.topPos + 26, 16,
+                ResourceLocation.fromNamespaceAndPath("tinkers_rainbow", "textures/gui/widget/settings_gear.png"),
+                b -> this.openConfig()));
     }
 
     /** 九宫格中的一个面按钮：列 0..2、行 0..2，格子 20x18，间距 3/2px。 */
@@ -136,16 +208,8 @@ public class ChargerScreen extends AbstractContainerScreen<ChargerMenu> {
 
     @Override
     public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        updateSideButtons();
-        updateActionButtons();
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderThemeButton(guiGraphics, mouseX, mouseY);
-        for (int i = 0; i < this.sideButtons.size(); i++) {
-            if (this.sideButtons.get(i).isMouseOver(mouseX, mouseY)) {
-                guiGraphics.renderTooltip(this.font, this.sideTooltips.get(i), mouseX, mouseY);
-                break;
-            }
-        }
         this.renderTooltip(guiGraphics, mouseX, mouseY);
     }
 

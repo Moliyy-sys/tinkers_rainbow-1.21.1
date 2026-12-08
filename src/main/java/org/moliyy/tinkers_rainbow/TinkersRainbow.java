@@ -6,17 +6,27 @@ import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import org.moliyy.tinkers_rainbow.blocks.RainbowBlocks;
+import org.moliyy.tinkers_rainbow.charger.ChargerRegistry;
+import org.moliyy.tinkers_rainbow.charm.CharmRegistry;
 import org.moliyy.tinkers_rainbow.cooler.CoolerRegistry;
+import org.moliyy.tinkers_rainbow.crate.CrateRegistry;
 import org.moliyy.tinkers_rainbow.effects.RainbowEffects;
 import org.moliyy.tinkers_rainbow.entity.RainbowEntityTypes;
 import org.moliyy.tinkers_rainbow.fluids.RainbowFluids;
+import org.moliyy.tinkers_rainbow.flux.FluxRegistry;
+import org.moliyy.tinkers_rainbow.generator.GeneratorRegistry;
 import org.moliyy.tinkers_rainbow.integration.ae2.Ae2Integration;
 import org.moliyy.tinkers_rainbow.items.RainbowItems;
 import org.moliyy.tinkers_rainbow.modifiers.HonorAndFaithModifier;
 import org.moliyy.tinkers_rainbow.modifiers.RainbowModifiers;
+import org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry;
 import org.moliyy.tinkers_rainbow.smeltery.SearedControlPayload;
+import org.moliyy.tinkers_rainbow.smeltery.SmelteryUpgradeRegistry;
+import org.moliyy.tinkers_rainbow.vending.VendingRegistry;
+import org.moliyy.tinkers_rainbow.vending.VendingShopLoader;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -128,6 +138,11 @@ public class TinkersRainbow {
                         output.accept(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FURNACE_ITEM.get());
                         output.accept(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FUEL_TANK_ITEM.get());
                         output.accept(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FURNACE_INPUT_ITEM.get());
+                        output.accept(org.moliyy.tinkers_rainbow.items.RainbowItems.SNACK_VENDING_MACHINE_ITEM.get());
+                        output.accept(org.moliyy.tinkers_rainbow.items.RainbowItems.CREDIT.get());
+                        for (var food : org.moliyy.tinkers_rainbow.items.RainbowItems.SNACK_FOODS.values()) {
+                            output.accept(food.get());
+                        }
 
                     }).build());
 
@@ -162,19 +177,21 @@ public class TinkersRainbow {
 
         CoolerRegistry.init(modEventBus);
 
-        org.moliyy.tinkers_rainbow.crate.CrateRegistry.init(modEventBus);
+        CrateRegistry.init(modEventBus);
 
-        org.moliyy.tinkers_rainbow.generator.GeneratorRegistry.init(modEventBus);
+        GeneratorRegistry.init(modEventBus);
 
-        org.moliyy.tinkers_rainbow.charm.CharmRegistry.init(modEventBus);
+        CharmRegistry.init(modEventBus);
 
-        org.moliyy.tinkers_rainbow.flux.FluxRegistry.init(modEventBus);
+        FluxRegistry.init(modEventBus);
 
-        org.moliyy.tinkers_rainbow.charger.ChargerRegistry.init(modEventBus);
+        ChargerRegistry.init(modEventBus);
 
-        org.moliyy.tinkers_rainbow.smeltery.SmelteryUpgradeRegistry.init(modEventBus);
+        SmelteryUpgradeRegistry.init(modEventBus);
 
-        org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.init(modEventBus);
+        SearedFurnaceRegistry.init(modEventBus);
+
+        VendingRegistry.init(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 
@@ -232,8 +249,22 @@ public class TinkersRainbow {
     }
 
     @SubscribeEvent
+    public void onAddReloadListener(AddReloadListenerEvent event) {
+
+        event.addListener(new VendingShopLoader());
+    }
+
+    @SubscribeEvent
+    public void onRegisterCommands(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
+        org.moliyy.tinkers_rainbow.vending.VendingCommands.register(event);
+    }
+
+    @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
         LOGGER.info("HELLO from server starting");
+        // 首次进入世界时把 datapack 默认交易表写入世界存档
+        org.moliyy.tinkers_rainbow.vending.VendingShopData.get(event.getServer())
+                .ensureInitialized(event.getServer());
 
     }
 

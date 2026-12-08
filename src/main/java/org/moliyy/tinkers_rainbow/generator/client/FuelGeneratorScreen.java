@@ -13,6 +13,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import org.moliyy.tinkers_rainbow.Config;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
+import org.moliyy.tinkers_rainbow.client.IconButton;
+import org.moliyy.tinkers_rainbow.client.SideConfigModel;
+import org.moliyy.tinkers_rainbow.client.SideConfigScreen;
 import org.moliyy.tinkers_rainbow.generator.FuelGeneratorBlockEntity;
 import org.moliyy.tinkers_rainbow.generator.FuelGeneratorMenu;
 import org.moliyy.tinkers_rainbow.generator.FuelGeneratorPayload;
@@ -46,27 +49,12 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
         super.init();
         this.sideButtons.clear();
         this.sideTooltips.clear();
-        // 六面配置九宫格：
-        //   . U .
-        //   L C R
-        //   . D A
-        addFaceButton(1, 1, 0); // UP（顶面）
-        addFaceButton(4, 0, 1); // WEST（左面）
-        addFaceButton(2, 1, 1); // NORTH（前面）
-        addFaceButton(5, 2, 1); // EAST（右面）
-        addFaceButton(0, 1, 2); // DOWN（下面）
-        addFaceButton(3, 2, 2); // SOUTH（后面）
-        // 主动输出 / 主动抽入
-        this.pushButton = new TexturedButton(this.leftPos + 8, this.topPos + 68, 46, 14,
-                Component.translatable("gui.tinkers_rainbow.fuel_generator.push"),
-                b -> PacketDistributor.sendToServer(
-                        new FuelGeneratorPayload(FuelGeneratorPayload.ACTION_PUSH_ENERGY, 0)));
-        this.pullButton = new TexturedButton(this.leftPos + 58, this.topPos + 68, 46, 14,
-                Component.translatable("gui.tinkers_rainbow.fuel_generator.pull"),
-                b -> PacketDistributor.sendToServer(
-                        new FuelGeneratorPayload(FuelGeneratorPayload.ACTION_PULL_FLUID, 0)));
-        this.addRenderableWidget(this.pushButton);
-        this.addRenderableWidget(this.pullButton);
+        // 齿轮按钮：打开独立的"侧向配置"界面
+        // 齿轮放在主题按钮下方，避免被遮挡
+        this.addRenderableWidget(new IconButton(this.leftPos + this.imageWidth - 22, this.topPos + 26, 16,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        "tinkers_rainbow", "textures/gui/widget/settings_gear.png"),
+                b -> this.openConfig()));
     }
 
     @Override
@@ -79,6 +67,88 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
         }
     }
 
+
+    /** 侧向配置界面的数据模型（读当前菜单同步值；写操作发原有网络包）。 */
+    private final SideConfigModel configModel = new SideConfigModel() {
+        @Override
+        public int packedSides() {
+            return menu.getMenuData(FuelGeneratorBlockEntity.DATA_SIDE_MODES);
+        }
+
+        @Override
+        public boolean autoPush() {
+            return menu.getMenuData(FuelGeneratorBlockEntity.DATA_AUTO_PUSH) != 0;
+        }
+
+        @Override
+        public boolean autoPull() {
+            return menu.getMenuData(FuelGeneratorBlockEntity.DATA_AUTO_PULL) != 0;
+        }
+
+        @Override
+        public void cycleSide(int face) {
+            PacketDistributor.sendToServer(new FuelGeneratorPayload(FuelGeneratorPayload.ACTION_CYCLE_SIDE, face));
+        }
+
+        @Override
+        public void togglePush() {
+            PacketDistributor.sendToServer(new FuelGeneratorPayload(FuelGeneratorPayload.ACTION_PUSH_ENERGY, 0));
+        }
+
+        @Override
+        public void togglePull() {
+            PacketDistributor.sendToServer(new FuelGeneratorPayload(FuelGeneratorPayload.ACTION_PULL_FLUID, 0));
+        }
+
+        @Override
+        public String titleKey() {
+            return "gui.tinkers_rainbow.fuel_generator.config.title";
+        }
+
+        @Override
+        public String sideTooltipKey() {
+            return "gui.tinkers_rainbow.fuel_generator.side.tooltip";
+        }
+
+        @Override
+        public String pushKey() {
+            return "gui.tinkers_rainbow.fuel_generator.push.state";
+        }
+
+        @Override
+        public String pullKey() {
+            return "gui.tinkers_rainbow.fuel_generator.pull.state";
+        }
+
+        @Override
+        public String faceKey(int face) {
+            return switch (face) {
+                case 0 -> "gui.tinkers_rainbow.fuel_generator.side.down";
+                case 1 -> "gui.tinkers_rainbow.fuel_generator.side.up";
+                case 2 -> "gui.tinkers_rainbow.fuel_generator.side.north";
+                case 3 -> "gui.tinkers_rainbow.fuel_generator.side.south";
+                case 4 -> "gui.tinkers_rainbow.fuel_generator.side.west";
+                default -> "gui.tinkers_rainbow.fuel_generator.side.east";
+            };
+        }
+
+        @Override
+        public String modeKey(int mode) {
+            return switch (mode) {
+                case 1 -> "gui.tinkers_rainbow.fuel_generator.side.input";
+                case 2 -> "gui.tinkers_rainbow.fuel_generator.side.output";
+                case 3 -> "gui.tinkers_rainbow.fuel_generator.side.both";
+                default -> "gui.tinkers_rainbow.fuel_generator.side.none";
+            };
+        }
+    };
+
+    private void openConfig() {
+        if (this.minecraft != null) {
+            this.minecraft.setScreen(new FuelGeneratorConfigScreen(this.configModel));
+        }
+    }
+
     private void drawSlotFrame(GuiGraphics guiGraphics, int x, int y) {
         boolean dark = darkTheme();
         guiGraphics.fill(x, y, x + 18, y + 18, dark ? 0xFF1A1A1E : 0xFF8F91A0);
@@ -87,16 +157,8 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
 
     @Override
     public void render(@NotNull GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        updateSideButtons();
-        updateActionButtons();
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderThemeButton(guiGraphics, mouseX, mouseY);
-        for (int i = 0; i < this.sideButtons.size(); i++) {
-            if (this.sideButtons.get(i).isMouseOver(mouseX, mouseY)) {
-                guiGraphics.renderTooltip(this.font, this.sideTooltips.get(i), mouseX, mouseY);
-                break;
-            }
-        }
         this.renderTooltip(guiGraphics, mouseX, mouseY);
     }
 

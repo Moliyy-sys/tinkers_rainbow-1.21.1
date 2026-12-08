@@ -88,6 +88,8 @@ public class TinkersRainbowClient {
                 org.moliyy.tinkers_rainbow.smeltery.client.SmelteryUpgradeScreen::new);
         event.register(org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry.SEARED_FURNACE_MENU.get(),
                 org.moliyy.tinkers_rainbow.searedfurnace.client.SearedFurnaceScreen::new);
+        event.register(org.moliyy.tinkers_rainbow.vending.VendingRegistry.VENDING_MENU.get(),
+                org.moliyy.tinkers_rainbow.vending.client.VendingScreen::new);
         event.register(org.moliyy.tinkers_rainbow.crate.CrateRegistry.BLUE_STEEL_CRATE_MENU.get(),
                 org.moliyy.tinkers_rainbow.crate.client.BlueSteelCrateScreen::new);
         org.moliyy.tinkers_rainbow.crate.client.CrateClientScreens.register(event);
@@ -97,7 +99,6 @@ public class TinkersRainbowClient {
         org.moliyy.tinkers_rainbow.integration.ae2.client.Ae2ClientIntegration.registerScreens(event);
     }
 
-    /** 给所有匠魂工具和蓝钢电容画红色 RF 条。 */
     @SubscribeEvent
     static void registerItemDecorations(RegisterItemDecorationsEvent event) {
         for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {

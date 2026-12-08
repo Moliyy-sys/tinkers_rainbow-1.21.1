@@ -21,9 +21,12 @@ public class OrangeGemModifier extends Modifier implements MeleeHitModifierHook,
 
     @Override
     protected void registerHooks(ModuleHookMap.Builder hookBuilder) {
-        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.BLOCK_HARVEST);
+        hookBuilder.addHook(this,
+                ModifierHooks.MELEE_HIT,
+                ModifierHooks.BLOCK_HARVEST,
+                ModifierHooks.ON_ATTACKED
+        );
     }
-
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
@@ -32,14 +35,14 @@ public class OrangeGemModifier extends Modifier implements MeleeHitModifierHook,
         }
     }
 
-
     @Override
-    public void onAttacked(IToolStackView iToolStackView, ModifierEntry modifierEntry, EquipmentContext equipmentContext, EquipmentSlot equipmentSlot, DamageSource damageSource, float v, boolean b) {
-        if (equipmentContext.getEntity() instanceof Player player && !player.level().isClientSide) {
+    public void onAttacked(IToolStackView tool, ModifierEntry modifier, EquipmentContext context, EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
+        if (context.getEntity() instanceof Player player && !player.level().isClientSide) {
             giveOrange(player);
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void finishHarvest(IToolStackView tool, ModifierEntry modifier, ToolHarvestContext context, int harvested) {
         if (harvested > 0 && context.getLiving() instanceof Player player && !player.level().isClientSide) {
@@ -47,11 +50,8 @@ public class OrangeGemModifier extends Modifier implements MeleeHitModifierHook,
         }
     }
 
-
     public static void giveOrange(Player player) {
         ItemStack orange = new ItemStack(RainbowItems.ORANGE.get());
         player.getInventory().add(orange);
     }
-
-
 }

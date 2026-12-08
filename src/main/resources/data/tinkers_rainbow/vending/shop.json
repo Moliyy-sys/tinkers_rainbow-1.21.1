@@ -1,0 +1,98 @@
+{
+  "buy": [
+    {
+      "item": "tinkers_rainbow:aged_synth_cheese",
+      "count": 12
+    },
+    {
+      "item": "tinkers_rainbow:bw_sandwich",
+      "count": 14
+    },
+    {
+      "item": "tinkers_rainbow:chef32",
+      "count": 30
+    },
+    {
+      "item": "tinkers_rainbow:fun_cookie",
+      "count": 8
+    },
+    {
+      "item": "tinkers_rainbow:gold_monkey_candy",
+      "count": 10
+    },
+    {
+      "item": "tinkers_rainbow:kaka_seeds",
+      "count": 6
+    },
+    {
+      "item": "tinkers_rainbow:konjac_jelly",
+      "count": 9
+    },
+    {
+      "item": "tinkers_rainbow:protein_cracker",
+      "count": 7
+    },
+    {
+      "item": "tinkers_rainbow:raccoon_noodle",
+      "count": 16
+    },
+    {
+      "item": "tinkers_rainbow:rainbow_bits",
+      "count": 20
+    },
+    {
+      "item": "tinkers_rainbow:silky_milk_choc",
+      "count": 11
+    },
+    {
+      "item": "tinkers_rainbow:tiger_paw_claw",
+      "count": 18
+    },
+    {
+      "item": "tinkers_rainbow:white_rabbit_candy",
+      "count": 5
+    }
+  ],
+  "sell": [
+    {
+      "tag": "c:food/fruit",
+      "count": 2
+    },
+    {
+      "tag": "c:food/vegetable",
+      "count": 2
+    },
+    {
+      "tag": "c:crops",
+      "count": 1
+    },
+    {
+      "item": "minecraft:apple",
+      "count": 2
+    },
+    {
+      "item": "minecraft:melon_slice",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sweet_berries",
+      "count": 2
+    },
+    {
+      "item": "minecraft:potato",
+      "count": 1
+    },
+    {
+      "item": "minecraft:beetroot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:carrot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:wheat",
+      "count": 1
+    }
+  ]
+}

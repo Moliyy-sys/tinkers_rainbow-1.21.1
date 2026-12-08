@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "minecraft:redstone_block"
+    },
+    "R": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "pattern": [
+    "CRC",
+    "RCR",
+    "CRC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "tinkers_rainbow:snack_vending_machine"
+  }
+}

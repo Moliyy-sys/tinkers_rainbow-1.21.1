@@ -7,6 +7,8 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
+import org.moliyy.tinkers_rainbow.vending.VendingMachineBlock;
+import org.moliyy.tinkers_rainbow.vending.VendingMachineUpperBlock;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +20,24 @@ public class RainbowBlocks {
 
     public static final List<DeferredBlock<Block>> GEM_ORES = new ArrayList<>();
 
+
+    public static final DeferredBlock<VendingMachineBlock> SNACK_VENDING_MACHINE =
+            BLOCKS.register("snack_vending_machine",
+                    () -> new VendingMachineBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.COLOR_PURPLE)
+                            .strength(3.0F, 6.0F)
+                            .sound(SoundType.METAL)
+                            .lightLevel(state -> 10)
+                            .noOcclusion()));
+
+    public static final DeferredBlock<VendingMachineUpperBlock>
+            SNACK_VENDING_MACHINE_UPPER = BLOCKS.register("snack_vending_machine_upper",
+                    () -> new org.moliyy.tinkers_rainbow.vending.VendingMachineUpperBlock(
+                            BlockBehaviour.Properties.of()
+                                    .mapColor(MapColor.COLOR_PURPLE)
+                                    .strength(3.0F, 6.0F)
+                                    .noOcclusion()
+                                    .sound(SoundType.METAL)));
 
     public static final DeferredBlock<Block> BLUE_STEEL_ORE = BLOCKS.registerSimpleBlock(
             "blue_steel_ore", BlockBehaviour.Properties.of()
