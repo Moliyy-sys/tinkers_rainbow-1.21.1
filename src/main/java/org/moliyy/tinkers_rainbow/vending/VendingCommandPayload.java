@@ -9,10 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 
-/**
- * 客户端 -> 服务端：让玩家执行一条售卖机管理命令。
- * 命令本身带权限校验（需要 OP 等级 2），所以客户端伪造也用不了。
- */
+
 public record VendingCommandPayload(String command) implements CustomPacketPayload {
     public static final Type<VendingCommandPayload> TYPE = new Type<>(
             ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "vending_command"));

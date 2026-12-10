@@ -1,5 +1,33 @@
 {
   "modifier.tinkers_rainbow": {
-    "flux_injection": "#FF3B30"
+    "flux_injection": "#FF3B30",
+    "advance_fortune": "#2365FF",
+    "advance_looting": "#2365FF",
+    "aurora_impact": "#05FF7F",
+    "aurora_protection": "#05FF7F",
+    "star_source": "#0000E9",
+    "orange_gem": "#FF8A2A",
+    "mechanical_rotation": "#7F5FFF",
+    "tide": "#2F6FFF",
+    "rare_gem": "#C168E0",
+    "gem_factor": "#3FD8E8",
+    "gene_boost": "#7039cc",
+    "fruit_glut": "#E04A5F",
+    "dirt_scum": "#B56E27",
+    "crimson_burst": "#333333",
+    "show_strength": "#F1F1F1",
+    "dash_shoot": "#32A804",
+    "onsen": "#858585",
+    "mint_ice_cream": "#88EBE4",
+    "honor_and_faith": "#183545",
+    "repair_cart": "#85859E",
+    "support_sound_wave": "#C1FFEA",
+    "cheesy_burger": "#493C3D",
+    "edict_of_investigation": "#565F65",
+    "moon_veil": "#D4C0C0",
+    "tactical_shield": "#FFF8D1",
+    "julie_cooking": "#FF5977",
+    "big_sister": "#787272",
+    "cross_divinity": "#F3F0F3"
   }
 }

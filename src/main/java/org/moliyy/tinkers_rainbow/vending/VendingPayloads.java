@@ -14,12 +14,11 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
 
-/** 售卖机网络包：商店同步（S2C）、买、卖一个、卖全部。 */
 public final class VendingPayloads {
     private VendingPayloads() {
     }
 
-    // ------------------------------------------------------------------ 商店同步
+
     public record ShopPayload(List<ItemStack> items, List<Integer> prices, List<ItemStack> sellIcons,
                               List<String> sellNames, List<Integer> sellPrices) implements CustomPacketPayload {
         public static final Type<ShopPayload> TYPE = new Type<>(
@@ -68,7 +67,7 @@ public final class VendingPayloads {
         }
     }
 
-    // ------------------------------------------------------------------ 购买
+
     public record BuyPayload(int index) implements CustomPacketPayload {
         public static final Type<BuyPayload> TYPE = new Type<>(
                 ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "vending_buy"));
@@ -82,7 +81,7 @@ public final class VendingPayloads {
         }
     }
 
-    // ------------------------------------------------------------------ 卖一个（指定收购规则）
+
     public record SellOnePayload(int index) implements CustomPacketPayload {
         public static final Type<SellOnePayload> TYPE = new Type<>(
                 ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "vending_sell_one"));
@@ -96,7 +95,6 @@ public final class VendingPayloads {
         }
     }
 
-    // ------------------------------------------------------------------ 卖全部（按所有规则）
     public record SellPayload() implements CustomPacketPayload {
         public static final Type<SellPayload> TYPE = new Type<>(
                 ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "vending_sell"));

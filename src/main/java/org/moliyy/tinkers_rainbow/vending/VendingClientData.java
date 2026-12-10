@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
 
-/** 客户端缓存的商店数据（打开售卖机时由服务端下发）。 */
+
 public final class VendingClientData {
     private static List<ItemStack> items = Collections.emptyList();
     private static List<Integer> prices = Collections.emptyList();

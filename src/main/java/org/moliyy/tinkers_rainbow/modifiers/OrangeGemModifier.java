@@ -42,7 +42,6 @@ public class OrangeGemModifier extends Modifier implements MeleeHitModifierHook,
         }
     }
 
-    @SuppressWarnings("deprecation")
     @Override
     public void finishHarvest(IToolStackView tool, ModifierEntry modifier, ToolHarvestContext context, int harvested) {
         if (harvested > 0 && context.getLiving() instanceof Player player && !player.level().isClientSide) {

@@ -5,7 +5,6 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
@@ -18,8 +17,6 @@ public class RainbowItems {
             DeferredRegister.createItems(TinkersRainbow.MODID);
 
 
-
-    /** 自动售卖机的方块物品：在这里注册，避免 RainbowBlocks 反向引用 Items 造成初始化环。 */
     public static final DeferredItem<BlockItem> SNACK_VENDING_MACHINE_ITEM =
             ITEMS.registerSimpleBlockItem(RainbowBlocks.SNACK_VENDING_MACHINE);
     public static final DeferredItem<Item> CREDIT = ITEMS.registerSimpleItem("credit");
@@ -51,6 +48,11 @@ public class RainbowItems {
     public static final DeferredItem<Item> TIGER_PAW_CLAW = snack("tiger_paw_claw", 6, 1.6f);
 
     public static final DeferredItem<Item> WHITE_RABBIT_CANDY = snack("white_rabbit_candy", 2, 0.5f);
+
+    public static final DeferredItem<Item> BOILED_EGG = snack("boiled_egg", 3, 1.5f);
+
+    public static final DeferredItem<Item> MACADAMIA_NUT = snack("macadamia_nut", 2, 0.5f);
+
 
     private static DeferredItem<Item> snack(String id, int nutrition, float saturation) {
         DeferredItem<Item> item = ITEMS.register(id,

@@ -8,17 +8,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
-/**
- * 售卖机交易表的管理命令（需要 OP，权限等级 2）。
- * <pre>
- * /tinkers_rainbow vending list
- * /tinkers_rainbow vending add-buy &lt;物品id&gt; &lt;价格&gt;
- * /tinkers_rainbow vending add-sell &lt;物品id或#标签&gt; &lt;价格&gt;
- * /tinkers_rainbow vending remove-buy &lt;物品id&gt;
- * /tinkers_rainbow vending remove-sell &lt;物品id或#标签&gt;
- * /tinkers_rainbow vending reset
- * </pre>
- */
+
 public final class VendingCommands {
     private VendingCommands() {
     }

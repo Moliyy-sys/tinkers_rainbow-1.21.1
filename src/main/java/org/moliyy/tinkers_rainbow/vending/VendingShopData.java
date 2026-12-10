@@ -1,7 +1,5 @@
 package org.moliyy.tinkers_rainbow.vending;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
@@ -11,10 +9,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/**
- * 世界存档里的售卖机交易表：全服共用一份，OP 改完所有售卖机立即生效（含已放置的）。
- * 存在 {@code <world>/data/tinkers_rainbow_vending.dat}。
- */
+
 public class VendingShopData extends SavedData {
     private static final String FILE_ID = "tinkers_rainbow_vending";
 
@@ -57,14 +52,13 @@ public class VendingShopData extends SavedData {
         setDirty();
     }
 
-    /** 添加一条买入商品（价格单位：信用点）。 */
+
     public void addBuy(String itemId, int price) {
         buy.add(itemId);
         buyPrice.add(price);
         setDirty();
     }
 
-    /** 添加一条收购规则：tag 为 true 时 entry 是物品标签，否则是物品 id。 */
     public void addSell(String entry, int price, boolean tag) {
         sell.add(entry);
         sellPrice.add(price);
@@ -95,7 +89,7 @@ public class VendingShopData extends SavedData {
         return true;
     }
 
-    // ------------------------------------------------------------------ 序列化
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag buyTag = new ListTag();
@@ -137,7 +131,7 @@ public class VendingShopData extends SavedData {
         return data;
     }
 
-    /** 从 datapack 默认表填充（首次生成世界 / 手动 reset 时）。 */
+
     public void fillFrom(VendingShop shop) {
         clear();
         for (VendingShop.BuyOffer offer : shop.buyOffers()) {
@@ -156,14 +150,12 @@ public class VendingShopData extends SavedData {
     }
 
 
-
-    /** 如果存档里还没有交易表，用 datapack 默认表填充一次。 */
     public VendingShopData ensureInitialized(MinecraftServer server) {
         if (buy.isEmpty() && sell.isEmpty()) {
             VendingShop defaults = VendingShopLoader.shop();
             if (!defaults.buyOffers().isEmpty() || !defaults.sellRules().isEmpty()) {
                 fillFrom(defaults);
-                // 立刻落盘，保证世界数据目录里能马上看到交易表文件
+
                 try {
                     server.overworld().getDataStorage().save();
                 } catch (Exception ignored) {
@@ -173,7 +165,7 @@ public class VendingShopData extends SavedData {
         return this;
     }
 
-    /** 转成运行时可用的商品表。 */
+
     public VendingShop toShop() {
         java.util.List<VendingShop.BuyOffer> buys = new java.util.ArrayList<>();
         for (int i = 0; i < buy.size(); i++) {

@@ -17,9 +17,6 @@ public class RainbowModifiers {
     public static StaticModifier<Modifier> advance_fortune =
             MODIFIERS.register("advance_fortune", AdvanceFortuneModifier::new);
 
-    public static StaticModifier<Modifier> crimson_burst =
-            MODIFIERS.register("crimson_burst", CrimsonBurstModifier::new);
-
     public static StaticModifier<Modifier> aurora_impact =
             MODIFIERS.register("aurora_impact", AuroraImpactModifier::new);
 
@@ -47,8 +44,14 @@ public class RainbowModifiers {
     public static StaticModifier<Modifier> gene_boost =
             MODIFIERS.register("gene_boost", GeneBoostModifier::new);
 
+    public static final StaticModifier<FruitGlutModifier> fruit_glut =
+            MODIFIERS.register("fruit_glut", FruitGlutModifier::new);
+
     public static StaticModifier<Modifier> dirt_scum =
             MODIFIERS.register("dirt_scum", DirtScumModifier::new);
+
+    public static StaticModifier<Modifier> crimson_burst =
+            MODIFIERS.register("crimson_burst", CrimsonBurstModifier::new);
 
     public static StaticModifier<Modifier> show_strength =
             MODIFIERS.register("show_strength", ShowStrengthModifier::new);
@@ -94,9 +97,6 @@ public class RainbowModifiers {
 
     public RainbowModifiers() {
     }
-
-    public static final StaticModifier<FruitGlutModifier> fruit_glut =
-            MODIFIERS.register("fruit_glut", FruitGlutModifier::new);
 
     public static void init(IEventBus modEventBus) {
         MODIFIERS.register(modEventBus);

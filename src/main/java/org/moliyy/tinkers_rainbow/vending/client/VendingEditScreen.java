@@ -12,10 +12,7 @@ import org.moliyy.tinkers_rainbow.client.GuiTextures;
 import org.moliyy.tinkers_rainbow.generator.client.TexturedButton;
 import org.moliyy.tinkers_rainbow.vending.VendingCommandPayload;
 
-/**
- * 售卖机交易表编辑界面（只给 OP 用，服务端命令会再做权限校验）。
- * 目前是占位布局：两个输入框 + 几个自绘按钮，方便你把美术资源按位置替换。
- */
+
 public class VendingEditScreen extends Screen {
     private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(
             TinkersRainbow.MODID, "textures/gui/vending_edit.png");
