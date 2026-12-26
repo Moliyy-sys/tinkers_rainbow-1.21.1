@@ -1,0 +1,11 @@
+{
+  "type": "tinkers_rainbow:scorched_world",
+  "generator": {
+    "type": "minecraft:noise",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "tinkers_rainbow:scorched_world"
+    },
+    "settings": "tinkers_rainbow:scorched_world"
+  }
+}

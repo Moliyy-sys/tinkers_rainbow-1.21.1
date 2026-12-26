@@ -34,26 +34,35 @@ public class FluxInjectionRecipe implements ITinkerStationRecipe, IDisplayModifi
 
     @Override
     public boolean matches(ITinkerStationContainer container, Level level) {
+        if (ThousandForgedFusionRecipe.canFuse(container, true)) {
+            return true;
+        }
         ToolStack tool = container.getTinkerable();
         if (tool == null || !ToolStack.isInitialized(container.getTinkerableStack())) {
             return false;
         }
-        int slot = findCapacitor(container);
-        if (slot < 0) {
+        if (ThousandForgedFusionRecipe.isCharm(container.getTinkerableStack())
+                || org.moliyy.tinkers_rainbow.modifiers.ThousandForgedModifier.has(tool)) {
             return false;
         }
-
-        if (FluxInjectionModifier.has(tool)) {
-            return true;
+        if (findCapacitor(container) < 0) {
+            return false;
         }
-        return tool.getFreeSlots(SlotType.UPGRADE) > 0;
+        return FluxInjectionModifier.hasModifier(tool) || tool.getFreeSlots(SlotType.UPGRADE) > 0;
     }
 
     @Override
     public RecipeResult<LazyToolStack> getValidatedResult(ITinkerStationContainer container, RegistryAccess access) {
+        if (ThousandForgedFusionRecipe.isCharm(container.getTinkerableStack())
+                && findCapacitor(container) >= 0) {
+            return ThousandForgedFusionRecipe.fuse(container, access, true);
+        }
         ToolStack tool = container.getTinkerable();
         if (tool == null) {
             return RecipeResult.pass();
+        }
+        if (org.moliyy.tinkers_rainbow.modifiers.ThousandForgedModifier.has(tool)) {
+            return RecipeResult.failure("recipe.tinkers_rainbow.thousand_forged.flux_in_thousand");
         }
         int slot = findCapacitor(container);
         if (slot < 0) {
@@ -92,7 +101,7 @@ public class FluxInjectionRecipe implements ITinkerStationRecipe, IDisplayModifi
     }
 
     /** 找到材料槽里的蓝钢电容；同时有多枚时取等级最高的那枚。 */
-    private static int findCapacitor(ITinkerStationContainer container) {
+    public static int findCapacitor(ITinkerStationContainer container) {
         int best = -1;
         int bestCapacity = -1;
         for (int i = 0; i < container.getInputCount(); i++) {
@@ -151,6 +160,20 @@ public class FluxInjectionRecipe implements ITinkerStationRecipe, IDisplayModifi
     @Override
     public List<ItemStack> getToolWithoutModifier() {
         return sampleTools(false);
+    }
+
+    @Override
+    public void updateInputs(LazyToolStack result,
+                             slimeknights.tconstruct.library.recipe.tinkerstation.IMutableTinkerStationContainer container,
+                             boolean isServer) {
+        if (ThousandForgedFusionRecipe.isCharm(container.getTinkerableStack())) {
+            ThousandForgedFusionRecipe.consumeFusionInputs(container, true);
+            return;
+        }
+        int capacitor = findCapacitor(container);
+        if (capacitor >= 0) {
+            container.shrinkInput(capacitor, 1);
+        }
     }
 
     @Override

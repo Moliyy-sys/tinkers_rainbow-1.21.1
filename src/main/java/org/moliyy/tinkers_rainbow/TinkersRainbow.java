@@ -14,12 +14,15 @@ import org.moliyy.tinkers_rainbow.charm.CharmRegistry;
 import org.moliyy.tinkers_rainbow.cooler.CoolerRegistry;
 import org.moliyy.tinkers_rainbow.crate.CrateRegistry;
 import org.moliyy.tinkers_rainbow.effects.RainbowEffects;
+import org.moliyy.tinkers_rainbow.dimension.RainbowDimensionEvents;
+import org.moliyy.tinkers_rainbow.dimension.RainbowPortalEvents;
 import org.moliyy.tinkers_rainbow.entity.RainbowEntityTypes;
 import org.moliyy.tinkers_rainbow.fluids.RainbowFluids;
 import org.moliyy.tinkers_rainbow.flux.FluxRegistry;
 import org.moliyy.tinkers_rainbow.generator.GeneratorRegistry;
 import org.moliyy.tinkers_rainbow.integration.ae2.Ae2Integration;
 import org.moliyy.tinkers_rainbow.items.RainbowItems;
+import org.moliyy.tinkers_rainbow.items.SnackEffectEvents;
 import org.moliyy.tinkers_rainbow.modifiers.HonorAndFaithModifier;
 import org.moliyy.tinkers_rainbow.modifiers.RainbowModifiers;
 import org.moliyy.tinkers_rainbow.searedfurnace.SearedFurnaceRegistry;
@@ -193,7 +196,11 @@ public class TinkersRainbow {
 
         VendingRegistry.init(modEventBus);
 
+        RainbowPortalEvents.register();
+        RainbowDimensionEvents.register();
+
         NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(new SnackEffectEvents());
 
         modEventBus.addListener(this::addCreative);
 
@@ -226,6 +233,7 @@ public class TinkersRainbow {
     private void commonSetup(FMLCommonSetupEvent event) {
 
         LOGGER.info("HELLO FROM COMMON SETUP");
+        org.moliyy.tinkers_rainbow.flux.ThousandForgedFusionRecipe.clearDisplayCache();
 
         if (Config.COMMON.logDirtBlock.get()) {
             LOGGER.info("DIRT BLOCK >> {}", BuiltInRegistries.BLOCK.getKey(Blocks.DIRT));

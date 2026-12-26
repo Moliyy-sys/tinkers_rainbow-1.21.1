@@ -59,6 +59,10 @@ public final class FluxRegistry {
             FLUX_INJECTION_SERIALIZER = SERIALIZERS.register("flux_injection",
             () -> LoadableRecipeSerializer.of(FluxInjectionRecipe.LOADER));
 
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ThousandForgedFusionRecipe>>
+            THOUSAND_FORGED_FUSION_SERIALIZER = SERIALIZERS.register("thousand_forged_fusion",
+            () -> LoadableRecipeSerializer.of(ThousandForgedFusionRecipe.LOADER));
+
     @SuppressWarnings("deprecation")
     public static final StaticModifier<WindEnergyModifier> WIND_CLEAN_ENERGY =
             MODIFIERS.register("wind_clean_energy", WindEnergyModifier::new);
@@ -171,7 +175,7 @@ public final class FluxRegistry {
                 return null;
             }
             ToolStack tool = ToolStack.from(stack);
-            return FluxInjectionModifier.has(tool) ? tool : null;
+            return FluxInjectionModifier.hasModifier(tool) ? tool : null;
         }
 
         @Override

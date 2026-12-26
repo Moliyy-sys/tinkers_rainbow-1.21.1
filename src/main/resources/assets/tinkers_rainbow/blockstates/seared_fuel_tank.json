@@ -1,79 +1,68 @@
 {
   "variants": {
-    "level=0,facing=north": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_0"
-    },
-    "level=0,facing=east": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_0",
-      "y": 90
-    },
-    "level=0,facing=south": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_0",
-      "y": 180
-    },
-    "level=0,facing=west": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_0",
-      "y": 270
-    },
-    "level=1,facing=north": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_1"
-    },
-    "level=1,facing=east": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_1",
-      "y": 90
-    },
-    "level=1,facing=south": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_1",
-      "y": 180
-    },
-    "level=1,facing=west": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_1",
-      "y": 270
-    },
-    "level=2,facing=north": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_2"
-    },
-    "level=2,facing=east": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_2",
-      "y": 90
-    },
-    "level=2,facing=south": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_2",
-      "y": 180
-    },
-    "level=2,facing=west": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_2",
-      "y": 270
-    },
-    "level=3,facing=north": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_3"
-    },
-    "level=3,facing=east": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_3",
-      "y": 90
-    },
-    "level=3,facing=south": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_3",
-      "y": 180
-    },
-    "level=3,facing=west": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_3",
-      "y": 270
-    },
-    "level=4,facing=north": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_4"
-    },
-    "level=4,facing=east": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_4",
-      "y": 90
-    },
-    "level=4,facing=south": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_4",
-      "y": 180
-    },
-    "level=4,facing=west": {
-      "model": "tinkers_rainbow:block/seared_furnace_tank_4",
-      "y": 270
-    }
+    "facing=north,fill=0": { "model": "tinkers_rainbow:block/seared_furnace_tank_0" },
+    "facing=east,fill=0": { "model": "tinkers_rainbow:block/seared_furnace_tank_0", "y": 90 },
+    "facing=south,fill=0": { "model": "tinkers_rainbow:block/seared_furnace_tank_0", "y": 180 },
+    "facing=west,fill=0": { "model": "tinkers_rainbow:block/seared_furnace_tank_0", "y": 270 },
+    "facing=north,fill=1": { "model": "tinkers_rainbow:block/seared_furnace_tank_1" },
+    "facing=east,fill=1": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 90 },
+    "facing=south,fill=1": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 180 },
+    "facing=west,fill=1": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 270 },
+    "facing=north,fill=2": { "model": "tinkers_rainbow:block/seared_furnace_tank_1" },
+    "facing=east,fill=2": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 90 },
+    "facing=south,fill=2": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 180 },
+    "facing=west,fill=2": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 270 },
+    "facing=north,fill=3": { "model": "tinkers_rainbow:block/seared_furnace_tank_1" },
+    "facing=east,fill=3": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 90 },
+    "facing=south,fill=3": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 180 },
+    "facing=west,fill=3": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 270 },
+    "facing=north,fill=4": { "model": "tinkers_rainbow:block/seared_furnace_tank_1" },
+    "facing=east,fill=4": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 90 },
+    "facing=south,fill=4": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 180 },
+    "facing=west,fill=4": { "model": "tinkers_rainbow:block/seared_furnace_tank_1", "y": 270 },
+    "facing=north,fill=5": { "model": "tinkers_rainbow:block/seared_furnace_tank_2" },
+    "facing=east,fill=5": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 90 },
+    "facing=south,fill=5": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 180 },
+    "facing=west,fill=5": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 270 },
+    "facing=north,fill=6": { "model": "tinkers_rainbow:block/seared_furnace_tank_2" },
+    "facing=east,fill=6": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 90 },
+    "facing=south,fill=6": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 180 },
+    "facing=west,fill=6": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 270 },
+    "facing=north,fill=7": { "model": "tinkers_rainbow:block/seared_furnace_tank_2" },
+    "facing=east,fill=7": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 90 },
+    "facing=south,fill=7": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 180 },
+    "facing=west,fill=7": { "model": "tinkers_rainbow:block/seared_furnace_tank_2", "y": 270 },
+    "facing=north,fill=8": { "model": "tinkers_rainbow:block/seared_furnace_tank_3" },
+    "facing=east,fill=8": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 90 },
+    "facing=south,fill=8": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 180 },
+    "facing=west,fill=8": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 270 },
+    "facing=north,fill=9": { "model": "tinkers_rainbow:block/seared_furnace_tank_3" },
+    "facing=east,fill=9": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 90 },
+    "facing=south,fill=9": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 180 },
+    "facing=west,fill=9": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 270 },
+    "facing=north,fill=10": { "model": "tinkers_rainbow:block/seared_furnace_tank_3" },
+    "facing=east,fill=10": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 90 },
+    "facing=south,fill=10": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 180 },
+    "facing=west,fill=10": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 270 },
+    "facing=north,fill=11": { "model": "tinkers_rainbow:block/seared_furnace_tank_3" },
+    "facing=east,fill=11": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 90 },
+    "facing=south,fill=11": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 180 },
+    "facing=west,fill=11": { "model": "tinkers_rainbow:block/seared_furnace_tank_3", "y": 270 },
+    "facing=north,fill=12": { "model": "tinkers_rainbow:block/seared_furnace_tank_4" },
+    "facing=east,fill=12": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 90 },
+    "facing=south,fill=12": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 180 },
+    "facing=west,fill=12": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 270 },
+    "facing=north,fill=13": { "model": "tinkers_rainbow:block/seared_furnace_tank_4" },
+    "facing=east,fill=13": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 90 },
+    "facing=south,fill=13": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 180 },
+    "facing=west,fill=13": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 270 },
+    "facing=north,fill=14": { "model": "tinkers_rainbow:block/seared_furnace_tank_4" },
+    "facing=east,fill=14": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 90 },
+    "facing=south,fill=14": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 180 },
+    "facing=west,fill=14": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 270 },
+    "facing=north,fill=15": { "model": "tinkers_rainbow:block/seared_furnace_tank_4" },
+    "facing=east,fill=15": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 90 },
+    "facing=south,fill=15": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 180 },
+    "facing=west,fill=15": { "model": "tinkers_rainbow:block/seared_furnace_tank_4", "y": 270 }
   }
 }

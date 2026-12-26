@@ -7,6 +7,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.moliyy.tinkers_rainbow.TinkersRainbow;
+import org.moliyy.tinkers_rainbow.dimension.RainbowPortalBlock;
 import org.moliyy.tinkers_rainbow.vending.VendingMachineBlock;
 import org.moliyy.tinkers_rainbow.vending.VendingMachineUpperBlock;
 
@@ -85,6 +86,11 @@ public class RainbowBlocks {
 
     public static final DeferredBlock<Block> DEEPSLATE_MARINE_ORB_ORE =
             registerOre("deepslate_marine_orb_ore", MapColor.DEEPSLATE, true);
+
+    public static final DeferredBlock<RainbowPortalBlock> RAINBOW_PORTAL =
+            BLOCKS.register("rainbow_portal", () -> new RainbowPortalBlock(
+                    BlockBehaviour.Properties.of().noCollission().noLootTable()
+                            .strength(-1.0F).lightLevel(state -> 11)));
 
     private static DeferredBlock<Block> registerOre(String name, MapColor mapColor, boolean deepslate) {
         DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name, BlockBehaviour.Properties.of()

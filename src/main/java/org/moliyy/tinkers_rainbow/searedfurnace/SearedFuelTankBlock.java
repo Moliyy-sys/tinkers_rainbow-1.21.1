@@ -38,11 +38,27 @@ public class SearedFuelTankBlock extends BaseEntityBlock {
     /** 液位 0..4（用于切换模型显示液面高度） */
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty LEVEL =
             net.minecraft.world.level.block.state.properties.IntegerProperty.create("level", 0, 4);
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty FILL =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("fill", 0, 15);
+
+    public static int levelFor(int amount, int capacity) {
+        if (amount <= 0 || capacity <= 0) {
+            return 0;
+        }
+        return Math.min(4, 1 + (int) Math.floor(amount * 4.0D / capacity));
+    }
+
+    public static int fillFor(int amount, int capacity) {
+        if (amount <= 0 || capacity <= 0) {
+            return 0;
+        }
+        return Math.max(1, Math.min(15, (int) Math.round(amount * 15.0D / capacity)));
+    }
 
     public SearedFuelTankBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any()
-                .setValue(FACING, Direction.NORTH).setValue(LEVEL, 0));
+                .setValue(FACING, Direction.NORTH).setValue(LEVEL, 0).setValue(FILL, 0));
     }
 
     @Override
@@ -52,7 +68,7 @@ public class SearedFuelTankBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, LEVEL);
+        builder.add(FACING, LEVEL, FILL);
     }
 
     @Override

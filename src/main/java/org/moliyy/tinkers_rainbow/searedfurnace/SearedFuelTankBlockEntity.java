@@ -38,11 +38,17 @@ public class SearedFuelTankBlockEntity extends BlockEntity {
         if (this.level == null || this.level.isClientSide) {
             return;
         }
-        int level = tank.isEmpty() ? 0
-                : Math.min(4, 1 + (int) Math.floor(tank.getFluidAmount() * 4.0D / tank.getCapacity()));
+        int level = SearedFuelTankBlock.levelFor(tank.getFluidAmount(), tank.getCapacity());
+        int fill = SearedFuelTankBlock.fillFor(tank.getFluidAmount(), tank.getCapacity());
         BlockState state = getBlockState();
-        if (state.hasProperty(SearedFuelTankBlock.LEVEL) && state.getValue(SearedFuelTankBlock.LEVEL) != level) {
-            this.level.setBlockAndUpdate(worldPosition, state.setValue(SearedFuelTankBlock.LEVEL, level));
+        if (state.hasProperty(SearedFuelTankBlock.LEVEL) && state.hasProperty(SearedFuelTankBlock.FILL)
+                && (state.getValue(SearedFuelTankBlock.LEVEL) != level
+                || state.getValue(SearedFuelTankBlock.FILL) != fill)) {
+            BlockState newState = state
+                    .setValue(SearedFuelTankBlock.LEVEL, level)
+                    .setValue(SearedFuelTankBlock.FILL, fill);
+            this.level.setBlock(worldPosition, newState, 3);
+            this.level.sendBlockUpdated(worldPosition, state, newState, 3);
         }
     }
 

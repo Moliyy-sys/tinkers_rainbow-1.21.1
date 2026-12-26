@@ -59,15 +59,83 @@
     {
       "item": "tinkers_rainbow:white_rabbit_candy",
       "count": 5
+    },
+    {
+      "item": "tinkers_rainbow:boiled_egg",
+      "count": 10
+    },
+    {
+      "item": "tinkers_rainbow:macadamia_nut",
+      "count": 6
+    },
+    {
+      "item": "tinkers_rainbow:bottled_milk",
+      "count": 8
+    },
+    {
+      "item": "tinkers_rainbow:coconut_juice",
+      "count": 10
+    },
+    {
+      "item": "tinkers_rainbow:strawberry_jam",
+      "count": 18
+    },
+    {
+      "item": "tinkers_rainbow:peach_soda",
+      "count": 6
+    },
+    {
+      "item": "tinkers_rainbow:orange_soda",
+      "count": 6
+    },
+    {
+      "item": "tinkers_rainbow:lime_soda",
+      "count": 6
+    },
+    {
+      "item": "tinkers_rainbow:sea_salt_bubble_water",
+      "count": 8
+    },
+    {
+      "item": "tinkers_rainbow:grape_juice",
+      "count": 8
+    },
+    {
+      "item": "tinkers_rainbow:coffee",
+      "count": 15
+    },
+    {
+      "item": "tinkers_rainbow:cola",
+      "count": 8
+    },
+    {
+      "item": "tinkers_rainbow:beer",
+      "count": 8
+    },
+    {
+      "item": "tinkers_rainbow:green_tea",
+      "count": 10
+    },
+    {
+      "item": "tinkers_rainbow:lemon_soda",
+      "count": 6
+    },
+    {
+      "item": "tinkers_rainbow:chili_sauce",
+      "count": 12
+    },
+    {
+      "item": "tinkers_rainbow:blueberry_jam",
+      "count": 18
     }
   ],
   "sell": [
     {
-      "tag": "c:food/fruit",
+      "tag": "c:foods/fruit",
       "count": 2
     },
     {
-      "tag": "c:food/vegetable",
+      "tag": "c:foods/vegetable",
       "count": 2
     },
     {

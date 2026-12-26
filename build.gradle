@@ -192,6 +192,9 @@ dependencies {
     implementation "curse.maven:mekanism-extras-1026040:9476799"
     implementation "curse.maven:mekanism-more-machine-1275257:9393169"
     implementation "curse.maven:mekanism-generators-268566:7904061"
+
+    implementation "curse.maven:touhou-little-maid-355044:9881767"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

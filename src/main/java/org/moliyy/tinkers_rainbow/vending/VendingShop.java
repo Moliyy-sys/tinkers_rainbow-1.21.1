@@ -17,7 +17,10 @@ public class VendingShop {
     public record BuyOffer(ItemStack result, int price) {
     }
 
-    public record SellRule(Ingredient ingredient, int price) {
+    public record SellRule(Ingredient ingredient, int price, String sourceEntry, boolean tag) {
+        public SellRule(Ingredient ingredient, int price) {
+            this(ingredient, price, "", false);
+        }
     }
 
     private static final List<BuyOffer> DEFAULTS_BUY = List.of();
@@ -89,11 +92,11 @@ public class VendingShop {
                     ResourceLocation tagId = id.contains(":") ? ResourceLocation.parse(id)
                             : ResourceLocation.fromNamespaceAndPath("c", id);
                     TagKey<Item> tag = ItemTags.create(tagId);
-                    sells.add(new SellRule(Ingredient.of(tag), Math.max(1, price)));
+                    sells.add(new SellRule(Ingredient.of(tag), Math.max(1, price), tagId.toString(), true));
                 } else if (!offer.item().isEmpty()) {
                     Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(offer.item()));
                     if (item != null) {
-                        sells.add(new SellRule(Ingredient.of(item), Math.max(1, price)));
+                        sells.add(new SellRule(Ingredient.of(item), Math.max(1, price), offer.item(), false));
                     }
                 }
             }

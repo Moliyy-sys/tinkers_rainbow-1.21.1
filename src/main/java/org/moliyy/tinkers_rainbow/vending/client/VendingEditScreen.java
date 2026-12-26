@@ -4,18 +4,14 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
-import org.moliyy.tinkers_rainbow.TinkersRainbow;
 import org.moliyy.tinkers_rainbow.client.GuiTextures;
 import org.moliyy.tinkers_rainbow.generator.client.TexturedButton;
-import org.moliyy.tinkers_rainbow.vending.VendingCommandPayload;
+import org.moliyy.tinkers_rainbow.vending.VendingPayloads;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 
 public class VendingEditScreen extends Screen {
-    private static final ResourceLocation BACKGROUND = ResourceLocation.fromNamespaceAndPath(
-            TinkersRainbow.MODID, "textures/gui/vending_edit.png");
     private static final int WIDTH = 176;
     private static final int HEIGHT = 152;
 
@@ -37,35 +33,36 @@ public class VendingEditScreen extends Screen {
         this.entryBox = new EditBox(this.font, this.leftPos + 8, this.topPos + 22, 160, 18,
                 Component.translatable("gui.tinkers_rainbow.vending.edit.entry"));
         this.entryBox.setMaxLength(128);
-        this.entryBox.setValue("tconstruct:manyullyn_ingot");
         this.addRenderableWidget(this.entryBox);
 
         this.priceBox = new EditBox(this.font, this.leftPos + 8, this.topPos + 48, 60, 18,
                 Component.translatable("gui.tinkers_rainbow.vending.edit.price"));
         this.priceBox.setMaxLength(6);
-        this.priceBox.setValue("50");
         this.addRenderableWidget(this.priceBox);
 
-        addButton("add_buy", 8, 86, () -> send("tinkers_rainbow vending add-buy " + id() + " " + price()));
-        addButton("add_sell", 92, 86, () -> send("tinkers_rainbow vending add-sell " + id() + " " + price()));
-        addButton("remove_buy", 8, 106, () -> send("tinkers_rainbow vending remove-buy " + id()));
-        addButton("remove_sell", 92, 106, () -> send("tinkers_rainbow vending remove-sell " + id()));
-        addButton("reset", 8, 126, () -> send("tinkers_rainbow vending reset"));
+        addButton("add_buy", 8, 86, () -> send(VendingPayloads.EditAction.ADD_BUY));
+        addButton("add_sell", 92, 86, () -> send(VendingPayloads.EditAction.ADD_SELL));
+        addButton("remove_buy", 8, 106, () -> send(VendingPayloads.EditAction.REMOVE_BUY));
+        addButton("remove_sell", 92, 106, () -> send(VendingPayloads.EditAction.REMOVE_SELL));
+        addButton("reset", 8, 126, () -> send(VendingPayloads.EditAction.RESET));
         addButton("done", 92, 126, this::onClose);
     }
 
     private String id() {
-        String value = this.entryBox.getValue().trim();
-        return value.isEmpty() ? "minecraft:stone" : value;
+        return this.entryBox.getValue().trim();
     }
 
     private String price() {
         String value = this.priceBox.getValue().trim();
-        return value.matches("\\d+") ? value : "1";
+        try {
+            return Integer.toString(Math.max(1, Integer.parseInt(value)));
+        } catch (NumberFormatException ignored) {
+            return "1";
+        }
     }
 
-    private void send(String command) {
-        PacketDistributor.sendToServer(new VendingCommandPayload(command));
+    private void send(VendingPayloads.EditAction action) {
+        PacketDistributor.sendToServer(new VendingPayloads.EditPayload(action, id(), price()));
     }
 
     private void addButton(String key, int x, int y, Runnable action) {

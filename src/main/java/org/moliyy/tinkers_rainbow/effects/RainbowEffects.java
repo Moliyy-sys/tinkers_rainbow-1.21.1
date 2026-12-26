@@ -40,4 +40,13 @@ public class RainbowEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> TIDE_DROWNING =
             MOB_EFFECTS.register("tide_drowning", TideDrowningEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> HAPPINESS =
+            MOB_EFFECTS.register("happiness", HappinessEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> FRESH =
+            MOB_EFFECTS.register("fresh", FreshEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> ANGER =
+            MOB_EFFECTS.register("anger", AngerEffect::new);
 }

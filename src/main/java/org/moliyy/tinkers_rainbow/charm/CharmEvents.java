@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,8 +16,14 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import org.moliyy.tinkers_rainbow.Config;
+import org.moliyy.tinkers_rainbow.modifiers.CharmBondModifier;
+import org.moliyy.tinkers_rainbow.modifiers.CharmLifeBoostModifier;
+import org.moliyy.tinkers_rainbow.modifiers.RainbowModifiers;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 
 /**
@@ -33,6 +40,49 @@ public final class CharmEvents {
         NeoForge.EVENT_BUS.addListener(CharmEvents::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(CharmEvents::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(CharmEvents::onLivingDrops);
+        NeoForge.EVENT_BUS.addListener(CharmEvents::onPlayerTick);
+        // Touhou Little Maid is optional; only hook its classes when the mod is present.
+        TouhouLittleMaidCompat.register();
+    }
+
+    private static void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide()) {
+            return;
+        }
+        CharmEffects.EquippedCharm charm = CharmEffects.find(player);
+        if (charm == null) {
+            CharmEffects.clearWearerAttributes(player);
+            CharmEffects.tickFusedCurios(player, null, false);
+            return;
+        }
+        CharmEffects.applyWearerAttributes(player, charm);
+        CharmEffects.tickFusedCurios(player, charm, true);
+        ModifierEntry bond = charm.tool().getModifier(RainbowModifiers.charm_bond.getId());
+        if (bond == null) {
+            removePetBoosts(player);
+            return;
+        }
+        for (TamableAnimal pet : player.level().getEntitiesOfClass(TamableAnimal.class,
+                player.getBoundingBox().inflate(32.0D), p -> p.isAlive() && p.getOwner() == player)) {
+            var attack = pet.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+            if (attack != null && attack.getModifier(CharmBondModifier.PET_ATTACK_ID) == null) {
+                attack.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+                        CharmBondModifier.PET_ATTACK_ID,
+                        Config.COMMON.charmBondAttackBonus.get(),
+                        net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            }
+        }
+    }
+
+    private static void removePetBoosts(Player player) {
+        for (TamableAnimal pet : player.level().getEntitiesOfClass(TamableAnimal.class,
+                player.getBoundingBox().inflate(32.0D), p -> p.getOwner() == player)) {
+            var attack = pet.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+            if (attack != null) {
+                attack.removeModifier(CharmBondModifier.PET_ATTACK_ID);
+            }
+        }
     }
 
     /** 受伤：护符的保护词条生效，并按盔甲的方式消耗耐久。 */

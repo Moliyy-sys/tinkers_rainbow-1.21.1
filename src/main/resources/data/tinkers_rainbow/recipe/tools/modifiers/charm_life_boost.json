@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "item": "tinkers_rainbow:life_orb"
+    }
+  ],
+  "level": {
+    "max": 5
+  },
+  "result": "tinkers_rainbow:charm_life_boost",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "item": "tinkers_rainbow:hundred_forged_charm"
+  }
+}

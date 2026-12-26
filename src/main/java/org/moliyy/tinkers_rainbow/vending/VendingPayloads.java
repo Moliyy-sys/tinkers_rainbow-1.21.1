@@ -2,6 +2,8 @@ package org.moliyy.tinkers_rainbow.vending;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -109,12 +111,47 @@ public final class VendingPayloads {
         }
     }
 
+    public enum EditAction {
+        ADD_BUY,
+        ADD_SELL,
+        REMOVE_BUY,
+        REMOVE_SELL,
+        RESET
+    }
+
+    public record EditPayload(EditAction action, String entry, String price) implements CustomPacketPayload {
+        public static final Type<EditPayload> TYPE = new Type<>(
+                ResourceLocation.fromNamespaceAndPath(TinkersRainbow.MODID, "vending_edit"));
+
+        public static final StreamCodec<RegistryFriendlyByteBuf, EditPayload> STREAM_CODEC =
+                CustomPacketPayload.codec(EditPayload::write, EditPayload::read);
+
+        private static void write(EditPayload payload, RegistryFriendlyByteBuf buf) {
+            buf.writeVarInt(payload.action().ordinal());
+            buf.writeUtf(payload.entry(), 256);
+            buf.writeUtf(payload.price(), 16);
+        }
+
+        private static EditPayload read(RegistryFriendlyByteBuf buf) {
+            int ordinal = buf.readVarInt();
+            EditAction[] actions = EditAction.values();
+            EditAction action = ordinal >= 0 && ordinal < actions.length ? actions[ordinal] : EditAction.RESET;
+            return new EditPayload(action, buf.readUtf(256), buf.readUtf(16));
+        }
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToClient(ShopPayload.TYPE, ShopPayload.STREAM_CODEC, VendingPayloads::handleShop);
         registrar.playToServer(BuyPayload.TYPE, BuyPayload.STREAM_CODEC, VendingPayloads::handleBuy);
         registrar.playToServer(SellOnePayload.TYPE, SellOnePayload.STREAM_CODEC, VendingPayloads::handleSellOne);
         registrar.playToServer(SellPayload.TYPE, SellPayload.STREAM_CODEC, VendingPayloads::handleSell);
+        registrar.playToServer(EditPayload.TYPE, EditPayload.STREAM_CODEC, VendingPayloads::handleEdit);
     }
 
     public static void sendShop(ServerPlayer player, VendingShop shop) {
@@ -160,6 +197,71 @@ public final class VendingPayloads {
         if (context.player() instanceof ServerPlayer player
                 && player.containerMenu instanceof VendingMenu menu) {
             menu.sell(player);
+        }
+    }
+
+    private static void handleEdit(EditPayload payload, IPayloadContext context) {
+        if (!(context.player() instanceof ServerPlayer player) || player.getServer() == null
+                || !player.hasPermissions(2)) {
+            return;
+        }
+        VendingShopData data = VendingShopData.get(player.getServer());
+        String entry = payload.entry().trim();
+        int price = parsePrice(payload.price());
+        boolean ok = switch (payload.action()) {
+            case ADD_BUY -> {
+                ResourceLocation id = ResourceLocation.tryParse(entry);
+                if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) {
+                    yield false;
+                }
+                data.addBuy(id.toString(), price);
+                yield true;
+            }
+            case ADD_SELL -> {
+                if (entry.isEmpty()) {
+                    yield false;
+                }
+                if (entry.startsWith("#")) {
+                    ResourceLocation id = ResourceLocation.tryParse(entry.substring(1));
+                    if (id == null) {
+                        yield false;
+                    }
+                    data.addSell(id.toString(), price, true);
+                } else {
+                    ResourceLocation id = ResourceLocation.tryParse(entry);
+                    if (id == null || !BuiltInRegistries.ITEM.containsKey(id)) {
+                        yield false;
+                    }
+                    data.addSell(id.toString(), price, false);
+                }
+                yield true;
+            }
+            case REMOVE_BUY -> {
+                ResourceLocation id = ResourceLocation.tryParse(entry);
+                yield id != null && data.removeBuy(id.toString());
+            }
+            case REMOVE_SELL -> {
+                boolean tag = entry.startsWith("#");
+                ResourceLocation id = ResourceLocation.tryParse(tag ? entry.substring(1) : entry);
+                yield id != null && data.removeSell(id.toString());
+            }
+            case RESET -> {
+                data.fillFrom(VendingShopLoader.shop());
+                yield true;
+            }
+        };
+
+        player.displayClientMessage(Component.literal(ok
+                ? "Vending trades updated"
+                : "Invalid vending edit"), true);
+        sendShop(player, data.toShop());
+    }
+
+    private static int parsePrice(String raw) {
+        try {
+            return Math.max(1, Integer.parseInt(raw.trim()));
+        } catch (NumberFormatException ignored) {
+            return 1;
         }
     }
 }

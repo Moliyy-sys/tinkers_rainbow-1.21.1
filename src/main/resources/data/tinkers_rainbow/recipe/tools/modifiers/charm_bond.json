@@ -1,0 +1,19 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": false,
+  "inputs": [
+    {
+      "item": "tinkers_rainbow:heart_orb"
+    }
+  ],
+  "level": {
+    "max": 1
+  },
+  "result": "tinkers_rainbow:charm_bond",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "item": "tinkers_rainbow:hundred_forged_charm"
+  }
+}

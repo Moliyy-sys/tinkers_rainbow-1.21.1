@@ -139,7 +139,11 @@ public class VendingShopData extends SavedData {
             buyPrice.add(offer.price());
         }
         for (VendingShop.SellRule rule : shop.sellRules()) {
-            if (rule.ingredient().getItems().length > 0) {
+            if (!rule.sourceEntry().isEmpty()) {
+                sell.add(rule.sourceEntry());
+                sellPrice.add(rule.price());
+                sellIsTag.add(rule.tag());
+            } else if (rule.ingredient().getItems().length > 0) {
                 sell.add(net.minecraft.core.registries.BuiltInRegistries.ITEM
                         .getKey(rule.ingredient().getItems()[0].getItem()).toString());
                 sellPrice.add(rule.price());
@@ -181,12 +185,12 @@ public class VendingShopData extends SavedData {
             int price = sellPrice.get(i);
             if (sellIsTag.get(i)) {
                 var tag = net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.parse(entry));
-                sells.add(new VendingShop.SellRule(net.minecraft.world.item.crafting.Ingredient.of(tag), price));
+                sells.add(new VendingShop.SellRule(net.minecraft.world.item.crafting.Ingredient.of(tag), price, entry, true));
             } else {
                 var item = net.minecraft.core.registries.BuiltInRegistries.ITEM
                         .get(net.minecraft.resources.ResourceLocation.parse(entry));
                 if (item != null) {
-                    sells.add(new VendingShop.SellRule(net.minecraft.world.item.crafting.Ingredient.of(item), price));
+                    sells.add(new VendingShop.SellRule(net.minecraft.world.item.crafting.Ingredient.of(item), price, entry, false));
                 }
             }
         }

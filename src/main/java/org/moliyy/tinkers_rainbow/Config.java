@@ -67,6 +67,13 @@ public class Config {
         public final ModConfigSpec.DoubleValue tacticalDamageReduction;
         public final ModConfigSpec.DoubleValue tacticalReflectPercentage;
 
+        public final ModConfigSpec.DoubleValue charmLifeBonusHealth;
+        public final ModConfigSpec.DoubleValue charmLifeBonusPercent;
+        public final ModConfigSpec.IntValue charmLifeMaxLevel;
+        public final ModConfigSpec.DoubleValue charmBondAttackBonus;
+        public final ModConfigSpec.DoubleValue charmBondDamageTransfer;
+        public final ModConfigSpec.IntValue thousandForgedAbilitySlots;
+
         /** 燃液发电仓：发电公式（变量 X = 消耗 mB，Y = 燃料温度），默认 X*Y/2。 */
         public final ModConfigSpec.ConfigValue<String> fuelGeneratorFormula;
         /** 燃液发电仓每 tick 消耗的燃料 mB。 */
@@ -180,6 +187,27 @@ public class Config {
                         shieldCooldown = builder.comment("Cooldown after shield breaks in ticks (2400 = 120s)").defineInRange("cooldown", 2400, 0, 72000);
                         tacticalDamageReduction = builder.comment("Damage reduction while shield is active (0.4 = 40% reduction)").defineInRange("damage_reduction", 0.4, 0.0, 1.0);
             tacticalReflectPercentage = builder.comment("Reflect damage percentage based on max shield (0.1 = 10%)").defineInRange("reflect_percentage", 0.1, 0.0, 10.0);
+            builder.pop();
+
+            builder.push("charm_life_boost");
+            charmLifeBonusHealth = builder.comment("Flat max health per Life Boost level")
+                    .defineInRange("health_per_level", 2.0, 0.0, 100.0);
+            charmLifeBonusPercent = builder.comment("Max health percent per Life Boost level (0.01 = +1%)")
+                    .defineInRange("percent_per_level", 0.01, 0.0, 10.0);
+            charmLifeMaxLevel = builder.comment("Maximum Life Boost levels")
+                    .defineInRange("max_level", 5, 1, 100);
+            builder.pop();
+
+            builder.push("charm_bond");
+            charmBondAttackBonus = builder.comment("Attack damage bonus while wearing a bonded charm (0.20 = +20%)")
+                    .defineInRange("attack_bonus", 0.20, 0.0, 10.0);
+            charmBondDamageTransfer = builder.comment("Fraction of pet damage transferred to the owner (1.0 = 100%)")
+                    .defineInRange("damage_transfer", 1.0, 0.0, 1.0);
+            builder.pop();
+
+            builder.push("thousand_forged");
+            thousandForgedAbilitySlots = builder.comment("Ability slots consumed by each Thousand Forged Fusion")
+                    .defineInRange("ability_slots", 1, 1, 100);
             builder.pop();
 
                         builder.pop();

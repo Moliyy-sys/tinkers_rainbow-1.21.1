@@ -35,6 +35,18 @@ public class FluxInjectionModifier extends Modifier implements ToolDamageModifie
         if (tool == null) {
             return false;
         }
+        if (ThousandForgedModifier.has(tool)) {
+            return false;
+        }
+        ModifierEntry entry = tool.getModifier(ID);
+        return entry != null && entry.getLevel() > 0 && ID.equals(entry.getId());
+    }
+
+    /** The actual modifier on the tool, including flux folded into a Thousand Forged charm. */
+    public static boolean hasModifier(IToolStackView tool) {
+        if (tool == null) {
+            return false;
+        }
         ModifierEntry entry = tool.getModifier(ID);
         return entry != null && entry.getLevel() > 0 && ID.equals(entry.getId());
     }
@@ -62,7 +74,9 @@ public class FluxInjectionModifier extends Modifier implements ToolDamageModifie
     @Override
     public void addTooltip(IToolStackView tool, ModifierEntry modifier, @Nullable Player player,
                            List<Component> tooltip, TooltipKey key, TooltipFlag flag) {
-
+        if (ThousandForgedModifier.has(tool)) {
+            return;
+        }
         tooltip.add(Component.translatable("tooltip.tinkers_rainbow.flux_injection.energy",
                         FluxEnergy.getToolEnergy(tool), FluxEnergy.getToolCapacity(tool))
                 .withStyle(style -> style.withColor(0xFF3B30)));

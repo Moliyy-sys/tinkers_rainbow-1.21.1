@@ -95,6 +95,15 @@ public class RainbowModifiers {
     public static final StaticModifier<CrossDivinityModifier> cross_divinity =
             MODIFIERS.register("cross_divinity", CrossDivinityModifier::new);
 
+    public static final StaticModifier<CharmLifeBoostModifier> charm_life_boost =
+            MODIFIERS.register("charm_life_boost", CharmLifeBoostModifier::new);
+
+    public static final StaticModifier<CharmBondModifier> charm_bond =
+            MODIFIERS.register("charm_bond", CharmBondModifier::new);
+
+    public static final StaticModifier<ThousandForgedModifier> thousand_forged =
+            MODIFIERS.register("thousand_forged", ThousandForgedModifier::new);
+
     public RainbowModifiers() {
     }
 

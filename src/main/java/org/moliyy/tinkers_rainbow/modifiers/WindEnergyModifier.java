@@ -51,7 +51,7 @@ public class WindEnergyModifier extends Modifier implements InventoryTickModifie
             return;
         }
         ToolStack toolStack = ToolStack.from(stack);
-        if (!FluxInjectionModifier.has(toolStack)) {
+        if (!FluxInjectionModifier.hasModifier(toolStack)) {
             return;
         }
         int capacity = FluxEnergy.getToolCapacity(toolStack);
