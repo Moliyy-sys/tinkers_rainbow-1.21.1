@@ -4,7 +4,9 @@
   "package": "org.moliyy.tinkers_rainbow.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "smeltery.MeltingModuleInventoryMixin"
+    "smeltery.MeltingModuleInventoryMixin",
+    "curios.CurioInventoryCapabilityMixin",
+    "curios.CuriosHelperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

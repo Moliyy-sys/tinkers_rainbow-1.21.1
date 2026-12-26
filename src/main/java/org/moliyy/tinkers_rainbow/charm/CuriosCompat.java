@@ -135,7 +135,7 @@ public final class CuriosCompat {
     /** 护符栏位里第一枚百锻护符；没有佩戴、护符已损坏或 Curios 不可用时返回 null。 */
     @Nullable
     public static ItemStack findEquippedCharm(LivingEntity entity) {
-        if (!LOADED || entity == null || entity.level().isClientSide()) {
+        if (!LOADED || entity == null) {
             return null;
         }
         try {
